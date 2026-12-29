@@ -1012,7 +1012,7 @@ local tbl = {
 				fn3("ImageLabel", {
 					Size = UDim2.new(1, 0, 1, 0),
 					BackgroundTransparency = 1,
-					Image = "rbxassetid://72795152276649",
+					Image = "rbxassetid://86553588185090",
 					Parent = Frame4,
 				}),
 				999
@@ -1676,7 +1676,7 @@ local tbl = {
 					fn3("ImageLabel", {
 						Size = UDim2.new(1, 0, 1, 0),
 						BackgroundTransparency = 1,
-						Image = "rbxassetid://72795152276649",
+						Image = "rbxassetid://86553588185090",
 						Parent = TextButton,
 					}),
 					999
@@ -12166,12 +12166,12 @@ local function fn2(arg)
 	textButton.TextColor3 = Color3.new(0.97254902124404907, 0.97647058963775635, 0.98823529481887817)
 	textButton.Font = Enum.Font.GothamBold
 	textButton.TextSize = 14
-	textButton.Text = "Dò hang boss: server thứ " .. n4 .. "  |  BẤM ĐỂ DỪNG"
+	textButton.Text = "Scanning for boss lair: server " .. n4 .. "  |  CLICK TO STOP"
 	textButton.Parent = screenGui
 
 	textButton.Activated:Connect(function()
 		flag = true
-		textButton.Text = "Đang dừng..."
+		textButton.Text = "Stopping..."
 
 		pcall(function()
 			writefile("kasumi_hop_data/lair_hop.json", HttpService:JSONEncode({ at = os.time(), stop = true }))
@@ -13451,41 +13451,41 @@ local function fn3(arg)
 
 				t1113.HopEvents = {}
 				local hopEvents = t1113.HopEvents
-				hopEvents[1] = { Name = "Fruits", Section = "Săn Trái Hop", Targets = { "AllFruits" } }
-				hopEvents[2] = { Name = "Berries", Section = "Săn Berry", Targets = { "Berries" } }
+				hopEvents[1] = { Name = "Fruits", Section = "Fruit Hop", Targets = { "AllFruits" } }
+				hopEvents[2] = { Name = "Berries", Section = "Berry Hunt", Targets = { "Berries" } }
 
 				hopEvents[3] = {
 					Name = "Pink Pig Berry",
-					Section = "Săn Berry",
+					Section = "Berry Hunt",
 					Targets = { "Pink Pig Berry" },
 					HideTab = true,
 				}
 
 				hopEvents[4] = {
 					Name = "Red Cherry Berry",
-					Section = "Săn Berry",
+					Section = "Berry Hunt",
 					Targets = { "Red Cherry Berry" },
 					HideTab = true,
 				}
 
 				hopEvents[5] = {
 					Name = "White Cloud Berry",
-					Section = "Săn Berry",
+					Section = "Berry Hunt",
 					Targets = { "White Cloud Berry" },
 					HideTab = true,
 				}
 
 				hopEvents[6] = {
 					Name = "Server 4 Hours",
-					Section = "Server đủ 4 tiếng",
+					Section = "Server age: 4 hours",
 					Targets = { "Server 4 Hours" },
 				}
 
-				hopEvents[7] = { Name = "Pirate Raid", Section = "Săn Hải Tặc", Targets = { "Pirate Raid" } }
+				hopEvents[7] = { Name = "Pirate Raid", Section = "Pirate Hunt", Targets = { "Pirate Raid" } }
 
 				hopEvents[8] = {
 					Name = "Haki Colors",
-					Section = "Săn Công Thức Haki Màu",
+					Section = "Color Haki Recipe Hunt",
 					Targets = { "Snow White", "Pure Red", "Winter Sky" },
 				}
 
@@ -13538,8 +13538,8 @@ local function fn3(arg)
 				}
 
 				hopEvents[21] =
-					{ Name = "Near Full Moon", Section = "Sắp Trăng Tròn", Targets = { "Near Full Moon" } }
-				hopEvents[22] = { Name = "Full Moon", Section = "Đang Trăng Tròn", Targets = { "Full Moon 5/5" } }
+					{ Name = "Near Full Moon", Section = "Near Full Moon", Targets = { "Near Full Moon" } }
+				hopEvents[22] = { Name = "Full Moon", Section = "Full Moon Active", Targets = { "Full Moon 5/5" } }
 
 				hopEvents[23] = {
 					Name = "Legendary Swords",
@@ -13548,7 +13548,7 @@ local function fn3(arg)
 				}
 
 				hopEvents[24] =
-					{ Name = "Factory Raid", Section = "Săn Nhà Máy", Targets = { "Core", "Factory Core" } }
+					{ Name = "Factory Raid", Section = "Factory Hunt", Targets = { "Core", "Factory Core" } }
 				hopEvents[25] = { Name = "Sweet Chalice", Section = "Sweet Chalice", Targets = { "Sweet Chalice" } }
 
 				hopEvents[26] = {
@@ -16338,17 +16338,17 @@ local function fn3(arg)
 									local v49, v50 = t1113.NextServer(v48 .. "\\visited.json")
 									local v51 = v29
 									local notify = v29.Notify
-									local tbl12 = { Title = "Dò server" }
+									local tbl12 = { Title = "Server Search" }
 									local content
 
 									if v49 then
-										content = "Đang qua server khác để tìm "
+										content = "Switching servers to find "
 											.. tostring(arg6)
-											.. " (còn "
+											.. " ("
 											.. v50
-											.. " server chưa ghé)"
+											.. " servers left to visit)"
 									else
-										content = "Chưa lấy được server mới, thử lại sau"
+										content = "Could not get a new server. Try again later."
 									end
 
 									tbl12.Content = content
@@ -16387,8 +16387,8 @@ local function fn3(arg)
 											not pcall(function()
 												local notify = v29.Notify
 												local tbl13 = {
-													Title = "Đang quét",
-													Content = "Đang tải dữ liệu...",
+													Title = "Scanning",
+													Content = "Loading data...",
 													Duration = 2,
 												}
 
@@ -16531,21 +16531,21 @@ local function fn3(arg)
 												local str4
 
 												if #tbl14 > 0 then
-													str4 = "Tìm thấy " .. #tbl14 .. " server"
+													str4 = "Found " .. #tbl14 .. " server"
 												elseif hopApiFailed then
 													str4 =
-														"Không kết nối được tới danh sách chung. Kiểm tra mạng rồi bấm Làm mới danh sách."
+														"Could not connect to the shared list. Check your connection and press Refresh List."
 												elseif not (#v52 > 0) then
 													str4 =
-														"Chưa có người dùng hub nào báo server. Hãy bấm nút Dò server để tự tìm."
+														"No hub users have reported a server yet. Press Server Search to find one."
 												else
 													str4 =
-														"Chỉ có server bạn đang đứng. Hãy bấm nút Dò server để tự tìm."
+														"Only your current server is available. Press Server Search to find another."
 												end
 
 												local insert = table.insert
 												local v64 = tbl12
-												local v65 = v49:AddParagraph("Kết quả", str4)
+												local v65 = v49:AddParagraph("Results", str4)
 												insert(v64, v65)
 
 												if #tbl14 == 0 and arg11 > 0 then
@@ -16569,13 +16569,13 @@ local function fn3(arg)
 														local str6
 
 														if (tonumber(v71.wait) or 0) <= 0 then
-															str6 = "Đang đủ 4 tiếng"
+															str6 = "Server is 4 hours old"
 														else
-															str6 = "Còn " .. t1113.fn20(v71.wait)
+															str6 = "Remaining " .. t1113.fn20(v71.wait)
 														end
 
 														v74 = format2(
-															"%s | %s/12 | báo %d phút trước",
+															"%s | %s/12 | reported %d minutes ago",
 															str6,
 															tostring(v71.player_count or "?"),
 															math.floor((tonumber(v71.age) or 0) / 60)
@@ -16589,7 +16589,7 @@ local function fn3(arg)
 															v76 = v75(playerCount)
 															n29 = tonumber(v71.age) or 0
 															v74 = format(
-																"Server: %s | %s/12 | %d giây trước",
+																"Server: %s | %s/12 | %d seconds ago",
 																str5,
 																v76,
 																n29
@@ -16603,7 +16603,7 @@ local function fn3(arg)
 														v76 = v75(playerCount)
 														n29 = tonumber(v71.age) or 0
 														v74 = format(
-															"Server: %s | %s/12 | %d giây trước",
+															"Server: %s | %s/12 | %d seconds ago",
 															str5,
 															v76,
 															n29
@@ -16615,8 +16615,8 @@ local function fn3(arg)
 
 													local function callback()
 														v29:Notify({
-															Title = "Đang Hop",
-															Content = "Chuẩn bị bay tới server",
+															Title = "Server Hopping",
+															Content = "Preparing to teleport to server",
 															Duration = 3,
 														})
 														local v77 = nil
@@ -16639,8 +16639,8 @@ local function fn3(arg)
 
 														if v77 ~= Enum.TeleportResult.GameEnded then
 															v29:Notify({
-																Title = "Lỗi",
-																Content = "Không vào được server này, thử server khác",
+																Title = "Error",
+																Content = "Could not join this server. Trying another.",
 																Duration = 3,
 															})
 														else
@@ -16650,8 +16650,8 @@ local function fn3(arg)
 																gone = true,
 															})
 															v29:Notify({
-																Title = "Lỗi",
-																Content = "Không vào được server này, thử server khác",
+																Title = "Error",
+																Content = "Could not join this server. Trying another.",
 																Duration = 3,
 															})
 														end
@@ -16664,8 +16664,8 @@ local function fn3(arg)
 											end)
 										then
 											v29:Notify({
-												Title = "Lỗi",
-												Content = "Không thể tải danh sách server",
+												Title = "Error",
+												Content = "Could not load the server list",
 												Duration = 3,
 											})
 										end
@@ -16674,13 +16674,13 @@ local function fn3(arg)
 									end
 
 									local addButton2 = v49.AddButton
-									local tbl13 = { Name = "Dò server: " .. arg6, Debounce = 5 }
+									local tbl13 = { Name = "Search server: " .. arg6, Debounce = 5 }
 
 									local function callback()
 										if v47(arg6, arg10) then
 											v29:Notify({
-												Title = "Dò server",
-												Content = "Server này đang có " .. arg6,
+												Title = "Server Search",
+												Content = "This server has " .. arg6,
 												Duration = 4,
 											})
 											return
@@ -16690,7 +16690,7 @@ local function fn3(arg)
 
 									tbl13.Callback = callback
 									addButton2(v49, tbl13)
-									addButton(v49, { Name = "Làm mới danh sách", Debounce = 5, Callback = fn28 })
+									addButton(v49, { Name = "Refresh List", Debounce = 5, Callback = fn28 })
 									n14 = bit32.bxor(arg9, 385867661)
 
 									return 201511912
@@ -16736,7 +16736,7 @@ local function fn3(arg)
 								local function fn27(arg6, arg7, arg8, arg9)
 									v29:Notify({
 										Title = "Auto Hop",
-										Content = "Đã tìm thấy " .. tostring(arg6) .. " trong server hiện tại",
+										Content = "Found " .. tostring(arg6) .. " in the current server",
 										Duration = 4,
 									})
 
@@ -16769,7 +16769,7 @@ local function fn3(arg)
 
 									v29:Notify({
 										Title = "Auto Hop",
-										Content = tostring(arg6) .. " đã hết, tiếp tục hop",
+										Content = tostring(arg6) .. " is depleted. Continuing to hop.",
 										Duration = 3,
 									})
 									return false
@@ -16837,7 +16837,7 @@ local function fn3(arg)
 
 																		v29:Notify({
 																			Title = "Auto Hop",
-																			Content = "Đang hop " .. tostring(arg6),
+																			Content = "Hopping to " .. tostring(arg6),
 																			Duration = 3,
 																		})
 
@@ -16846,7 +16846,7 @@ local function fn3(arg)
 
 																		v29:Notify({
 																			Title = "Auto Hop",
-																			Content = "Server đầy/lỗi dịch chuyển, thử server khác",
+																			Content = "Server is full or teleport failed. Trying another server.",
 																			Duration = 3,
 																		})
 
@@ -16941,7 +16941,7 @@ local function fn3(arg)
 
 																		v29:Notify({
 																			Title = "Auto Hop",
-																			Content = "Đang hop " .. tostring(arg6),
+																			Content = "Hopping to " .. tostring(arg6),
 																			Duration = 3,
 																		})
 
@@ -16950,7 +16950,7 @@ local function fn3(arg)
 
 																		v29:Notify({
 																			Title = "Auto Hop",
-																			Content = "Server đầy/lỗi dịch chuyển, thử server khác",
+																			Content = "Server is full or teleport failed. Trying another server.",
 																			Duration = 3,
 																		})
 
@@ -17045,7 +17045,7 @@ local function fn3(arg)
 
 																		v29:Notify({
 																			Title = "Auto Hop",
-																			Content = "Đang hop " .. tostring(arg6),
+																			Content = "Hopping to " .. tostring(arg6),
 																			Duration = 3,
 																		})
 
@@ -17054,7 +17054,7 @@ local function fn3(arg)
 
 																		v29:Notify({
 																			Title = "Auto Hop",
-																			Content = "Server đầy/lỗi dịch chuyển, thử server khác",
+																			Content = "Server is full or teleport failed. Trying another server.",
 																			Duration = 3,
 																		})
 
@@ -17161,7 +17161,7 @@ local function fn3(arg)
 
 																		v29:Notify({
 																			Title = "Auto Hop",
-																			Content = "Đang hop " .. tostring(arg6),
+																			Content = "Hopping to " .. tostring(arg6),
 																			Duration = 3,
 																		})
 
@@ -17170,7 +17170,7 @@ local function fn3(arg)
 
 																		v29:Notify({
 																			Title = "Auto Hop",
-																			Content = "Server đầy/lỗi dịch chuyển, thử server khác",
+																			Content = "Server is full or teleport failed. Trying another server.",
 																			Duration = 3,
 																		})
 
@@ -17276,7 +17276,7 @@ local function fn3(arg)
 
 																	v29:Notify({
 																		Title = "Auto Hop",
-																		Content = "Đang hop " .. tostring(arg6),
+																		Content = "Hopping to " .. tostring(arg6),
 																		Duration = 3,
 																	})
 
@@ -17285,7 +17285,7 @@ local function fn3(arg)
 
 																	v29:Notify({
 																		Title = "Auto Hop",
-																		Content = "Server đầy/lỗi dịch chuyển, thử server khác",
+																		Content = "Server is full or teleport failed. Trying another server.",
 																		Duration = 3,
 																	})
 
@@ -17395,7 +17395,7 @@ local function fn3(arg)
 
 																	v29:Notify({
 																		Title = "Auto Hop",
-																		Content = "Đang hop " .. tostring(arg6),
+																		Content = "Hopping to " .. tostring(arg6),
 																		Duration = 3,
 																	})
 
@@ -17404,7 +17404,7 @@ local function fn3(arg)
 
 																	v29:Notify({
 																		Title = "Auto Hop",
-																		Content = "Server đầy/lỗi dịch chuyển, thử server khác",
+																		Content = "Server is full or teleport failed. Trying another server.",
 																		Duration = 3,
 																	})
 
@@ -17499,7 +17499,7 @@ local function fn3(arg)
 
 																	v29:Notify({
 																		Title = "Auto Hop",
-																		Content = "Đang hop " .. tostring(arg6),
+																		Content = "Hopping to " .. tostring(arg6),
 																		Duration = 3,
 																	})
 
@@ -17508,7 +17508,7 @@ local function fn3(arg)
 
 																	v29:Notify({
 																		Title = "Auto Hop",
-																		Content = "Server đầy/lỗi dịch chuyển, thử server khác",
+																		Content = "Server is full or teleport failed. Trying another server.",
 																		Duration = 3,
 																	})
 
@@ -17603,7 +17603,7 @@ local function fn3(arg)
 
 																	v29:Notify({
 																		Title = "Auto Hop",
-																		Content = "Đang hop " .. tostring(arg6),
+																		Content = "Hopping to " .. tostring(arg6),
 																		Duration = 3,
 																	})
 
@@ -17612,7 +17612,7 @@ local function fn3(arg)
 
 																	v29:Notify({
 																		Title = "Auto Hop",
-																		Content = "Server đầy/lỗi dịch chuyển, thử server khác",
+																		Content = "Server is full or teleport failed. Trying another server.",
 																		Duration = 3,
 																	})
 
@@ -17722,7 +17722,7 @@ local function fn3(arg)
 
 																v29:Notify({
 																	Title = "Auto Hop",
-																	Content = "Đang hop " .. tostring(arg6),
+																	Content = "Hopping to " .. tostring(arg6),
 																	Duration = 3,
 																})
 
@@ -17731,7 +17731,7 @@ local function fn3(arg)
 
 																v29:Notify({
 																	Title = "Auto Hop",
-																	Content = "Server đầy/lỗi dịch chuyển, thử server khác",
+																	Content = "Server is full or teleport failed. Trying another server.",
 																	Duration = 3,
 																})
 
@@ -17841,7 +17841,7 @@ local function fn3(arg)
 
 																v29:Notify({
 																	Title = "Auto Hop",
-																	Content = "Đang hop " .. tostring(arg6),
+																	Content = "Hopping to " .. tostring(arg6),
 																	Duration = 3,
 																})
 
@@ -17850,7 +17850,7 @@ local function fn3(arg)
 
 																v29:Notify({
 																	Title = "Auto Hop",
-																	Content = "Server đầy/lỗi dịch chuyển, thử server khác",
+																	Content = "Server is full or teleport failed. Trying another server.",
 																	Duration = 3,
 																})
 
@@ -17945,7 +17945,7 @@ local function fn3(arg)
 
 																v29:Notify({
 																	Title = "Auto Hop",
-																	Content = "Đang hop " .. tostring(arg6),
+																	Content = "Hopping to " .. tostring(arg6),
 																	Duration = 3,
 																})
 
@@ -17954,7 +17954,7 @@ local function fn3(arg)
 
 																v29:Notify({
 																	Title = "Auto Hop",
-																	Content = "Server đầy/lỗi dịch chuyển, thử server khác",
+																	Content = "Server is full or teleport failed. Trying another server.",
 																	Duration = 3,
 																})
 
@@ -18045,7 +18045,7 @@ local function fn3(arg)
 
 																v29:Notify({
 																	Title = "Auto Hop",
-																	Content = "Đang hop " .. tostring(arg6),
+																	Content = "Hopping to " .. tostring(arg6),
 																	Duration = 3,
 																})
 
@@ -18054,7 +18054,7 @@ local function fn3(arg)
 
 																v29:Notify({
 																	Title = "Auto Hop",
-																	Content = "Server đầy/lỗi dịch chuyển, thử server khác",
+																	Content = "Server is full or teleport failed. Trying another server.",
 																	Duration = 3,
 																})
 
@@ -18115,7 +18115,7 @@ local function fn3(arg)
 									flag7 = false
 									v29:Notify({
 										Title = "Auto Hop",
-										Content = "Chưa chọn sự kiện",
+										Content = "No event selected",
 										Duration = 3,
 									})
 									return true
@@ -20083,17 +20083,17 @@ local function fn3(arg)
 												local v53, v54 = t1113.NextServer(v52 .. "\\visited.json")
 												local v55 = v38
 												local notify = v38.Notify
-												local tbl13 = { Title = "Dò server" }
+												local tbl13 = { Title = "Server Search" }
 												local content
 
 												if v53 then
-													content = "Đang qua server khác để tìm "
+													content = "Switching servers to find "
 														.. tostring(arg6)
-														.. " (còn "
+														.. " ("
 														.. v54
-														.. " server chưa ghé)"
+														.. " servers left to visit)"
 												else
-													content = "Chưa lấy được server mới, thử lại sau"
+													content = "Could not get a new server. Try again later."
 												end
 
 												tbl13.Content = content
@@ -20132,8 +20132,8 @@ local function fn3(arg)
 														not pcall(function()
 															local notify = v38.Notify
 															local tbl14 = {
-																Title = "Đang quét",
-																Content = "Đang tải dữ liệu...",
+																Title = "Scanning",
+																Content = "Loading data...",
 																Duration = 2,
 															}
 
@@ -20278,21 +20278,21 @@ local function fn3(arg)
 															local str4
 
 															if #tbl15 > 0 then
-																str4 = "Tìm thấy " .. #tbl15 .. " server"
+																str4 = "Found " .. #tbl15 .. " server"
 															elseif hopApiFailed then
 																str4 =
-																	"Không kết nối được tới danh sách chung. Kiểm tra mạng rồi bấm Làm mới danh sách."
+																	"Could not connect to the shared list. Check your connection and press Refresh List."
 															elseif not (#v56 > 0) then
 																str4 =
-																	"Chưa có người dùng hub nào báo server. Hãy bấm nút Dò server để tự tìm."
+																	"No hub users have reported a server yet. Press Server Search to find one."
 															else
 																str4 =
-																	"Chỉ có server bạn đang đứng. Hãy bấm nút Dò server để tự tìm."
+																	"Only your current server is available. Press Server Search to find another."
 															end
 
 															local insert = table.insert
 															local v68 = tbl13
-															local v69 = v53:AddParagraph("Kết quả", str4)
+															local v69 = v53:AddParagraph("Results", str4)
 															insert(v68, v69)
 
 															if #tbl15 == 0 and arg11 > 0 then
@@ -20316,13 +20316,13 @@ local function fn3(arg)
 																	local str6
 
 																	if (tonumber(v75.wait) or 0) <= 0 then
-																		str6 = "Đang đủ 4 tiếng"
+																		str6 = "Server is 4 hours old"
 																	else
-																		str6 = "Còn " .. t1113.fn20(v75.wait)
+																		str6 = "Remaining " .. t1113.fn20(v75.wait)
 																	end
 
 																	v78 = format2(
-																		"%s | %s/12 | báo %d phút trước",
+																		"%s | %s/12 | reported %d minutes ago",
 																		str6,
 																		tostring(v75.player_count or "?"),
 																		math.floor((tonumber(v75.age) or 0) / 60)
@@ -20336,7 +20336,7 @@ local function fn3(arg)
 																		v80 = v79(playerCount)
 																		n31 = tonumber(v75.age) or 0
 																		v78 = format(
-																			"Server: %s | %s/12 | %d giây trước",
+																			"Server: %s | %s/12 | %d seconds ago",
 																			str5,
 																			v80,
 																			n31
@@ -20350,7 +20350,7 @@ local function fn3(arg)
 																	v80 = v79(playerCount)
 																	n31 = tonumber(v75.age) or 0
 																	v78 = format(
-																		"Server: %s | %s/12 | %d giây trước",
+																		"Server: %s | %s/12 | %d seconds ago",
 																		str5,
 																		v80,
 																		n31
@@ -20362,8 +20362,8 @@ local function fn3(arg)
 
 																local function callback()
 																	v38:Notify({
-																		Title = "Đang Hop",
-																		Content = "Chuẩn bị bay tới server",
+																		Title = "Server Hopping",
+																		Content = "Preparing to teleport to server",
 																		Duration = 3,
 																	})
 																	local v81 = nil
@@ -20387,8 +20387,8 @@ local function fn3(arg)
 
 																	if v81 ~= Enum.TeleportResult.GameEnded then
 																		v38:Notify({
-																			Title = "Lỗi",
-																			Content = "Không vào được server này, thử server khác",
+																			Title = "Error",
+																			Content = "Could not join this server. Trying another.",
 																			Duration = 3,
 																		})
 																	else
@@ -20398,8 +20398,8 @@ local function fn3(arg)
 																			gone = true,
 																		})
 																		v38:Notify({
-																			Title = "Lỗi",
-																			Content = "Không vào được server này, thử server khác",
+																			Title = "Error",
+																			Content = "Could not join this server. Trying another.",
 																			Duration = 3,
 																		})
 																	end
@@ -20412,8 +20412,8 @@ local function fn3(arg)
 														end)
 													then
 														v38:Notify({
-															Title = "Lỗi",
-															Content = "Không thể tải danh sách server",
+															Title = "Error",
+															Content = "Could not load the server list",
 															Duration = 3,
 														})
 													end
@@ -20422,13 +20422,13 @@ local function fn3(arg)
 												end
 
 												local addButton2 = v53.AddButton
-												local tbl14 = { Name = "Dò server: " .. arg6, Debounce = 5 }
+												local tbl14 = { Name = "Search server: " .. arg6, Debounce = 5 }
 
 												local function callback()
 													if v48(arg6, arg10) then
 														v38:Notify({
-															Title = "Dò server",
-															Content = "Server này đang có " .. arg6,
+															Title = "Server Search",
+															Content = "This server has " .. arg6,
 															Duration = 4,
 														})
 														return
@@ -20440,7 +20440,7 @@ local function fn3(arg)
 												addButton2(v53, tbl14)
 												addButton(
 													v53,
-													{ Name = "Làm mới danh sách", Debounce = 5, Callback = fn31 }
+													{ Name = "Refresh List", Debounce = 5, Callback = fn31 }
 												)
 												n18 = bit32.bxor(arg9, 385867661)
 
@@ -20491,9 +20491,9 @@ local function fn3(arg)
 									local function fn27(arg6, arg7, arg8, arg9)
 										v38:Notify({
 											Title = "Auto Hop",
-											Content = "Đã tìm thấy "
+											Content = "Found "
 												.. tostring(arg6)
-												.. " trong server hiện tại",
+												.. " in the current server",
 											Duration = 4,
 										})
 
@@ -20526,7 +20526,7 @@ local function fn3(arg)
 
 										v38:Notify({
 											Title = "Auto Hop",
-											Content = tostring(arg6) .. " đã hết, tiếp tục hop",
+											Content = tostring(arg6) .. " is depleted. Continuing to hop.",
 											Duration = 3,
 										})
 										return false
@@ -20594,7 +20594,7 @@ local function fn3(arg)
 
 																			v38:Notify({
 																				Title = "Auto Hop",
-																				Content = "Đang hop "
+																				Content = "Hopping to "
 																					.. tostring(arg6),
 																				Duration = 3,
 																			})
@@ -20604,7 +20604,7 @@ local function fn3(arg)
 
 																			v38:Notify({
 																				Title = "Auto Hop",
-																				Content = "Server đầy/lỗi dịch chuyển, thử server khác",
+																				Content = "Server is full or teleport failed. Trying another server.",
 																				Duration = 3,
 																			})
 
@@ -20699,7 +20699,7 @@ local function fn3(arg)
 
 																			v38:Notify({
 																				Title = "Auto Hop",
-																				Content = "Đang hop "
+																				Content = "Hopping to "
 																					.. tostring(arg6),
 																				Duration = 3,
 																			})
@@ -20709,7 +20709,7 @@ local function fn3(arg)
 
 																			v38:Notify({
 																				Title = "Auto Hop",
-																				Content = "Server đầy/lỗi dịch chuyển, thử server khác",
+																				Content = "Server is full or teleport failed. Trying another server.",
 																				Duration = 3,
 																			})
 
@@ -20804,7 +20804,7 @@ local function fn3(arg)
 
 																			v38:Notify({
 																				Title = "Auto Hop",
-																				Content = "Đang hop "
+																				Content = "Hopping to "
 																					.. tostring(arg6),
 																				Duration = 3,
 																			})
@@ -20814,7 +20814,7 @@ local function fn3(arg)
 
 																			v38:Notify({
 																				Title = "Auto Hop",
-																				Content = "Server đầy/lỗi dịch chuyển, thử server khác",
+																				Content = "Server is full or teleport failed. Trying another server.",
 																				Duration = 3,
 																			})
 
@@ -20921,7 +20921,7 @@ local function fn3(arg)
 
 																			v38:Notify({
 																				Title = "Auto Hop",
-																				Content = "Đang hop "
+																				Content = "Hopping to "
 																					.. tostring(arg6),
 																				Duration = 3,
 																			})
@@ -20931,7 +20931,7 @@ local function fn3(arg)
 
 																			v38:Notify({
 																				Title = "Auto Hop",
-																				Content = "Server đầy/lỗi dịch chuyển, thử server khác",
+																				Content = "Server is full or teleport failed. Trying another server.",
 																				Duration = 3,
 																			})
 
@@ -21037,7 +21037,7 @@ local function fn3(arg)
 
 																		v38:Notify({
 																			Title = "Auto Hop",
-																			Content = "Đang hop " .. tostring(arg6),
+																			Content = "Hopping to " .. tostring(arg6),
 																			Duration = 3,
 																		})
 
@@ -21046,7 +21046,7 @@ local function fn3(arg)
 
 																		v38:Notify({
 																			Title = "Auto Hop",
-																			Content = "Server đầy/lỗi dịch chuyển, thử server khác",
+																			Content = "Server is full or teleport failed. Trying another server.",
 																			Duration = 3,
 																		})
 
@@ -21156,7 +21156,7 @@ local function fn3(arg)
 
 																		v38:Notify({
 																			Title = "Auto Hop",
-																			Content = "Đang hop " .. tostring(arg6),
+																			Content = "Hopping to " .. tostring(arg6),
 																			Duration = 3,
 																		})
 
@@ -21165,7 +21165,7 @@ local function fn3(arg)
 
 																		v38:Notify({
 																			Title = "Auto Hop",
-																			Content = "Server đầy/lỗi dịch chuyển, thử server khác",
+																			Content = "Server is full or teleport failed. Trying another server.",
 																			Duration = 3,
 																		})
 
@@ -21260,7 +21260,7 @@ local function fn3(arg)
 
 																		v38:Notify({
 																			Title = "Auto Hop",
-																			Content = "Đang hop " .. tostring(arg6),
+																			Content = "Hopping to " .. tostring(arg6),
 																			Duration = 3,
 																		})
 
@@ -21269,7 +21269,7 @@ local function fn3(arg)
 
 																		v38:Notify({
 																			Title = "Auto Hop",
-																			Content = "Server đầy/lỗi dịch chuyển, thử server khác",
+																			Content = "Server is full or teleport failed. Trying another server.",
 																			Duration = 3,
 																		})
 
@@ -21364,7 +21364,7 @@ local function fn3(arg)
 
 																		v38:Notify({
 																			Title = "Auto Hop",
-																			Content = "Đang hop " .. tostring(arg6),
+																			Content = "Hopping to " .. tostring(arg6),
 																			Duration = 3,
 																		})
 
@@ -21373,7 +21373,7 @@ local function fn3(arg)
 
 																		v38:Notify({
 																			Title = "Auto Hop",
-																			Content = "Server đầy/lỗi dịch chuyển, thử server khác",
+																			Content = "Server is full or teleport failed. Trying another server.",
 																			Duration = 3,
 																		})
 
@@ -21483,7 +21483,7 @@ local function fn3(arg)
 
 																	v38:Notify({
 																		Title = "Auto Hop",
-																		Content = "Đang hop " .. tostring(arg6),
+																		Content = "Hopping to " .. tostring(arg6),
 																		Duration = 3,
 																	})
 
@@ -21492,7 +21492,7 @@ local function fn3(arg)
 
 																	v38:Notify({
 																		Title = "Auto Hop",
-																		Content = "Server đầy/lỗi dịch chuyển, thử server khác",
+																		Content = "Server is full or teleport failed. Trying another server.",
 																		Duration = 3,
 																	})
 
@@ -21602,7 +21602,7 @@ local function fn3(arg)
 
 																	v38:Notify({
 																		Title = "Auto Hop",
-																		Content = "Đang hop " .. tostring(arg6),
+																		Content = "Hopping to " .. tostring(arg6),
 																		Duration = 3,
 																	})
 
@@ -21611,7 +21611,7 @@ local function fn3(arg)
 
 																	v38:Notify({
 																		Title = "Auto Hop",
-																		Content = "Server đầy/lỗi dịch chuyển, thử server khác",
+																		Content = "Server is full or teleport failed. Trying another server.",
 																		Duration = 3,
 																	})
 
@@ -21706,7 +21706,7 @@ local function fn3(arg)
 
 																	v38:Notify({
 																		Title = "Auto Hop",
-																		Content = "Đang hop " .. tostring(arg6),
+																		Content = "Hopping to " .. tostring(arg6),
 																		Duration = 3,
 																	})
 
@@ -21715,7 +21715,7 @@ local function fn3(arg)
 
 																	v38:Notify({
 																		Title = "Auto Hop",
-																		Content = "Server đầy/lỗi dịch chuyển, thử server khác",
+																		Content = "Server is full or teleport failed. Trying another server.",
 																		Duration = 3,
 																	})
 
@@ -21806,7 +21806,7 @@ local function fn3(arg)
 
 																	v38:Notify({
 																		Title = "Auto Hop",
-																		Content = "Đang hop " .. tostring(arg6),
+																		Content = "Hopping to " .. tostring(arg6),
 																		Duration = 3,
 																	})
 
@@ -21815,7 +21815,7 @@ local function fn3(arg)
 
 																	v38:Notify({
 																		Title = "Auto Hop",
-																		Content = "Server đầy/lỗi dịch chuyển, thử server khác",
+																		Content = "Server is full or teleport failed. Trying another server.",
 																		Duration = 3,
 																	})
 
@@ -21876,7 +21876,7 @@ local function fn3(arg)
 										flag8 = false
 										v38:Notify({
 											Title = "Auto Hop",
-											Content = "Chưa chọn sự kiện",
+											Content = "No event selected",
 											Duration = 3,
 										})
 										return true
@@ -45087,517 +45087,517 @@ setreadonly(gg, true)
 				HttpService = game:GetService("HttpService")
 
 				t11 = {
-					["Đang tắt"] = "Off",
-					["Bật nhiều việc cùng lúc thì làm lần lượt theo số bên dưới, số nhỏ làm trước. Tắt là dùng thứ tự mặc định."] = "With several tasks on, run them by the numbers below, lowest first. Off uses the default order.",
-					["Trả mọi số về mặc định"] = "Put every number back to default",
-					["Auto Farm, Bones, Chest... lúc nào cũng có việc để làm, nên cho số lớn. Đặt số nhỏ thì các việc xếp sau không tới lượt."] = "Auto Farm, Bones, Chest... always have work, so give them a large number. With a small one, later tasks never get a turn.",
-					["Đang dùng thứ tự mặc định. Bật Custom Task Order để tự xếp."] = "Using the default order. Turn on Custom Task Order to set your own.",
-					["Chưa bật việc nào."] = "No task is on.",
-					["Hang boss chỉ có ở Sea 3"] = "Lairs only appear in Sea 3",
-					["Chờ việc ưu tiên hơn xong"] = "Waiting for a higher priority task",
-					["Server này chưa có hang mở được"] = "No open lair in this server",
-					["Đang đổi server để tìm hang"] = "Switching servers to find a lair",
-					["Tự tới đảo hang boss, mở cửa, gom chìa và đánh boss"] = "Travel to the lair island, open it, collect the keys and fight the boss",
-					["Server không có hang mở được thì tự đổi server để tìm (cần bật Auto Lair)"] = "Switch servers when there is no open lair (needs Auto Lair)",
-					["Máu thấp, lùi ra chờ hồi"] = "Low health, backing off to recover",
-					["Ra cổng thoát"] = "Going to the exit",
-					["Chờ boss"] = "Waiting for the boss",
-					["Đủ chìa, về cửa boss"] = "All keys found, going to the boss door",
-					["Tới bệ gọi boss"] = "Going to the boss pad",
-					["Mang chìa tới cửa boss"] = "Carrying the key to the boss door",
-					["Nhặt chìa"] = "Picking up a key",
-					["Chờ quái"] = "Waiting for enemies",
-					["Mua thuyền đi tìm hang"] = "Buying a boat to look for a lair",
-					["Đã dừng dò, bật lại Hop Find Lair để dò tiếp"] = "Search stopped, switch Hop Find Lair on again to continue",
-					["Lên thuyền"] = "Boarding the boat",
-					["Chưa có thuyền nào để đi nhờ"] = "No crewed boat to ride yet",
-					["Ngồi nhờ thuyền chờ đảo hang"] = "Riding along, waiting for a lair island",
-					["Thuyền hết ghế, bay theo thuyền"] = "No free seat, flying along",
-					["Bay tới thuyền đi nhờ"] = "Flying to the boat",
-					["Lên lái thuyền giúp bạn"] = "Taking the helm",
-					["Bay tới chỗ boss"] = "Flying to the boss",
-					["Đánh thuyền cướp biển"] = "Fighting pirate ships",
-					["Lái né quái biển"] = "Steering away from sea enemies",
-					["Đi nhờ thuyền người khác để tìm đảo hang, ghế lái trống thì tự lái, không mua thuyền (cần bật Auto Lair)"] = "Ride a friend's boat to find a lair island, steering it when the helm is free, never buys a boat (needs Auto Lair)",
-					["Đánh Sea Beast đang bắn thuyền"] = "Fighting the Sea Beast attacking the boat",
-					["Bay về thuyền"] = "Flying back to the boat",
-					["Máu thấp, bay lên cao chờ hồi"] = "Low health, flying up to recover",
-					["Lái thuyền tìm hang ở Danger 6"] = "Sailing Danger 6 to find a lair",
-					["Lái thuyền ở Danger 6 chờ đảo hang hiện ra, tự mua thuyền đã chọn (tốn Beli)"] = "Sail around Danger 6 until a lair island appears, buying the selected boat (costs Beli)",
-					["Lấy relic trong rương"] = "Taking the relics",
-					["Tới rương relic"] = "Going to the relic chest",
-					["Vào hang"] = "Entering the lair",
-					["Chờ cửa hang mở"] = "Waiting for the lair to open",
-					["Đánh bản sao ở Gương Đen"] = "Fighting the Dark Mirror clone",
-					["Gọi bản sao ở Gương Đen"] = "Summoning the Dark Mirror clone",
-					["Server này chưa có đảo hang boss"] = "No lair island in this server",
-					["Không có boss, đang đổi server..."] = "Boss not found. Switching servers...",
-					["Boss đã chết, đang đổi server..."] = "Boss defeated. Switching servers...",
-					["Tự làm nhiệm vụ Yama cho CDK"] = "Automatically complete Yama CDK trials",
-					["Tự làm nhiệm vụ Tushita cho CDK"] = "Automatically complete Tushita CDK trials",
-					["Dịch chuyển bằng chiêu C của trái Portal"] = "Teleport using the Portal fruit C skill",
-					["Tự động cộng điểm cận chiến theo số điểm đã chọn."] = "Automatically allocate stat points to Melee using the selected amount.",
+					["Disabled"] = "Off",
+					["When multiple tasks are enabled, they run in the order below. Lower numbers run first. Turn this off to use the default order."] = "With several tasks on, run them by the numbers below, lowest first. Off uses the default order.",
+					["Reset all numbers to default"] = "Put every number back to default",
+					["Auto Farm, Bones, Chest, and similar tasks are always available, so give them higher numbers. Lower numbers may prevent later tasks from running."] = "Auto Farm, Bones, Chest... always have work, so give them a large number. With a small one, later tasks never get a turn.",
+					["Using the default order. Enable Custom Task Order to customize it."] = "Using the default order. Turn on Custom Task Order to set your own.",
+					["No tasks are enabled."] = "No task is on.",
+					["Boss lairs are only available in Sea 3"] = "Lairs only appear in Sea 3",
+					["Waiting for a higher-priority task to finish"] = "Waiting for a higher priority task",
+					["There is no accessible lair in this server"] = "No open lair in this server",
+					["Switching servers to find a lair"] = "Switching servers to find a lair",
+					["Automatically travel to the boss lair, open the door, collect keys, and fight the boss"] = "Travel to the lair island, open it, collect the keys and fight the boss",
+					["Automatically switch servers if no accessible lair is available (requires Auto Lair)"] = "Switch servers when there is no open lair (needs Auto Lair)",
+					["Low health. Move back and wait to recover."] = "Low health, backing off to recover",
+					["Go to the exit gate"] = "Going to the exit",
+					["Waiting for boss"] = "Waiting for the boss",
+					["Keys collected. Return to the boss door."] = "All keys found, going to the boss door",
+					["Go to the boss summoning platform"] = "Going to the boss pad",
+					["Bring the key to the boss door"] = "Carrying the key to the boss door",
+					["Collect key"] = "Picking up a key",
+					["Waiting for enemies"] = "Waiting for enemies",
+					["Buy a boat to search for the lair"] = "Buying a boat to look for a lair",
+					["Search stopped. Enable Hop Find Lair to continue."] = "Search stopped, switch Hop Find Lair on again to continue",
+					["Board the boat"] = "Boarding the boat",
+					["No boat is available to ride"] = "No crewed boat to ride yet",
+					["Ride along and wait for the lair island"] = "Riding along, waiting for a lair island",
+					["The boat is full. Following it by flight."] = "No free seat, flying along",
+					["Fly to a boat to ride"] = "Flying to the boat",
+					["Take the helm to help your teammate"] = "Taking the helm",
+					["Fly to the boss"] = "Flying to the boss",
+					["Attack the pirate ship"] = "Fighting pirate ships",
+					["Steer to avoid sea monsters"] = "Steering away from sea enemies",
+					["Ride another player's boat to find the lair island. Take the helm if it is free; do not buy a boat (Auto Lair must be enabled)."] = "Ride a friend's boat to find a lair island, steering it when the helm is free, never buys a boat (needs Auto Lair)",
+					["Attack the Sea Beast targeting the boat"] = "Fighting the Sea Beast attacking the boat",
+					["Fly back to the boat"] = "Flying back to the boat",
+					["Low health. Fly higher and wait to recover."] = "Low health, flying up to recover",
+					["Pilot the boat to search for a lair at Danger 6"] = "Sailing Danger 6 to find a lair",
+					["Sail around Danger 6 until the lair island appears. Automatically buy the selected boat (costs Beli)."] = "Sail around Danger 6 until a lair island appears, buying the selected boat (costs Beli)",
+					["Collect the relic from the chest"] = "Taking the relics",
+					["Go to the relic chest"] = "Going to the relic chest",
+					["Enter the lair"] = "Entering the lair",
+					["Wait for the lair door to open"] = "Waiting for the lair to open",
+					["Fight the copy at the Black Mirror"] = "Fighting the Dark Mirror clone",
+					["Summon the copy at the Black Mirror"] = "Summoning the Dark Mirror clone",
+					["This server has no boss lair island"] = "No lair island in this server",
+					["No boss found. Switching servers..."] = "Boss not found. Switching servers...",
+					["Boss is dead. Switching servers..."] = "Boss defeated. Switching servers...",
+					["Automatically complete the Yama quest for CDK"] = "Automatically complete Yama CDK trials",
+					["Automatically complete the Tushita quest for CDK"] = "Automatically complete Tushita CDK trials",
+					["Teleport using Portal Fruit move C"] = "Teleport using the Portal fruit C skill",
+					["Automatically assign the selected number of points to Melee."] = "Automatically allocate stat points to Melee using the selected amount.",
 				}
 
-				t11["Tự động cộng điểm kiếm theo số điểm đã chọn."] =
+				t11["Automatically assign the selected number of points to Sword."] =
 					"Automatically allocate stat points to Sword using the selected amount."
-				t11["Tự động cộng điểm súng theo số điểm đã chọn."] =
+				t11["Automatically assign the selected number of points to Gun."] =
 					"Automatically allocate stat points to Gun using the selected amount."
-				t11["Tự động cộng điểm Trái Ác Quỷ theo số điểm đã chọn."] =
+				t11["Automatically assign the selected number of points to Blox Fruit."] =
 					"Automatically allocate stat points to Blox Fruit using the selected amount."
 			end
 
-			t11["Tự động cộng điểm phòng thủ theo số điểm đã chọn."] =
+			t11["Automatically assign the selected number of points to Defense."] =
 				"Automatically allocate stat points to Defense using the selected amount."
-			t11["Đã tắt cả ba chế độ CDK."] = "All three CDK modes are off."
+			t11["All three CDK modes have been disabled."] = "All three CDK modes are off."
 			local n12
 			n12 = n9 + v5
-			t11["Tự lấy CDK khi có 2 kiếm đủ 350 mastery"] =
+			t11["Automatically obtain CDK when both swords reach 350 mastery"] =
 				"Automatically obtain CDK when both swords reach 350 mastery"
-			t11["Đã có Cursed Dual Katana."] = "Cursed Dual Katana obtained."
-			t11["Cần có Yama và Tushita."] = "Yama and Tushita are required."
-			t11["Cần Yama và Tushita đạt 350 mastery."] = "Yama and Tushita need 350 mastery each."
-			t11["Đang mở cửa CDK..."] = "Opening the CDK door..."
-			t11["CDK: Bệ kiếm / nhiệm vụ cuối"] = "CDK: Pedestals / final quest"
-			t11["Đang nhận nhiệm vụ Tushita..."] = "Starting the Tushita trial..."
-			t11["Đang nhận nhiệm vụ Yama..."] = "Starting the Yama trial..."
-			t11["CDK: Nhiệm vụ Tushita"] = "CDK: Tushita quests"
-			t11["CDK: Nhiệm vụ Yama"] = "CDK: Yama quests"
-			t11["Chưa xử lý được nhiệm vụ CDK."] = "Unable to process the CDK quest."
-			t11["Tự động né khi đối thủ dùng chiêu trong trận đấu sau trial"] =
+			t11["Cursed Dual Katana already obtained."] = "Cursed Dual Katana obtained."
+			t11["Yama and Tushita are required."] = "Yama and Tushita are required."
+			t11["Yama and Tushita must both reach 350 mastery."] = "Yama and Tushita need 350 mastery each."
+			t11["Opening the CDK door..."] = "Opening the CDK door..."
+			t11["CDK: Sword pedestal / final quest"] = "CDK: Pedestals / final quest"
+			t11["Accepting the Tushita quest..."] = "Starting the Tushita trial..."
+			t11["Accepting the Yama quest..."] = "Starting the Yama trial..."
+			t11["CDK: Tushita Quest"] = "CDK: Tushita quests"
+			t11["CDK: Yama Quest"] = "CDK: Yama quests"
+			t11["Could not process the CDK quest."] = "Unable to process the CDK quest."
+			t11["Automatically dodge enemy abilities during the post-trial fight"] =
 				"Automatically dodge enemy skills during the fight after trials"
-			t11["Hoạt động với Trái Gravity 100 mastery"] = "Works with Gravity Fruit at 100 mastery"
-			t11["Bạn không có Hunter Cape. Tốc độ tối đa là 200 stud/giây."] =
+			t11["Works with Gravity Fruit at 100 mastery"] = "Works with Gravity Fruit at 100 mastery"
+			t11["You do not have Hunter Cape. Maximum speed is 200 studs/second."] =
 				"You do not own a Hunter Cape. Tween speed is limited to 200 studs/s."
-			t11["Chưa trang bị được Hunter Cape. Tốc độ tối đa là 200 stud/giây."] =
+			t11["Could not equip Hunter Cape. Maximum speed is 200 studs/second."] =
 				"Unable to equip Hunter Cape. Tween speed is limited to 200 studs/s."
-			t11["Đổi ngôn ngữ giao diện ngay lập tức."] = "Change the interface language instantly."
-			t11["Tự đổi server khi không có boss hoặc boss đã chết. Cần bật Auto Farm Boss."] =
+			t11["Change the interface language instantly."] = "Change the interface language instantly."
+			t11["Automatically switch servers when the boss is missing or defeated. Auto Farm Boss must be enabled."] =
 				"Switch servers when the selected boss is absent or defeated. Requires Auto Farm Boss."
-			t11["Đang kiểm tra..."] = "Checking..."
-			t11["Đang tải dữ liệu..."] = "Loading data..."
-			t11["Đang đếm..."] = "Counting..."
-			t11["Đang tính toán..."] = "Calculating..."
-			t11["Không xác định"] = "Unknown"
-			t11["Đang chờ tải Map..."] = "Waiting for the map to load..."
-			t11["Đang tải tiến độ..."] = "Loading progress..."
-			t11["Auto Secret Quest đang tắt."] = "Auto Secret Quest is disabled."
-			t11["Bật Auto Secret Quest để kiểm tra hint server."] =
+			t11["Checking..."] = "Checking..."
+			t11["Loading data..."] = "Loading data..."
+			t11["Counting..."] = "Counting..."
+			t11["Calculating..."] = "Calculating..."
+			t11["Unknown"] = "Unknown"
+			t11["Waiting for map to load..."] = "Waiting for the map to load..."
+			t11["Loading progress..."] = "Loading progress..."
+			t11["Auto Secret Quest is disabled."] = "Auto Secret Quest is disabled."
+			t11["Enable Auto Secret Quest to check the server hint."] =
 				"Enable Auto Secret Quest to check server hints."
-			t11["Đang kiểm tra quest..."] = "Checking quests..."
-			t11["Secret Quest chỉ hỗ trợ Sea 1."] = "Secret Quest only supports Sea 1."
+			t11["Checking quest..."] = "Checking quests..."
+			t11["Secret Quest only supports Sea 1."] = "Secret Quest only supports Sea 1."
 
-			t11["Bay đến NPC rồi random Winter bằng 250 Candy"] =
+			t11["Travel to the NPC and roll for Winter using 250 Candy"] =
 				"Travel to the NPC and roll Winter rewards with 250 Candy"
-			t11["Tự đến khu thả quà và nhặt quà sự kiện mỗi giờ"] =
+			t11["Automatically go to the hourly present drop and collect event presents"] =
 				"Automatically travel to the hourly present drop and collect presents"
-			t11["Tự mở Holiday Gift trong nhân vật hoặc ba lô để nhận vật phẩm"] =
+			t11["Automatically open Holiday Gifts in your character or Backpack to receive items"] =
 				"Automatically open Holiday Gifts in your character or Backpack to receive items"
-			t11["Tự cất Holiday Gift đang cầm hoặc trong ba lô vào kho"] =
+			t11["Automatically store Holiday Gifts held or in your Backpack"] =
 				"Automatically store Holiday Gifts held or in your Backpack in your inventory"
-			t11["Tự đến Tree Elf triệu hồi Krampus khi đủ nguyên liệu"] =
+			t11["Automatically visit Tree Elf and summon Krampus when you have enough materials"] =
 				"Automatically travel to Tree Elf and summon Krampus when you have the required materials"
-			t11["Event Giáng sinh đang tắt."] = "Christmas Event is off."
-			t11["Tự động làm nhiệm vụ ống khói và giao quà"] =
+			t11["Christmas Event is disabled."] = "Christmas Event is off."
+			t11["Automatically complete chimney quests and deliver presents"] =
 				"Automatically complete chimney quests and deliver presents"
-			t11["Tự động phá hộp quà và đánh quái trong hộp"] =
+			t11["Automatically break gift boxes and defeat the enemies inside"] =
 				"Automatically break gift boxes and defeat the enemies inside"
-			t11["Tự động vào khu boss và farm Krampus"] = "Automatically enter the boss area and farm Krampus"
-			t11["Đổi 10 Christmas Stocking với Santa khi hết lượt giao quà"] =
+			t11["Automatically enter the boss area and farm Krampus"] = "Automatically enter the boss area and farm Krampus"
+			t11["Trade 10 Christmas Stockings with Santa when delivery attempts run out"] =
 				"Trade 10 Christmas Stockings with Santa when deliveries run out"
-			t11["Auto Combat V2 đang tắt."] = "Auto Combat V2 is off."
-			t11["Đang kiểm tra Combat V2..."] = "Checking Combat V2..."
-			t11["Tự động lấy võ Combat V2 ( Beta )"] = "Automatically obtain Combat V2 ( Beta )"
-			t11["Cần về Sea 1"] = "Return to Sea 1"
-			t11["Chưa có quest phù hợp; đang chờ sự kiện hoặc kiểm tra lại."] =
+			t11["Auto Combat V2 is disabled."] = "Auto Combat V2 is off."
+			t11["Checking Combat V2..."] = "Checking Combat V2..."
+			t11["Automatically obtain Combat V2 (Beta)"] = "Automatically obtain Combat V2 ( Beta )"
+			t11["Return to Sea 1"] = "Return to Sea 1"
+			t11["No suitable quest is available. Waiting for an event or checking again."] =
 				"No suitable quest available. Waiting for an event or checking again."
-			t11["Server chưa có hint sự kiện."] = "No event hint available on this server."
-			t11["Không đọc được hint server."] = "Unable to read the server hint."
+			t11["No event hint is available on this server."] = "No event hint available on this server."
+			t11["Could not read the server hint."] = "Unable to read the server hint."
 
-			t11["Server hiện chưa báo sự kiện qua hint."] =
+			t11["The server has not announced an event through its hint yet."] =
 				"No event has been announced through a server hint yet."
-			t11["Không đọc được hint; chưa xác định có quest hay không."] =
+			t11["Could not read the hint, so quest availability is unknown."] =
 				"Unable to read the hint. Quest availability is unknown."
-			t11["Killed: Đang tải..."] = "Killed: Loading..."
-			t11["Bones: Đang tải..."] = "Bones: Loading..."
-			t11["Đã Spawn Boss !"] = "Boss spawned!"
-			t11["Chưa chọn Boss"] = "No boss selected"
-			t11["Đã Spawn!"] = "Spawned!"
-			t11["Không có"] = "None"
-			t11["Trạng thái: Đã đủ 4 mắt"] = "Status: All 4 eyes collected"
-			t11["Điểm né hiện tại: Đang tải..."] = "Current dodges: Loading..."
-			t11["Điểm né hiện tại: Không có dữ liệu"] = "Current dodges: No data"
-			t11["Tiến độ Elite: Chưa có dữ liệu"] = "Elite progress: No data"
-			t11["Quest Numbers: Đang kiểm tra..."] = "Quest Numbers: Checking..."
-			t11["Quest Numbers: Chưa bắt đầu"] = "Quest Numbers: Not started"
-			t11["Trạng Thái: Đang kiểm tra..."] = "Status: Checking..."
-			t11["Chưa tìm thấy Dealer"] = "Dealer not found"
-			t11["Không Có Trái"] = "No fruits found"
-			t11["Đang tải dữ liệu từ Server..."] = "Loading data from the server..."
-			t11["Đang cập nhật / Không có trái nào bán"] = "Updating / No fruits on sale"
-			t11["🟢 Đã gạt cần"] = "🟢 Lever pulled"
-			t11["🔴 Chưa gạt cần"] = "🔴 Lever not pulled"
-			t11["🔴 Hiện tại không có chức năng nào được kích hoạt."] =
+			t11["Killed: Loading..."] = "Killed: Loading..."
+			t11["Bones: Loading..."] = "Bones: Loading..."
+			t11["Boss spawned!"] = "Boss spawned!"
+			t11["No boss selected"] = "No boss selected"
+			t11["Spawned!"] = "Spawned!"
+			t11["None"] = "None"
+			t11["Status: All 4 eyes collected"] = "Status: All 4 eyes collected"
+			t11["Current dodges: Loading..."] = "Current dodges: Loading..."
+			t11["Current dodges: No data"] = "Current dodges: No data"
+			t11["Elite progress: No data"] = "Elite progress: No data"
+			t11["Quest Numbers: Checking..."] = "Quest Numbers: Checking..."
+			t11["Quest Numbers: Not started"] = "Quest Numbers: Not started"
+			t11["Status: Checking..."] = "Status: Checking..."
+			t11["Dealer not found"] = "Dealer not found"
+			t11["No fruit"] = "No fruits found"
+			t11["Loading data from server..."] = "Loading data from the server..."
+			t11["Updating / No fruits are currently in stock"] = "Updating / No fruits on sale"
+			t11["🟢 Lever pulled"] = "🟢 Lever pulled"
+			t11["🔴 Lever not pulled"] = "🔴 Lever not pulled"
+			t11["🔴 No features are currently enabled."] =
 				"🔴 No features are currently active."
 			t11["Join our discord community to receive information about the next update"] =
 				"Join our Discord community for news about the next update"
 			t11[""] = ""
-			t11["Di Chuyển Map Id Vừa Chọn"] = "Join the selected Job ID"
-			t11["Copy Job ID vào clipboard"] = "Copy the Job ID to the clipboard"
-			t11["Tự động đổi server mỗi 30 phút để tránh bị reset hoặc ban"] =
+			t11["Teleport to Selected Map ID"] = "Join the selected Job ID"
+			t11["Copy Job ID to clipboard"] = "Copy the Job ID to the clipboard"
+			t11["Automatically switch servers every 30 minutes to reduce reset or ban risk"] =
 				"Automatically switch servers every 30 minutes to avoid resets or bans"
-			t11["Vào lại server hiện tại của bạn"] = "Rejoin your current server"
-			t11["Chuyển sang một server công khai ngẫu nhiên"] = "Join a random public server"
-			t11["Chuyển đến server có ít người chơi nhất"] = "Join the server with the fewest players"
-			t11["Tìm server có ping thấp nhất (theo region)"] = "Find a low-ping server based on your region"
-			t11["Chọn style muốn mua"] = "Select a fighting style to buy"
-			t11["Tự động mua style đã chọn"] = "Automatically buy the selected fighting style"
-			t11["Đổi tộc Tày (Rồng)"] = "Switch to the Draco race"
-			t11["Mở Menu Hop Farm"] = "Open the Hop Farm menu"
-			t11["Không kết nối được tới danh sách chung. Kiểm tra mạng rồi bấm Làm mới danh sách."] =
+			t11["Rejoin your current server"] = "Rejoin your current server"
+			t11["Join a random public server"] = "Join a random public server"
+			t11["Join the server with the fewest players"] = "Join the server with the fewest players"
+			t11["Find the lowest-ping server (by region)"] = "Find a low-ping server based on your region"
+			t11["Select the fighting style to buy"] = "Select a fighting style to buy"
+			t11["Automatically buy the selected fighting style"] = "Automatically buy the selected fighting style"
+			t11["Switch to the Draco race"] = "Switch to the Draco race"
+			t11["Open Farm Hop Menu"] = "Open the Hop Farm menu"
+			t11["Could not connect to the shared list. Check your connection and press Refresh List."] =
 				"Can't reach the shared list. Check your connection, then refresh the list."
-			t11["Chỉ có server bạn đang đứng. Hãy bấm nút Dò server để tự tìm."] =
+			t11["Only your current server is available. Press Server Search to find another."] =
 				"Only the server you are in. Use the Scan server button to search."
-			t11["Đang giữ trái ác quỷ, tạm dừng dò để khỏi mất trái"] =
+			t11["Holding a Blox Fruit. Pausing the search to avoid losing it."] =
 				"Holding a devil fruit, scouting paused so it isn't lost"
-			t11["Hub đang làm việc khác, tạm dừng dò"] = "The hub is busy, scouting paused"
-			t11["Đã tìm 30 phút mà chưa thấy, dừng lại"] =
+			t11["The hub is busy with another task. Pausing the search."] = "The hub is busy, scouting paused"
+			t11["No result after 30 minutes. Search stopped."] =
 				"Searched for 30 minutes without finding it, stopped"
-			t11["Đang qua server khác để tìm, bấm nút lần nữa để dừng"] =
+			t11["Switching servers to search. Press the button again to stop."] =
 				"Moving to another server to look, press the button again to stop"
-			t11["Đã dừng tìm"] = "Search stopped"
-			t11["Tự động mở Menu Hop Farm khi vào game"] = "Automatically open the Hop Farm menu when joining"
-			t11["Chọn công cụ bạn muốn sử dụng"] = "Select the weapon type to use"
-			t11["Hỗ trợ làm nhiệm vụ bí mật 40/40 quest"] = "Complete all 40 secret quests"
-			t11["Chỉ tìm quest hint chưa xong mỗi giờ khi có. Cần bật Auto Secret Quest."] =
+			t11["Search stopped."] = "Search stopped"
+			t11["Automatically open the Farm Hop Menu when joining the game"] = "Automatically open the Hop Farm menu when joining"
+			t11["Select the tool you want to use"] = "Select the weapon type to use"
+			t11["Support all 40 secret quests"] = "Complete all 40 secret quests"
+			t11["Only search once per hour for unfinished quest hints when available. Auto Secret Quest must be enabled."] =
 				"Find unfinished hourly hint quests when available. Requires Auto Secret Quest."
-			t11["Hop event bắn thuyền ở pháo đài hải quân"] =
+			t11["Hop to the ship-shooting event at the Marine Fortress"] =
 				"Hop to the ship-shooting event at Marine Fortress"
-			t11["Chọn mục tiêu farm"] = "Select a farming target"
-			t11["Tự động farm mục tiêu đã chọn"] = "Automatically farm the selected target"
+			t11["Select farming targets"] = "Select a farming target"
+			t11["Automatically farm selected targets"] = "Automatically farm the selected target"
 
-			t11["Bỏ qua Cake Prince khi farm"] = "Skip Cake Prince while farming"
-			t11["Chấp nhận nhiệm vụ Bone/Cake/Tyrant"] = "Accept quests for Bone/Cake/Tyrant farming"
-			t11["Lựa chọn Boss muốn Farm"] = "Select a boss to farm"
-			t11["Tự động nhận nhiệm vụ từ NPC trước khi đánh"] =
+			t11["Skip Cake Prince while farming"] = "Skip Cake Prince while farming"
+			t11["Accept Bone/Cake/Tyrant quests"] = "Accept quests for Bone/Cake/Tyrant farming"
+			t11["Select the boss to farm"] = "Select a boss to farm"
+			t11["Automatically accept the quest from the NPC before fighting"] =
 				"Automatically accept the NPC quest before attacking"
 			local n13, v28, v29
 
 			do
-				t11["Tự động dịch chuyển và tiêu diệt Boss"] =
+				t11["Automatically teleport to and defeat the boss"] =
 					"Automatically travel to and defeat the boss"
 				n13 = n12 + 3479479470
-				t11["Farm Quái Và Đánh Boss"] = "Farm enemies and defeat the boss"
-				t11["Phá Bình Triệu Hồi Boss"] = "Break pots to summon the boss"
-				t11["Dùng Skull Guitar thay vì spam chiêu khi phá bình"] =
+				t11["Farm Enemies and Fight Bosses"] = "Farm enemies and defeat the boss"
+				t11["Break the Boss Summoning Pots"] = "Break pots to summon the boss"
+				t11["Use Skull Guitar instead of spamming abilities when breaking pots"] =
 					"Use Skull Guitar instead of spamming skills to break pots"
 				t11["Farm Xung Quanh"] = "Farm nearby enemies"
-				t11["Auto Đánh Hải Tặc"] = "Automatically defeat pirates"
-				t11["Chọn Nguyên Liệu"] = "Select a material"
-				t11["Farm Nguyên Liệu"] = "Farm materials"
-				t11["Farm Vật Chất Kì Dị"] = "Farm Ectoplasm"
-				t11["Auto Hoàn Thành Nhiệm Vụ Bartilo"] = "Automatically complete the Bartilo quest"
-				t11["Auto Nhiệm Vụ Công Dân"] = "Automatically complete the Citizen quest"
-				t11["Huấn Luyện Hình Nộm"] = "Train with the Training Dummy"
-				t11["Thu thập tất cả Berry trên Map"] = "Collect all berries on the map"
-				t11["Đổi Server khi hết Berry"] = "Switch servers when no berries remain"
-				t11["Nhặt Rương trong map"] = "Collect chests in map"
-				t11["Bật để tự đổi Server khi nhặt đủ số lượng rương"] =
+				t11["Auto Pirate Farming"] = "Automatically defeat pirates"
+				t11["Select Materials"] = "Select a material"
+				t11["Farm Materials"] = "Farm materials"
+				t11["Farm Ectoplasm"] = "Farm Ectoplasm"
+				t11["Auto Complete Bartilo Quest"] = "Automatically complete the Bartilo quest"
+				t11["Auto Citizen Quest"] = "Automatically complete the Citizen quest"
+				t11["Train with the Training Dummy"] = "Train with the Training Dummy"
+				t11["Collect all Berries on the map"] = "Collect all berries on the map"
+				t11["Switch servers when no Berries remain"] = "Switch servers when no berries remain"
+				t11["Collect chests around the map"] = "Collect chests in map"
+				t11["Enable to switch servers automatically after collecting the selected number of chests"] =
 					"Automatically switch servers after collecting the specified number of chests"
-				t11["Chọn % máu để bắt đầu dùng skill"] =
+				t11["Choose the health percentage at which to use abilities"] =
 					"Set the health percentage at which to start using skills"
-				t11["Cày thông thạo trái"] = "Train fruit mastery"
-				t11["Cày thông thạo súng"] = "Train gun mastery"
-				t11["Cày thông thạo tất cả kiểm"] = "Train mastery for all swords"
-				t11["Tự động mở haki màu trên pháo đài"] =
+				t11["Train Fruit Mastery"] = "Train fruit mastery"
+				t11["Train Gun Mastery"] = "Train gun mastery"
+				t11["Train all Sword Mastery"] = "Train mastery for all swords"
+				t11["Automatically unlock Aura colors at the fortress"] =
 					"Automatically activate the Aura color buttons at the castle"
-				t11["Tự mở Haki màu và dùng God's Chalice gọi Rip Indra"] =
+				t11["Automatically unlock Aura colors and use God's Chalice to summon Rip Indra"] =
 					"Activate the Aura color buttons and use God's Chalice to summon rip_indra"
-				t11["Tự động farm Soul Reaper"] = "Automatically farm Soul Reaper"
-				t11["Quay Xương"] = "Spend bones on random rewards"
-				t11["Lọ Để Thử Vận May"] = "Try your luck at the gravestone"
-				t11["Cầu Nguyện Hòn Đá (Bú Cần)"] = "Pray at the gravestone"
-				t11["Tự động Triệu Hồi Dough King"] = "Automatically summon Dough King"
-				t11["Mở raid Phonenix"] = "Unlock the Phoenix raid"
-				t11["Tự động đánh Order"] = "Automatically defeat Order"
+				t11["Automatically farm Soul Reaper"] = "Automatically farm Soul Reaper"
+				t11["Roll for rewards using Bones"] = "Spend bones on random rewards"
+				t11["Try Your Luck at the Gravestone"] = "Try your luck at the gravestone"
+				t11["Pray at the Gravestone"] = "Pray at the gravestone"
+				t11["Automatically Summon Dough King"] = "Automatically summon Dough King"
+				t11["Unlock the Phoenix Raid"] = "Unlock the Phoenix raid"
+				t11["Automatically Defeat Order"] = "Automatically defeat Order"
 				t11["Teleport Barista Cousin"] = "Teleport to Barista Cousin"
-				t11["Mua haki màu từ Barista Cousin"] = "Buy Aura colors from Barista Cousin"
+				t11["Buy Aura colors from Barista Cousin"] = "Buy Aura colors from Barista Cousin"
 
-				t11["Tự mua công thức haki từ Barista Cousin"] =
+				t11["Automatically buy Aura recipes from Barista Cousin"] =
 					"Automatically buy Aura recipes from Barista Cousin"
-				t11["Tự động farm haki quan sát"] = "Automatically train Instinct"
-				t11["Tự động chuyển server khi hết đòn né"] =
+				t11["Automatically train Instinct"] = "Automatically train Instinct"
+				t11["Automatically switch servers when all dodges are used"] =
 					"Switch servers when all Instinct dodges are used"
-				t11["Tự động farm haki quan sát (V2)"] = "Automatically unlock Instinct V2"
-				t11["Tự động farm Rainbow Colors"] = "Automatically unlock Rainbow Saviour Aura"
-				t11["Đang làm nhiệm vụ Haki Rainbow trước để mở khóa quest Draco V3."] =
+				t11["Automatically unlock Instinct V2"] = "Automatically unlock Instinct V2"
+				t11["Automatically unlock Rainbow Colors"] = "Automatically unlock Rainbow Saviour Aura"
+				t11["Complete the Rainbow Aura quest first to unlock the Draco V3 quest."] =
 					"Completing the Rainbow Haki quest first to unlock the Draco V3 quest."
-				t11["Nhận nhiệm vụ nhanh"] = "Quickly accept quests"
-				t11["Tự động lên sea 2 (yêu cầu level 700)"] =
+				t11["Quickly Accept Quests"] = "Quickly accept quests"
+				t11["Automatically travel to Sea 2 (requires level 700)"] =
 					"Automatically travel to the Second Sea (requires level 700)"
-				t11["Tự động lên sea 3 (yêu cầu level 1500)"] =
+				t11["Automatically travel to Sea 3 (requires level 1500)"] =
 					"Automatically travel to the Third Sea (requires level 1500)"
 				t11["Auto Farm Elite Hunter"] = "Automatically farm Elite Hunters"
-				t11["Farm Vua Bột"] = "Farm Dough King"
-				t11["Tự động đánh Darkbeard"] = "Automatically defeat Darkbeard"
-				t11["Tự động đánh Rip_indra"] = "Automatically defeat rip_indra"
-				t11["Tự động tạo item Shark Anchor"] = "Automatically craft the item needed for Shark Anchor"
-				t11["Đã có Shark Anchor hoặc Monster Magnet. Đã dừng tự chế."] =
+				t11["Farm Dough King"] = "Farm Dough King"
+				t11["Automatically Defeat Darkbeard"] = "Automatically defeat Darkbeard"
+				t11["Automatically Defeat Rip_indra"] = "Automatically defeat rip_indra"
+				t11["Automatically craft the Shark Anchor item"] = "Automatically craft the item needed for Shark Anchor"
+				t11["Shark Anchor or Monster Magnet already obtained. Auto crafting stopped."] =
 					"Shark Anchor or Monster Magnet obtained. Auto crafting stopped."
-				t11["Đánh Nhà Máy tự động"] = "Automatically complete the Factory raid"
-				t11["Làm mới danh sách người chơi"] = "Refresh the player list"
-				t11["Bay đến người chơi đã chọn"] = "Fly to the selected player"
-				t11["Rình tắm người chơi đã chọn"] = "Spectate the selected player"
-				t11["Bật Aim Bot Skills"] = "Enable skill aimbot"
-				t11["Thay đổi tốc độ di chuyển"] = "Change movement speed"
-				t11["Chọn tốc độ di chuyển cho nhân vật"] = "Set your character's movement speed"
-				t11["Bật/tắt nhảy cao"] = "Enable or disable higher jumps"
+				t11["Auto Factory Raid"] = "Automatically complete the Factory raid"
+				t11["Refresh player list"] = "Refresh the player list"
+				t11["Fly to the selected player"] = "Fly to the selected player"
+				t11["Spectate the selected player"] = "Spectate the selected player"
+				t11["Enable Skill Aimbot"] = "Enable skill aimbot"
+				t11["Change movement speed"] = "Change movement speed"
+				t11["Set the character movement speed"] = "Set your character's movement speed"
+				t11["Toggle high jump"] = "Enable or disable higher jumps"
 
-				t11["Chọn lực nhảy cho nhân vật"] = "Set your character's jump power"
-				t11["Đi trên nước"] = "Walk on water"
-				t11["Chọn loại cần câu để sử dụng"] = "Select a fishing rod"
-				t11["Chọn loại mồi để sử dụng khi câu cá"] = "Select fishing bait"
-				t11["Tự động dùng chiêu Z"] = "Automatically use the Z skill"
-				t11["Tự nhận quest câu cá"] = "Automatically accept fishing quests"
-				t11["Tự động bán cá mỗi 5 giây"] = "Automatically sell fish every 5 seconds"
-				t11["Tự bay đến Golden Vortex để câu rương event"] =
+				t11["Set the character jump power"] = "Set your character's jump power"
+				t11["Walk on water"] = "Walk on water"
+				t11["Select the fishing rod to use"] = "Select a fishing rod"
+				t11["Select the bait to use when fishing"] = "Select fishing bait"
+				t11["Automatically use move Z"] = "Automatically use the Z skill"
+				t11["Automatically accept the fishing quest"] = "Automatically accept fishing quests"
+				t11["Automatically sell fish every 5 seconds"] = "Automatically sell fish every 5 seconds"
+				t11["Automatically fly to Golden Vortex to fish for event chests"] =
 					"Automatically fly to Golden Vortex to fish for event chests"
-				t11["Tự động thực hiện câu cá"] = "Automatically fish"
-				t11["Tự động bay đến vị trí NPC Sharkman Master"] = "Automatically fly to Sharkman Master"
-				t11["Tự Động Vả Cá"] = "Automatically defeat fish"
+				t11["Automatically fish"] = "Automatically fish"
+				t11["Automatically fly to the Sharkman Master NPC"] = "Automatically fly to Sharkman Master"
+				t11["Auto Slap Fish"] = "Automatically defeat fish"
 
-				t11["Hiển thị vị trí Berries trên bản đồ"] = "Show berry locations on the map"
-				t11["Hiển thị vị trí người chơi"] = "Show player locations"
-				t11["Hiển thị vị trí rương"] = "Show chest locations"
-				t11["Hiển thị vị trí Trái Ác Quỷ trên bản đồ"] = "Show fruit locations on the map"
-				t11["Hiển thị vị trí các hòn đảo"] = "Show island locations"
-				t11["Hiển thị vị trí hoa cho nhiệm vụ V2"] = "Show flower locations for the V2 quest"
-				t11["Hiển thị vị trí NPC kiếm huyền thoại"] = "Show the Legendary Sword Dealer's location"
-				t11["Hiển thị vị trí NPC bán màu Haki"] = "Show the Aura color dealer's location"
-				t11["Hiển thị vị trí Gears (Rengoku, Leviathan...)"] =
+				t11["Show Berry locations on the map"] = "Show berry locations on the map"
+				t11["Show player locations"] = "Show player locations"
+				t11["Show chest locations"] = "Show chest locations"
+				t11["Show Blox Fruit locations on the map"] = "Show fruit locations on the map"
+				t11["Show island locations"] = "Show island locations"
+				t11["Show flower locations for the V2 quest"] = "Show flower locations for the V2 quest"
+				t11["Show the Legendary Sword Dealer location"] = "Show the Legendary Sword Dealer's location"
+				t11["Show the Aura color dealer location"] = "Show the Aura color dealer's location"
+				t11["Show Gear locations (Rengoku, Leviathan, etc.)"] =
 					"Show gear locations (Rengoku, Leviathan, etc.)"
-				t11["Hiển thị vị trí đảo sự kiện trên biển"] = "Show sea event island locations"
-				t11["Hiển thị vị trí NPC bán Trái cấp cao"] = "Show the Advanced Fruit Dealer's location"
-				t11["Tự động lấy đàn"] = "Automatically obtain Soul Guitar"
-				t11["Cày nguyên liệu mua Đàn Cầu Đặc"] = "Farm materials needed for Soul Guitar"
-				t11["Nói chuyện với cục đá từ xa"] = "Talk to the gravestone remotely"
+				t11["Show Sea Event island locations"] = "Show sea event island locations"
+				t11["Show the advanced Fruit Dealer location"] = "Show the Advanced Fruit Dealer's location"
+				t11["Automatically obtain the guitar"] = "Automatically obtain Soul Guitar"
+				t11["Farm materials to buy the Soul Guitar"] = "Farm materials needed for Soul Guitar"
+				t11["Talk to the gravestone from a distance"] = "Talk to the gravestone remotely"
 			end
 
-			t11["Tự động lấy kiếm Tushita"] = "Automatically obtain Tushita"
-			t11["Tự động lấy kiếm Yama"] = "Automatically obtain Yama"
-			t11["Tự động mua kiếm huyền thoại"] = "Automatically buy legendary swords"
-			t11["Mua kiếm huyền thoại"] = "Buy legendary swords"
-			t11["Mua tam bảo kiếm"] = "Buy True Triple Katana"
-			t11["Di chuyển đến người bán kiếm"] = "Travel to the sword dealer"
-			t11["Tự động farm Saw Sword"] = "Automatically farm Shark Saw"
-			t11["Tự động farm Saber Sword"] = "Automatically farm Saber"
-			t11["Tự động nâng cấp Dark Blade V2"] = "Automatically upgrade Dark Blade to V2"
-			t11["Tự động farm Rengoku Sword"] = "Automatically farm Rengoku"
-			t11["Tự động lấy key Rengoku"] = "Automatically obtain the Hidden Key for Rengoku"
-			t11["Tự động farm Dark Blade V3"] = "Automatically unlock Dark Blade V3"
-			t11["Tự động farm Midnight Blade"] = "Automatically farm Midnight Blade"
-			t11["Tự động farm Darkbeard"] = "Automatically farm Darkbeard"
-			t11["Tự động mở khóa Don Swan"] = "Automatically unlock Don Swan"
-			t11["Tự động làm nhiệm vụ kính thiên nga"] = "Automatically complete the Swan Glasses quest"
-			t11["Tự động farm Bigmom"] = "Automatically farm Big Mom"
-			t11["Tự động farm Canvendish Sword"] = "Automatically farm Cavander"
-			t11["Tự động farm Twin Hooks"] = "Automatically farm Twin Hooks"
-			t11["Tự động farm Serpent Bow"] = "Automatically farm Serpent Bow"
-			t11["Tự động farm Lei Accessory"] = "Automatically farm the Lei accessory"
-			t11["Mở cửa hàng bán Trái Ác Quỷ"] = "Open the Blox Fruit shop"
-			t11["Mua ngẫu nhiên trái ác quỷ"] = "Buy a random Blox Fruit"
-			t11["Bay đến NPC rồi mua trái ác quỷ ngẫu nhiên"] =
+			t11["Automatically obtain Tushita"] = "Automatically obtain Tushita"
+			t11["Automatically obtain Yama"] = "Automatically obtain Yama"
+			t11["Automatically buy Legendary Swords"] = "Automatically buy legendary swords"
+			t11["Buy Legendary Swords"] = "Buy legendary swords"
+			t11["Buy the three legendary swords"] = "Buy True Triple Katana"
+			t11["Move to the sword dealer"] = "Travel to the sword dealer"
+			t11["Automatically farm Saw Sword"] = "Automatically farm Shark Saw"
+			t11["Automatically farm Saber Sword"] = "Automatically farm Saber"
+			t11["Automatically upgrade Dark Blade to V2"] = "Automatically upgrade Dark Blade to V2"
+			t11["Automatically farm Rengoku"] = "Automatically farm Rengoku"
+			t11["Automatically obtain the Rengoku Key"] = "Automatically obtain the Hidden Key for Rengoku"
+			t11["Automatically farm Dark Blade V3"] = "Automatically unlock Dark Blade V3"
+			t11["Automatically farm Midnight Blade"] = "Automatically farm Midnight Blade"
+			t11["Automatically farm Darkbeard"] = "Automatically farm Darkbeard"
+			t11["Automatically unlock Don Swan"] = "Automatically unlock Don Swan"
+			t11["Automatically complete the Swan Glasses quest"] = "Automatically complete the Swan Glasses quest"
+			t11["Automatically farm Big Mom"] = "Automatically farm Big Mom"
+			t11["Automatically farm the Cavander Sword"] = "Automatically farm Cavander"
+			t11["Automatically farm Twin Hooks"] = "Automatically farm Twin Hooks"
+			t11["Automatically farm Serpent Bow"] = "Automatically farm Serpent Bow"
+			t11["Automatically farm the Lei accessory"] = "Automatically farm the Lei accessory"
+			t11["Open the Blox Fruit Shop"] = "Open the Blox Fruit shop"
+			t11["Buy a random Blox Fruit"] = "Buy a random Blox Fruit"
+			t11["Fly to the NPC and buy a random Blox Fruit"] =
 				"Travel to the NPC and buy a random Blox Fruit"
-			t11["Cất trái ác quỷ"] = "Store Blox Fruits"
-			t11["Tự động di chuyển đến trái ác quỷ"] = "Automatically travel to dropped fruits"
-			t11["Chọn loại raid từ trái đang dùng"] = "Select the raid type for your equipped fruit"
-			t11["Mua chip bằng beli"] = "Buy a raid chip with Beli"
-			t11["Tự mua chip: raid thường dùng trái ≤1M; Dough/Phoenix dùng trái >1M và <2M."] =
+			t11["Store Blox Fruits"] = "Store Blox Fruits"
+			t11["Automatically move to Blox Fruits"] = "Automatically travel to dropped fruits"
+			t11["Choose the raid type based on your equipped fruit"] = "Select the raid type for your equipped fruit"
+			t11["Buy a chip with Beli"] = "Buy a raid chip with Beli"
+			t11["Automatically buy chips: use a fruit worth ≤1M for normal raids; use a fruit worth >1M and <2M for Dough/Phoenix."] =
 				"Auto-buy raid chips: regular raids use fruits worth up to 1M; Dough/Phoenix use fruits worth over 1M and under 2M."
-			t11["Tự đứng vào pad trống"] = "Automatically stand on an empty raid pad"
-			t11["Chờ acc đã chọn ở Raid Summon, sau đó tự raid cùng nhau"] =
+			t11["Automatically stand on an empty pad"] = "Automatically stand on an empty raid pad"
+			t11["Wait for the selected account at Raid Summon, then raid together automatically"] =
 				"Wait for the selected accounts at Raid Summon, then raid together"
-			t11["Bắt đầu Raid Và Dùng Kill Aura"] = "Start raids and use Kill Aura"
-			t11["Tự động thức tỉnh ( sau khi raid)"] = "Automatically awaken your fruit after raids"
-			t11["Vào Dungeons Map"] = "Enter the Dungeon map"
-			t11["Tự vào pad trống, chọn độ khó và mở Dungeon"] =
+			t11["Start the Raid and use Kill Aura"] = "Start raids and use Kill Aura"
+			t11["Automatically awaken after the raid"] = "Automatically awaken your fruit after raids"
+			t11["Enter the Dungeons map"] = "Enter the Dungeon map"
+			t11["Automatically enter an empty pad, select the difficulty, and open the Dungeon"] =
 				"Automatically enter an empty pad, select the difficulty, and start the Dungeon"
-			t11["Tự vào pad của tài khoản đã chọn"] = "Automatically enter the selected account's pad"
-			t11["Chọn các thẻ muốn nhặt tự động"] = "Select cards to pick automatically"
-			t11["Ưu tiên thẻ đã chọn, không có thì chọn ngẫu nhiên một thẻ hợp lệ"] =
+			t11["Automatically enter the selected account's pad"] = "Automatically enter the selected account's pad"
+			t11["Select the cards to collect automatically"] = "Select cards to pick automatically"
+			t11["Prioritize selected cards; if none are available, choose a random valid card"] =
 				"Prioritize selected cards; otherwise pick a random valid card"
-			t11["Tự Động Farm + Qua Cửa"] = "Automatically farm and advance through doors"
+			t11["Auto Farm + Clear Rooms"] = "Automatically farm and advance through doors"
 
-			t11["Về Sea 1"] = "Travel to the First Sea"
-			t11["Về Sea 2"] = "Travel to the Second Sea"
-			t11["Về Sea 3"] = "Travel to the Third Sea"
-			t11["Tự động di chuyển đến đảo đã chọn"] = "Automatically travel to the selected island"
-			t11["Chọn số điểm cần cộng cho kỹ năng"] = "Set the number of stat points to allocate"
-			t11["Tự động Lấy Tộc Người Máy V1"] = "Automatically obtain Cyborg V1"
-			t11["Tự động lấy tộc Ghoul"] = "Automatically obtain the Ghoul race"
-			t11["Tự động nâng cấp tộc lên V2 & V3"] = "Automatically upgrade your race to V2 and V3"
-			t11["Tự động tìm đảo bí ẩn"] = "Automatically find Mirage Island"
-			t11["Teleport đến chỗ cao nhất trên đảo"] = "Teleport to the island's highest point"
-			t11["Nhặt gear xanh trên đảo"] = "Collect the Blue Gear on the island"
-			t11["Thay đổi độ trong suốt của đảo để có thể nhìn thấy mọi thứ dễ dàng hơn"] =
+			t11["Return to Sea 1"] = "Travel to the First Sea"
+			t11["Return to Sea 2"] = "Travel to the Second Sea"
+			t11["Return to Sea 3"] = "Travel to the Third Sea"
+			t11["Automatically travel to the selected island"] = "Automatically travel to the selected island"
+			t11["Choose how many stat points to assign"] = "Set the number of stat points to allocate"
+			t11["Automatically obtain Cyborg V1"] = "Automatically obtain Cyborg V1"
+			t11["Automatically obtain the Ghoul race"] = "Automatically obtain the Ghoul race"
+			t11["Automatically upgrade the race to V2 and V3"] = "Automatically upgrade your race to V2 and V3"
+			t11["Automatically find the mysterious island"] = "Automatically find Mirage Island"
+			t11["Teleport to the highest point on the island"] = "Teleport to the island's highest point"
+			t11["Collect the blue gear on the island"] = "Collect the Blue Gear on the island"
+			t11["Change island transparency to make everything easier to see"] =
 				"Adjust island transparency to make objects easier to see"
 
-			t11["Tự động dịch chuyển đến NPC Advanced Fruit Dealer"] =
+			t11["Automatically teleport to the Advanced Fruit Dealer NPC"] =
 				"Automatically travel to the Advanced Fruit Dealer"
-			t11["Tự động nhặt kho báu trên đảo Mirage"] = "Automatically collect treasure on Mirage Island"
-			t11["Nhìn vào Trăng và bật tộc V3"] = "Look at the moon and activate your V3 ability"
-			t11["Tự động gạt cần"] = "Automatically pull the lever"
-			t11["Cày Train Up Tộc V4"] = "Train your V4 transformation"
-			t11["Chọn Bone để farm quái, Help để đứng yên luyện với acc hỗ trợ."] =
+			t11["Automatically collect treasure on Mirage Island"] = "Automatically collect treasure on Mirage Island"
+			t11["Look at the moon and activate Race V3"] = "Look at the moon and activate your V3 ability"
+			t11["Automatically pull the lever"] = "Automatically pull the lever"
+			t11["Train and upgrade Race V4"] = "Train your V4 transformation"
+			t11["Choose Bone to farm enemies, or Help to stay still and train with the support account."] =
 				"Choose Bone to farm enemies or Help to train in place with a helper account."
-			t11["Chọn tài khoản main cần hỗ trợ luyện V4."] = "Select the main account to help train V4."
-			t11["Tự bật PvP và bay theo sau main."] =
+			t11["Select the main account to assist with V4 training."] = "Select the main account to help train V4."
+			t11["Automatically enable PvP and follow the main account."] =
 				"Automatically enable PvP and follow behind the main account."
-			t11["Tự chọn gear V4"] = "Automatically select V4 gears"
-			t11["Tự mua gear V4 khi đủ điều kiện"] = "Automatically buy V4 gears when eligible"
-			t11["Bay đến chỗ mua gear"] = "Fly to the gear upgrade location"
-			t11["Bay lên đồng hồ"] = "Fly to the Ancient Clock"
-			t11["Tự động bật V3 khi người khác bật"] = "Automatically activate V3 when another player does"
-			t11["Tự động đến cửa tộc và hoàn thành thử thách up tộc"] =
+			t11["Automatically select V4 gear"] = "Automatically select V4 gears"
+			t11["Automatically buy V4 gear when eligible"] = "Automatically buy V4 gears when eligible"
+			t11["Fly to the gear purchase location"] = "Fly to the gear upgrade location"
+			t11["Fly up to the clock"] = "Fly to the Ancient Clock"
+			t11["Automatically activate V3 when another player activates it"] = "Automatically activate V3 when another player does"
+			t11["Automatically go to the race door and complete the race upgrade trial"] =
 				"Automatically go to your race door and complete the trial"
-			t11["Tự reset sau khi hoàn thành trial"] = "Reset your character after completing the trial"
-			t11["Bật chế độ tiêu diệt người chơi sau khi hoàn thành Race Trials"] =
+			t11["Automatically reset after completing the trial"] = "Reset your character after completing the trial"
+			t11["Enable player elimination mode after completing Race Trials"] =
 				"Defeat other players after completing Race Trials"
-			t11["Bật Chiêu Khi Farm Người Chơi"] = "Use skills when farming players"
-			t11["Bật chế độ làm nhiệm vụ Dojo Belt"] = "Automatically complete Dojo Belt quests"
-			t11["Bật chế độ farm Blaze Ember và tự động thu thập Blaze Ember"] =
+			t11["Use abilities while farming players"] = "Use skills when farming players"
+			t11["Enable Dojo Belt quest mode"] = "Automatically complete Dojo Belt quests"
+			t11["Enable Blaze Ember farming and automatically collect Blaze Ember"] =
 				"Automatically farm and collect Blaze Embers"
 
-			t11["Bật để tự động làm Nhiệm Vụ 1, tự động sự kiện Tiền Sử và thu thập Trứng Rồng"] =
+			t11["Enable to automatically complete Quest 1, run the Prehistoric event, and collect Dragon Eggs"] =
 				"Automatically complete Quest 1, the Prehistoric event, and collect Dragon Eggs"
-			t11["Bật để tự động tiêu diệt Hải Tặc Rừng và thu thập Hoa Lửa"] =
+			t11["Enable to automatically defeat Forest Pirates and collect Fire Flowers"] =
 				"Automatically defeat Forest Pirates and collect Fire Flowers"
-			t11["Bật để tham gia sự kiện biển và tiêu diệt Terro Shark"] =
+			t11["Enable to join the Sea Event and defeat the Terror Shark"] =
 				"Automatically complete sea events and defeat Terrorsharks"
-			t11["Tự craft Magnet, hoàn thành Prehistoric và Trial Draco V4"] =
+			t11["Automatically craft the Magnet, complete Prehistoric, and complete the Draco V4 Trial"] =
 				"Automatically craft the Magnet and complete Prehistoric Island and the Draco V4 trial"
-			t11["Tự động hoàn thành Trial tộc Rồng"] = "Automatically complete the Draco trial"
-			t11["Tự động luyện Draco V4"] = "Automatically train Draco V4"
-			t11["Di chuyển đến cửa Draco"] = "Travel to the Draco trial door"
-			t11["Nâng Cấp Võ Rồng V3"] = "Upgrade Dragon Talon to V3"
-			t11["Chế Dragonheart"] = "Craft Dragonheart"
-			t11["Chế Dragonstorm"] = "Craft Dragonstorm"
-			t11["Chế Nam Châm Núi Lửa"] = "Craft a Volcanic Magnet"
-			t11["Tự động farm nguyên liệu và chế tạo Nam Châm Núi Lửa"] =
+			t11["Automatically complete the Dragon race trial"] = "Automatically complete the Draco trial"
+			t11["Automatically train Draco V4"] = "Automatically train Draco V4"
+			t11["Move to the Draco door"] = "Travel to the Draco trial door"
+			t11["Upgrade Dragon Talon to V3"] = "Upgrade Dragon Talon to V3"
+			t11["Craft Dragonheart"] = "Craft Dragonheart"
+			t11["Craft Dragonstorm"] = "Craft Dragonstorm"
+			t11["Craft the Volcanic Magnet"] = "Craft a Volcanic Magnet"
+			t11["Automatically farm materials and craft the Volcanic Magnet"] =
 				"Automatically farm materials and craft a Volcanic Magnet"
-			t11["Tự craft Magnet, hoàn thành đảo, nhặt trứng xương rồi tìm đảo mới"] =
+			t11["Automatically craft the Magnet, complete the island, collect the bone egg, then find a new island"] =
 				"Craft a Magnet, complete the island, collect eggs and bones, then find another island"
-			t11["Tự tìm và đến Đảo Tiền Sử"] = "Automatically find and travel to Prehistoric Island"
-			t11["Tự kích hoạt Đảo Tiền Sử"] = "Automatically activate Prehistoric Island"
-			t11["Bật để tự động vá khu núi lửa + tự động đánh Golem dung nham + tự động loại bỏ dung nham"] =
+			t11["Automatically find and travel to Prehistoric Island"] = "Automatically find and travel to Prehistoric Island"
+			t11["Automatically activate Prehistoric Island"] = "Automatically activate Prehistoric Island"
+			t11["Enable to automatically repair the volcano area, defeat the Lava Golem, and remove lava"] =
 				"Automatically patch the volcano, defeat Lava Golems, and remove lava"
-			t11["Dùng đàn bắn vá lỗ núi lửa"] = "Use Skull Guitar to patch volcanic vents"
-			t11["Tự động thu thập Xương Khủng Long"] = "Automatically collect Dinosaur Bones"
-			t11["Tự động thu thập Trứng Rồng"] = "Automatically collect Dragon Eggs"
-			t11["Reset sau khi Volcano hoàn thành và đã nhặt thêm 5 xương, 1 trứng"] =
+			t11["Use the guitar to shoot and repair volcano holes"] = "Use Skull Guitar to patch volcanic vents"
+			t11["Automatically collect Dinosaur Bones"] = "Automatically collect Dinosaur Bones"
+			t11["Automatically collect Dragon Eggs"] = "Automatically collect Dragon Eggs"
+			t11["Reset after Volcano is complete and 5 more bones and 1 egg have been collected"] =
 				"Reset after the Volcano event and collecting 5 more bones and 1 egg"
-			t11["Reset khi hoàn thành Volcano, không thu thập xương khủng long và những thứ khác."] =
+			t11["Reset when Volcano is complete without collecting Dinosaur Bones or other items."] =
 				"Reset after the Volcano event without collecting bones or other items"
-			t11["Mua thuyền đã chọn"] = "Buy the selected boat"
-			t11["Chọn Sea Level"] = "Select the sea danger level"
-			t11["Tự đi ra biển bằng thuyền"] = "Automatically sail out to sea"
-			t11["Reset về Tiki mua thuyền khi mất thuyền"] =
+			t11["Buy the selected boat"] = "Buy the selected boat"
+			t11["Select Sea Level"] = "Select the sea danger level"
+			t11["Automatically sail out to sea"] = "Automatically sail out to sea"
+			t11["Return to Tiki and buy a boat if the current boat is lost"] =
 				"Reset to Tiki and buy a boat when your boat is lost"
 			local n15, n16
 
-			t11["Chọn các mục tiêu muốn farm (có thể chọn nhiều)"] = "Select one or more targets to farm"
+			t11["Select the targets to farm (multiple selections allowed)"] = "Select one or more targets to farm"
 			n15 = n13 + v5
-			t11["Tự động thoát khỏi Rough Sea"] = "Automatically leave Rough Sea"
-			t11["Chuyển Sang Trái Và Dùng M1 (chỉ áp dụng cho: Sea Beast, Leviathan, Fish Boat)"] =
+			t11["Automatically escape the Rough Sea"] = "Automatically leave Rough Sea"
+			t11["Switch to Fruit and use M1 (only applies to Sea Beast, Leviathan, and Fish Boat)"] =
 				"Use fruit M1 attacks against Sea Beasts, Leviathan, Fish Boats, and Pirate Grand Brigades"
-			t11["Chuyển Sang Súng Dùng M1 Và Chiêu"] = "Use gun M1 attacks and skills"
-			t11["Săn Sea Event Multi"] = "Hunt sea events with multiple accounts"
-			t11["Tự động farm các mục tiêu đã chọn"] = "Automatically farm the selected targets"
+			t11["Switch to Gun and use M1 and abilities"] = "Use gun M1 attacks and skills"
+			t11["Hunt multiple Sea Events"] = "Hunt sea events with multiple accounts"
+			t11["Automatically farm the selected targets"] = "Automatically farm the selected targets"
 
-			t11["Đánh sự kiện biển đã chọn khi tìm Leviathan và Spy báo I don't know."] =
+			t11["Fight the selected Sea Event while searching for Leviathan when Spy reports \"I don't know.\""] =
 				"Fight selected sea events while finding Leviathan when Spy reports I don't know."
-			t11["Chọn cuộn muốn chế"] = "Select a scroll to craft"
-			t11["Tự chế cuộn đã chọn; chế cuộn cấp trước nếu cần mở khóa"] =
+			t11["Select the scroll to craft"] = "Select a scroll to craft"
+			t11["Automatically craft the selected scroll; craft lower-tier scrolls first if needed"] =
 				"Craft the selected scroll; craft lower-tier scrolls first if needed to unlock it"
-			t11["Hố lộ Npc"] = "Bribe the Spy NPC"
-			t11["Tự động tìm Leviathan"] = "Automatically find Leviathan"
-			t11["Chọn người sở hữu thuyền có Cannon"] = "Select the owner of the boat whose cannon to use"
-			t11["Tự động ngồi vào thuyền của người đã chọn"] =
+			t11["Bribe the NPC"] = "Bribe the Spy NPC"
+			t11["Automatically find Leviathan"] = "Automatically find Leviathan"
+			t11["Select the player who owns a boat with a cannon"] = "Select the owner of the boat whose cannon to use"
+			t11["Automatically board the selected player's boat"] =
 				"Automatically sit in the selected player's boat"
-			t11["Bay đến Frozen Và tự động triệu hồi"] =
+			t11["Fly to Frozen and summon automatically"] =
 				"Fly to Frozen Dimension and automatically summon the event"
-			t11["Tự động farm Leviathan"] = "Automatically farm Leviathan"
-			t11["Đổi segment khi damage đã đạt ngưỡng đã chọn"] =
+			t11["Automatically farm Leviathan"] = "Automatically farm Leviathan"
+			t11["Switch segments when damage reaches the selected threshold"] =
 				"Switch segments after reaching the selected damage threshold"
-			t11["Tự đưa Beast Hunter vào vị trí và bắn Frozen Heart"] =
+			t11["Automatically position the Beast Hunter and shoot the Frozen Heart"] =
 				"Position the Beast Hunter and shoot the Frozen Heart"
-			t11["Lái Thuyền Về Hydra Island( Không nên đi xuyên địa hình vì có thể bị kẹt)"] =
+			t11["Sail back to Hydra Island (do not pass through terrain, as you may get stuck)"] =
 				"Sail back to Hydra Island (avoid terrain to prevent getting stuck)"
-			t11["Lái Thuyền Về Tiki Outport ( Không nên đi xuyên địa hình vì có thể bị kẹt)"] =
+			t11["Sail back to Tiki Outpost (do not pass through terrain, as you may get stuck)"] =
 				"Sail back to Tiki Outpost (avoid terrain to prevent getting stuck)"
-			t11["Tự thắp đèn Hydra để mở khóa Draco V4"] =
+			t11["Automatically light the Hydra lamps to unlock Draco V4"] =
 				"Automatically light the Hydra lanterns to unlock Draco V4"
-			t11["Tự động tìm đảo và vào đảo"] = "Automatically find and enter the island"
-			t11["Tự động kích hoạt đền Kitsune"] = "Automatically activate the Kitsune Shrine"
-			t11["Auto Nhặt"] = "Automatically collect items"
-			t11["Số Azure Ember tối thiểu để đổi"] = "Minimum Azure Embers required to trade"
-			t11["Tự Động Đổi"] = "Automatically trade"
-			t11["Đổi vật phẩm"] = "Exchange items"
-			t11["Nói chuyện"] = "Talk"
-			t11["Copy config. Dán vào executor trước khi chạy GOBLIN HUB."] =
+			t11["Automatically find and enter the island"] = "Automatically find and enter the island"
+			t11["Automatically activate the Kitsune Shrine"] = "Automatically activate the Kitsune Shrine"
+			t11["Auto Collect"] = "Automatically collect items"
+			t11["Minimum Azure Ember required to exchange"] = "Minimum Azure Embers required to trade"
+			t11["Auto Exchange"] = "Automatically trade"
+			t11["Exchange items"] = "Exchange items"
+			t11["Talk"] = "Talk"
+			t11["Copy the config and paste it into your executor before running GOBLIN HUB."] =
 				"Copy your config. Paste it into the executor before running RealKid."
-			t11["Xóa toàn bộ cài đặt đã lưu trước đó"] = "Delete all previously saved settings"
-			t11["Tự động xóa lava"] = "Automatically remove lava"
-			t11["Dùng Cổng Dịch Chuyển"] = "Use portals for travel"
+			t11["Delete all previously saved settings"] = "Delete all previously saved settings"
+			t11["Automatically remove lava"] = "Automatically remove lava"
+			t11["Use the Portal"] = "Use portals for travel"
 
-			t11["Tự chạy lại sau khi teleport"] = "Automatically run the script again after teleporting"
-			t11["Tự động nhập toàn bộ Code"] = "Automatically redeem all codes"
-			t11["Số Lượng Gom Quái"] = "Maximum number of enemies to gather"
-			t11["Khoảng Cách Bring"] = "Enemy gathering range"
-			t11["Chọn team khi vào game"] = "Select your team when joining"
-			t11["Đổi sang team đang chọn"] = "Switch to the selected team"
-			t11["Giảm tải CPU, tăng FPS"] = "Reduce CPU usage and improve FPS"
-			t11["Tự bật Low CPU khi tải script"] = "Automatically enable Low CPU when the script loads"
-			t11["Xóa sương mù, hiệu ứng trời để tăng FPS"] = "Remove fog and sky effects to improve FPS"
-			t11["Dừng mọi thứ khi có chén thánh/key râu đen"] =
+			t11["Automatically resume after teleport"] = "Automatically run the script again after teleporting"
+			t11["Automatically redeem all codes"] = "Automatically redeem all codes"
+			t11["Enemy Gathering Amount"] = "Maximum number of enemies to gather"
+			t11["Bring Distance"] = "Enemy gathering range"
+			t11["Select a team when joining the game"] = "Select your team when joining"
+			t11["Switch to the selected team"] = "Switch to the selected team"
+			t11["Reduce CPU usage and improve FPS"] = "Reduce CPU usage and improve FPS"
+			t11["Automatically enable Low CPU when loading the script"] = "Automatically enable Low CPU when the script loads"
+			t11["Remove fog and sky effects to improve FPS"] = "Remove fog and sky effects to improve FPS"
+			t11["Stop everything when a God's Chalice or Fist of Darkness is found"] =
 				"Stop all activities when holding a God's Chalice or Fist of Darkness"
-			t11["Gom quái"] = "Gather enemies"
-			t11["Cho nhân vật đi xuyên vật cản"] = "Let your character pass through obstacles"
-			t11["Đánh Nhanh"] = "Enable fast attack"
-			t11["Bật/tắt fastattack lên người chơi"] = "Enable or disable fast attack against players"
-			t11["Đánh bằng M1 trái ác quỷ không cần trang bị"] =
+			t11["Gather Enemies"] = "Gather enemies"
+			t11["Allow the character to pass through obstacles"] = "Let your character pass through obstacles"
+			t11["Fast Attack"] = "Enable fast attack"
+			t11["Toggle fast attack on players"] = "Enable or disable fast attack against players"
+			t11["Attack with Blox Fruit M1 without equipping it"] =
 				"Use fruit attacks without equipping the fruit"
-			t11["Tự Động Bắn Súng"] = "Automatically shoot guns"
-			t11["Bật Haki Tay"] = "Activate Aura"
-			t11["Bật Haki Quan Sát"] = "Activate Instinct"
-			t11["Bật tộc V3"] = "Activate your race V3 ability"
-			t11["Bật tộc V36"] = "Activate your race V36 ability"
-			t11["Khá bảnh quay tròn"] = "Spin your character"
-			t11["Chế độ an toàn"] = "Safe mode"
-			t11["Chống AFK"] = "Prevent idle disconnections"
+			t11["Auto Gun"] = "Automatically shoot guns"
+			t11["Enable Aura"] = "Activate Aura"
+			t11["Enable Instinct"] = "Activate Instinct"
+			t11["Enable Race V3"] = "Activate your race V3 ability"
+			t11["Enable Race V3/V4"] = "Activate your race V36 ability"
+			t11["Spin Character"] = "Spin your character"
+			t11["Safe Mode"] = "Safe mode"
+			t11["Anti-AFK"] = "Prevent idle disconnections"
 
-			t11["Xóa hiệu ứng đánh"] = "Remove attack effects"
-			t11["Xóa hiệu ứng ngỏm và hồi sinh"] = "Remove death and respawn effects"
-			t11["Tắt thông báo hạ quái"] = "Hide enemy defeat notifications"
-			t11["Dán URL webhook Discord"] = "Paste your Discord webhook URL"
-			t11["Chỉ nhập ID dạng số khi chọn Discord ID"] =
+			t11["Remove hit effects"] = "Remove attack effects"
+			t11["Remove death and respawn effects"] = "Remove death and respawn effects"
+			t11["Disable enemy defeat notifications"] = "Hide enemy defeat notifications"
+			t11["Paste Discord webhook URL"] = "Paste your Discord webhook URL"
+			t11["Enter numbers only when Discord ID is selected"] =
 				"Enter a numeric user ID when Discord ID is selected"
-			t11["Gửi báo cáo tài khoản mỗi 5 phút"] = "Send an account report every 5 minutes"
-			t11["Kiểm tra thông tin và giao diện báo cáo"] = "Preview your account report and its layout"
-			t11["Báo khi Auto Store Fruits cất trái thành công"] =
+			t11["Send an account report every 5 minutes"] = "Send an account report every 5 minutes"
+			t11["Check report information and preview"] = "Preview your account report and its layout"
+			t11["Notify when Auto Store Fruits successfully stores a fruit"] =
 				"Notify when Auto Store Fruits successfully stores a fruit"
-			t11["Gửi Discord khi Prehistoric Island xuất hiện"] =
+			t11["Send a Discord alert when Prehistoric Island appears"] =
 				"Send a Discord alert when Prehistoric Island appears"
-			t11["Gửi Discord khi Frozen Dimension xuất hiện"] =
+			t11["Send a Discord alert when Frozen Dimension appears"] =
 				"Send a Discord alert when Frozen Dimension appears"
-			t11["Gửi Discord khi Mirage Island xuất hiện"] = "Send a Discord alert when Mirage Island appears"
-			t11["Báo khi Spy hết cooldown để tiếp tục săn Leviathan"] =
+			t11["Send a Discord alert when Mirage Island appears"] = "Send a Discord alert when Mirage Island appears"
+			t11["Notify when Spy cooldown ends so Leviathan hunting can continue"] =
 				"Notify when the Spy cooldown ends so you can resume hunting Leviathan"
-			t11["Chọn acc đồng đội. Cả hai acc chọn tên của nhau."] =
+			t11["Select your teammate account. Both accounts must select each other."] =
 				"Select your partner. Both accounts must select each other."
-			t11["Tìm Fist, đến Graveyard chờ đồng đội triệu hồi Darkbeard rồi mở skin."] =
+			t11["Find a Fist, go to Graveyard, wait for your teammate to summon Darkbeard, then unlock the skin."] =
 				"Find a Fist, wait at Graveyard for your partner to summon Darkbeard, then unlock the skin."
-			t11["Tìm Fist và triệu hồi Darkbeard khi đồng đội đã cầm Fist chờ ở Graveyard."] =
+			t11["Find a Fist and summon Darkbeard when your teammate is waiting at Graveyard with the Fist."] =
 				"Find a Fist and summon Darkbeard once your partner is holding a Fist at Graveyard."
 			t1113.t11 = t11
 
@@ -45636,8 +45636,8 @@ setreadonly(gg, true)
 					function(arg2, arg3, arg4, arg5)
 						local str3
 
-						if arg5 ~= "Đã kích hoạt" then
-							str3 = arg5:gsub("^Còn (%d+) giây$", "%1 seconds remaining")
+						if arg5 ~= "Triggered" then
+							str3 = arg5:gsub("^Remaining (%d+) giây$", "%1 seconds remaining")
 						else
 							str3 = "Triggered"
 						end
@@ -45649,10 +45649,10 @@ setreadonly(gg, true)
 				t12[17] = {
 					"^Event: (.-) | Cửa: (.-) | (.*)$",
 					function(arg2, arg3, arg4)
-						if arg2 ~= "Đang diễn ra" then
-							if arg2 ~= "Chưa hoạt động" then
-								if arg3 ~= "Đang xử lý" then
-									if arg3 == "Không" then
+						if arg2 ~= "Active" then
+							if arg2 ~= "Inactive" then
+								if arg3 ~= "Processing" then
+									if arg3 == "None" then
 										arg3 = "None"
 									end
 								else
@@ -45661,24 +45661,24 @@ setreadonly(gg, true)
 							else
 								arg2 = "Inactive"
 
-								if arg3 == "Đang xử lý" then
+								if arg3 == "Processing" then
 									arg3 = "Processing"
 									return "Event: " .. arg2 .. " | Door: " .. arg3 .. " | " .. arg4
 								end
 
-								if arg3 == "Không" then
+								if arg3 == "None" then
 									arg3 = "None"
 								end
 							end
 						else
 							arg2 = "Active"
 
-							if arg3 == "Đang xử lý" then
+							if arg3 == "Processing" then
 								arg3 = "Processing"
 								return "Event: " .. arg2 .. " | Door: " .. arg3 .. " | " .. arg4
 							end
 
-							if arg3 == "Không" then
+							if arg3 == "None" then
 								arg3 = "None"
 							end
 						end
@@ -45690,7 +45690,7 @@ setreadonly(gg, true)
 				t12[18] = { "^Đang Bật:\n(.*)$", "Active:\n%1" }
 				t12[19] = { "^Tỷ lệ Spawn xuất hiện sau:\n(.*)$", "Next possible spawn in:\n%1" }
 				t12[20] = { "^Hoàn thành: (%d+)/40$", "Completed: %1/40" }
-				t12[21] = { "^Còn lại: (.*) / 500$", "Remaining: %1 / 500" }
+				t12[21] = { "^Remaining: (.*) / 500$", "Remaining: %1 / 500" }
 				t12[22] = { "^(🟢 )Đang Sống: (.*)$", "%1Alive: %2" }
 
 				t12[23] = {
@@ -46115,7 +46115,7 @@ setreadonly(gg, true)
 
 			Window = lua:CreateWindow({
 				Name = "GOBLIN HUB",
-				Subtitle = "GREEN EDITION",
+				Subtitle = "CREDITS TO SAKSHAM",
 				Theme = "Emerald",
 				ToggleKey = Enum.KeyCode.LeftControl,
 				Effects = false,
@@ -46218,12 +46218,12 @@ setreadonly(gg, true)
 				Name = "Copy Link Discord",
 				Callback = function()
 					setclipboard("https://discord.gg/JMcSAx7BY")
-					Window:Notify({ Title = "Thành Công", Text = fn9("Đã chép link Discord!"), Duration = 3 })
+					Window:Notify({ Title = "Success", Text = fn9("Discord link copied!"), Duration = 3 })
 				end,
 			})
 
 			v37:Section("Checking Farm")
-			t1113.v54 = v37:AddParagraph({ Title = "Checking Farm", Text = "Đang kiểm tra..." })
+			t1113.v54 = v37:AddParagraph({ Title = "Checking Farm", Text = "Checking..." })
 
 			task.spawn(function()
 				while task.wait(Sec) do
@@ -46265,7 +46265,7 @@ setreadonly(gg, true)
 					table.sort(tbl5)
 
 					if not (#tbl5 > 0) then
-						fn11(t1113.v54, "🔴 Hiện tại không có chức năng nào được kích hoạt.")
+						fn11(t1113.v54, "🔴 No features are currently enabled.")
 					else
 						fn11(t1113.v54, "Đang Bật:\n" .. table.concat(tbl5, "\n"))
 					end
@@ -46275,13 +46275,13 @@ setreadonly(gg, true)
 			do
 				local v38 = Window:AddTab({ Name = "Server", Icon = "▤" })
 
-				v38:Section("Chức Năng Server")
-				t1113.v56 = v38:AddParagraph({ Title = "Server Uptime", Text = "Đang tải dữ liệu..." })
-				t1113.v57 = v38:AddParagraph({ Title = "Time in Server", Text = "Đang đếm..." })
-				t1113.v572 = v38:AddParagraph({ Title = "Players in Server", Text = "Đang đếm..." })
+				v38:Section("Server Features")
+				t1113.v56 = v38:AddParagraph({ Title = "Server Uptime", Text = "Loading data..." })
+				t1113.v57 = v38:AddParagraph({ Title = "Time in Server", Text = "Counting..." })
+				t1113.v572 = v38:AddParagraph({ Title = "Players in Server", Text = "Counting..." })
 				t1113.v58 = v38:AddParagraph({
-					Title = "Dự đoán Rương (Fist of Darkness / Chalice)",
-					Text = "Đang tính toán...",
+					Title = "Chest Prediction (Fist of Darkness / Chalice)",
+					Text = "Calculating...",
 				})
 				t1113.time2 = os.time
 				t1113.floor = math.floor
@@ -46347,7 +46347,7 @@ setreadonly(gg, true)
 						local v43 = pack(table.unpack(v42, 1, v42.n))
 						table.unpack(v43, 1, v43.n)
 						fn11(t1113.v57, table.unpack(v43, 1, v43.n))
-						fn11(t1113.v572, #game.Players:GetPlayers() .. "/" .. game.Players.MaxPlayers .. " người")
+						fn11(t1113.v572, #game.Players:GetPlayers() .. "/" .. game.Players.MaxPlayers .. " players")
 
 						if not v40 then
 							local worldOrigin = workspace:FindFirstChild("_WorldOrigin")
@@ -46399,8 +46399,8 @@ setreadonly(gg, true)
 
 							v45(v58, "Tỷ lệ Spawn xuất hiện sau:\n" .. v44)
 						else
-							fn11(t1113.v56, "Không xác định")
-							fn11(t1113.v58, "Đang chờ tải Map...")
+							fn11(t1113.v56, "Unknown")
+							fn11(t1113.v58, "Waiting for map to load...")
 						end
 					end
 				end)
@@ -46412,7 +46412,7 @@ setreadonly(gg, true)
 					Text = "JobID",
 					Description = "",
 					Default = "",
-					Placeholder = "Nhập JobID...",
+					Placeholder = "Enter Job ID...",
 					ClearOnFocus = false,
 					Callback = function(jobId)
 						_G.JobId = jobId
@@ -46425,26 +46425,26 @@ setreadonly(gg, true)
 
 				t1113.Button(v38, {
 					Name = "Teleport [Job ID]",
-					Desc = "Di Chuyển Map Id Vừa Chọn",
+					Desc = "Teleport to Selected Map ID",
 					Callback = function()
 						replicated.__ServerBrowser:InvokeServer("teleport", _G.JobId)
 					end,
 				})
 
 				v38:Button({
-					Name = "Sao Chép Job ID",
-					Desc = "Copy Job ID vào clipboard",
+					Name = "Copy Job ID",
+					Desc = "Copy Job ID to clipboard",
 					Callback = function()
 						setclipboard(tostring(game.JobId))
 					end,
 				})
 
-				v38:Section("Chuyển Server")
+				v38:Section("Switch Server")
 				t1113.Toggle = v38.Toggle
 
 				local toggle, v42 = fn10(324398997, "Toggle", {
 					Text = "Anti-Ban Server Hop",
-					Description = "Tự động đổi server mỗi 30 phút để tránh bị reset hoặc ban",
+					Description = "Automatically switch servers every 30 minutes to reduce reset or ban risk",
 					Flag = "hopantirs",
 					Default = false,
 					Callback = function(hopAntiBan)
@@ -46465,7 +46465,7 @@ setreadonly(gg, true)
 
 				v38:Button({
 					Name = "Random Server Hop",
-					Desc = "Chuyển sang một server công khai ngẫu nhiên",
+					Desc = "Join a random public server",
 					Callback = function()
 						local v43, v44 = FetchPublicServers()
 						local tbl5 = {}
@@ -46509,7 +46509,7 @@ setreadonly(gg, true)
 
 				v38:Button({
 					Name = "Lowest Player Server",
-					Desc = "Chuyển đến server có ít người chơi nhất",
+					Desc = "Join the server with the fewest players",
 					Callback = function()
 						Hop(true)
 					end,
@@ -46517,7 +46517,7 @@ setreadonly(gg, true)
 
 				v38:Button({
 					Name = "Lowest Ping Server",
-					Desc = "Tìm server có ping thấp nhất (theo region)",
+					Desc = "Find the lowest-ping server (by region)",
 					Callback = function()
 						local v43, v44 = FetchPublicServers()
 						local maxPlayers = game.Players.MaxPlayers
@@ -46813,8 +46813,8 @@ setreadonly(gg, true)
 				t1113.Dropdown = v38.Dropdown
 
 				local dropdown, v46 = fn10(324398997, "Dropdown", {
-					Text = "Chọn Fighting Style",
-					Description = "Chọn style muốn mua",
+					Text = "Select Fighting Style",
+					Description = "Select the fighting style to buy",
 					Options = tbl5,
 					Default = tbl5[1],
 					Flag = "selected_fighting_style",
@@ -46903,7 +46903,7 @@ setreadonly(gg, true)
 				local toggle, v41 = fn10(324398997, "Toggle", {
 					FarmFlags = { "AutoBuyStyle" },
 					Text = "Auto Buy Fighting Style",
-					Description = "Tự động mua style đã chọn",
+					Description = "Automatically buy the selected fighting style",
 					Default = false,
 					Flag = "auto_buy_style",
 					Callback = function(autoBuyStyle)
@@ -46915,8 +46915,8 @@ setreadonly(gg, true)
 
 							if v41 then
 								Window:Notify({
-									Title = "Bắt đầu mua",
-									Text = fn9("Đang mua " .. selectedFightingStyle .. " .Vui lòng chờ"),
+									Title = "Start Buying",
+									Text = fn9("Buying " .. selectedFightingStyle .. ". Please wait"),
 									Duration = 3,
 								})
 								t1113.fn22(selectedFightingStyle, v41)
@@ -47171,7 +47171,7 @@ setreadonly(gg, true)
 				farmFlags[1] = "BuyDrago"
 				tbl5.FarmFlags = farmFlags
 				tbl5.Text = "Buy Drago Race"
-				tbl5.Description = "Đổi tộc Tày (Rồng)"
+				tbl5.Description = "Switch to the Draco race"
 				tbl5.Default = false
 				tbl5.Flag = "SwapDragoRace"
 
@@ -47201,7 +47201,7 @@ setreadonly(gg, true)
 				local toggle, v42 = fn10(324398997, "Toggle", {
 					Text = "Auto Collect Hourly Presents",
 					Flag = "AutoChristmasHourlyPresents",
-					Description = "Tự đến khu thả quà và nhặt quà sự kiện mỗi giờ",
+					Description = "Automatically go to the hourly present drop and collect event presents",
 					Default = false,
 					FarmFlags = { "AutoChristmasHourlyPresents" },
 					Callback = function(autoChristmasHourlyPresents)
@@ -47225,7 +47225,7 @@ setreadonly(gg, true)
 				local toggle, v42 = fn10(324398997, "Toggle", {
 					Text = "Auto Open Holiday Gifts",
 					Flag = "AutoChristmasOpenGifts",
-					Description = "Tự mở Holiday Gift trong nhân vật hoặc ba lô để nhận vật phẩm",
+					Description = "Automatically open Holiday Gifts in your character or Backpack to receive items",
 					Default = false,
 					Callback = function(autoChristmasOpenGifts)
 						_G.AutoChristmasOpenGifts = autoChristmasOpenGifts
@@ -47243,7 +47243,7 @@ setreadonly(gg, true)
 				local toggle, v42 = fn10(324398997, "Toggle", {
 					Text = "Auto Store Holiday Gifts",
 					Flag = "AutoChristmasStoreGifts",
-					Description = "Tự cất Holiday Gift đang cầm hoặc trong ba lô vào kho",
+					Description = "Automatically store Holiday Gifts held or in your Backpack",
 					Default = false,
 					Callback = function(autoChristmasStoreGifts)
 						_G.AutoChristmasStoreGifts = autoChristmasStoreGifts
@@ -47259,7 +47259,7 @@ setreadonly(gg, true)
 		t1113.ChristmasTab5 = Window.ChristmasTab
 		Window.ChristmasTab.Status = t1113.ChristmasTab5:AddParagraph({
 			Title = "Christmas Status",
-			Text = fn9("Event Giáng sinh đang tắt."),
+			Text = fn9("Christmas Event is disabled."),
 		})
 
 		task.spawn(function()
@@ -47309,7 +47309,7 @@ setreadonly(gg, true)
 								str4 = "Next present event in: "
 								format = string.format
 							else
-								str4 = "Đợt quà tiếp theo sau: "
+								str4 = "Next present drop in: "
 								format = string.format
 							end
 
@@ -47317,12 +47317,12 @@ setreadonly(gg, true)
 						elseif flag8 then
 							str3 = "Scheduled present time has arrived"
 						else
-							str3 = "Đã đến giờ thả quà theo lịch"
+							str3 = "Scheduled present drop time has arrived"
 						end
 					elseif flag8 then
 						str3 = "Waiting for the server present schedule"
 					else
-						local str4 = "Đang chờ lịch thả quà từ server"
+						local str4 = "Waiting for the server present-drop schedule"
 						if not Window.ChristmasTab.PresentStatus then
 							state = 2
 							continue
@@ -47599,34 +47599,34 @@ setreadonly(gg, true)
 
 			tbl5[1] = "Auto Christmas Deliveries"
 			tbl5[2] = "AutoChristmasDeliveries"
-			tbl5[3] = "Tự động làm nhiệm vụ ống khói và giao quà"
+			tbl5[3] = "Automatically complete chimney quests and deliver presents"
 			n6 = n5 - 384136589
 			tbl4[1] = tbl5
 
 			tbl4[2] = {
 				"Auto Christmas Gift Hunt",
 				"AutoChristmasGiftHunt",
-				"Tự động phá hộp quà và đánh quái trong hộp",
+				"Automatically break gift boxes and defeat the enemies inside",
 			}
 
-			tbl4[3] = { "Auto Farm Krampus", "AutoChristmasKrampus", "Tự động vào khu boss và farm Krampus" }
+			tbl4[3] = { "Auto Farm Krampus", "AutoChristmasKrampus", "Automatically enter the boss area and farm Krampus" }
 
 			tbl4[4] = {
 				"Auto Summon Krampus",
 				"AutoChristmasSummon",
-				"Tự đến Tree Elf triệu hồi Krampus khi đủ nguyên liệu",
+				"Automatically visit Tree Elf and summon Krampus when you have enough materials",
 			}
 
 			tbl4[5] = {
 				"Auto Restock Deliveries",
 				"AutoChristmasRestock",
-				"Đổi 10 Christmas Stocking với Santa khi hết lượt giao quà",
+				"Trade 10 Christmas Stockings with Santa when delivery attempts run out",
 			}
 
 			tbl4[6] = {
 				"Auto Random Winter Fruit",
 				"AutoChristmasWinterRandom",
-				"Bay đến NPC rồi random Winter bằng 250 Candy",
+				"Travel to the NPC and roll for Winter using 250 Candy",
 			}
 
 			for _, v23 in v17(tbl4) do
@@ -47665,7 +47665,7 @@ setreadonly(gg, true)
 		do
 			local dropdown, v19 = fn10(324398997, "Dropdown", {
 				Text = "Choose Weapon",
-				Description = "Chọn công cụ bạn muốn sử dụng",
+				Description = "Select the tool you want to use",
 				Options = { "Melee", "Blox Fruit", "Sword", "Gun" },
 				Default = "Melee",
 				Flag = "weapon_choice",
@@ -47681,7 +47681,7 @@ setreadonly(gg, true)
 		t1113.Slider = v12.Slider
 
 		do
-			local tbl4 = { Text = "Độ cao Farm (Gun)", Min = 10, Max = 100, Default = 30, Flag = "farm_height_2" }
+			local tbl4 = { Text = "Gun Farming Height", Min = 10, Max = 100, Default = 30, Flag = "farm_height_2" }
 
 			local function callback(farmHeight)
 				_G.FarmHeight = farmHeight
@@ -47699,7 +47699,7 @@ setreadonly(gg, true)
 		do
 			local toggle, v19 = fn10(324398997, "Toggle", {
 				Text = "Auto Turn on Spin Position",
-				Description = "Khá bảnh quay tròn",
+				Description = "Spin Character",
 				Default = false,
 				Flag = "RandomAround",
 				Callback = function(arg2)
@@ -48367,7 +48367,7 @@ setreadonly(gg, true)
 		do
 			local tbl4 = { Text = "Fast Attack" }
 
-			tbl4.Description = "Đánh Nhanh"
+			tbl4.Description = "Fast Attack"
 			tbl4.Default = true
 			tbl4.Flag = "Initialize"
 
@@ -48382,7 +48382,7 @@ setreadonly(gg, true)
 
 			local tbl5 = {
 				Text = "Fast Attack Players",
-				Description = "Bật/tắt fastattack lên người chơi",
+				Description = "Toggle fast attack on players",
 				Default = false,
 				Flag = "FastAttackPlayers_V2",
 			}
@@ -48406,7 +48406,7 @@ setreadonly(gg, true)
 		do
 			local toggle, v22 = fn10(324398997, "Toggle", {
 				Text = "Double Attack With M1 Fruits",
-				Description = "Đánh bằng M1 trái ác quỷ không cần trang bị",
+				Description = "Attack with Blox Fruit M1 without equipping it",
 				Default = false,
 				Flag = "MagicFruits",
 				Callback = function(magicFastFruit)
@@ -48423,7 +48423,7 @@ setreadonly(gg, true)
 		do
 			local toggle, v22 = fn10(324398997, "Toggle", {
 				Text = "Auto Shoot Gun (Risk)",
-				Description = "Tự Động Bắn Súng",
+				Description = "Auto Gun",
 				Default = true,
 				Flag = "autoshootgun",
 				Callback = function(shoot)
@@ -48441,7 +48441,7 @@ setreadonly(gg, true)
 		do
 			local dropdown, v22 = fn10(324398997, "Dropdown", {
 				Text = "Bring Mob Max",
-				Description = "Số Lượng Gom Quái",
+				Description = "Enemy Gathering Amount",
 				Flag = "BringMobMax_V2",
 				Default = "3",
 				Options = { "2", "3", "4", "5", "6", "10" },
@@ -48459,7 +48459,7 @@ setreadonly(gg, true)
 		do
 			local dropdown, v22 = fn10(324398997, "Dropdown", {
 				Text = "Bring Mob Mode",
-				Description = "Khoảng Cách Bring",
+				Description = "Bring Distance",
 				Flag = "BringMode_V2",
 				Default = "300",
 				Options = { "250", "300", "350", "400", "450", "500" },
@@ -48477,7 +48477,7 @@ setreadonly(gg, true)
 		do
 			local toggle, v22 = fn10(324398997, "Toggle", {
 				Text = "Bring Mobs",
-				Description = "Gom quái",
+				Description = "Gather Enemies",
 				Default = true,
 				Flag = "Bringmob",
 				Callback = function(arg2)
@@ -48498,7 +48498,7 @@ setreadonly(gg, true)
 		local v22
 
 		do
-			local tbl4 = { Text = "Auto Turn on Buso", Description = "Bật Haki Tay", Default = true }
+			local tbl4 = { Text = "Auto Turn on Buso", Description = "Enable Aura", Default = true }
 			v22 = bit32.band(v21 + 1779357567, n8)
 			tbl4.Flag = "BusuAura"
 
@@ -48516,7 +48516,7 @@ setreadonly(gg, true)
 		do
 			local toggle, v23 = fn10(324398997, "Toggle", {
 				Text = "Auto Turn on Ken",
-				Description = "Bật Haki Quan Sát",
+				Description = "Enable Instinct",
 				Default = false,
 				Flag = "KenAura2",
 				Callback = function(autoKen)
@@ -48533,7 +48533,7 @@ setreadonly(gg, true)
 		do
 			local toggle, v23 = fn10(324398997, "Toggle", {
 				Text = "Auto Turn on Race V3",
-				Description = "Bật tộc V3",
+				Description = "Enable Race V3",
 				Default = false,
 				Flag = "RaceV3Aura",
 				Callback = function(raceClickAutov3)
@@ -48550,7 +48550,7 @@ setreadonly(gg, true)
 		do
 			local toggle, v23 = fn10(324398997, "Toggle", {
 				Text = "Auto Turn on Race V4",
-				Description = "Bật tộc V36",
+				Description = "Enable Race V3/V4",
 				Default = false,
 				Flag = "RaceV4Aura",
 				Callback = function(raceClickAutov4)
@@ -48566,7 +48566,7 @@ setreadonly(gg, true)
 
 		v13:Button({
 			Name = "Open Menu Hop Farm",
-			Desc = "Mở Menu Hop Farm",
+			Desc = "Open Farm Hop Menu",
 			Callback = function()
 				task.spawn(fn5)
 			end,
@@ -48577,7 +48577,7 @@ setreadonly(gg, true)
 		do
 			local toggle, v23 = fn10(324398997, "Toggle", {
 				Text = "Auto Open Menu Hop Farm",
-				Description = "Tự động mở Menu Hop Farm khi vào game",
+				Description = "Automatically open the Farm Hop Menu when joining the game",
 				Default = false,
 				Flag = "AutoOpenMenuHopFarm",
 				Callback = function(arg2)
@@ -48613,13 +48613,13 @@ setreadonly(gg, true)
 
 				for _, v36 in v30(children) do
 					if v36:IsA("Tool") and v36:FindFirstChild("EatRemote", true) then
-						return "Đang giữ trái ác quỷ, tạm dừng dò để khỏi mất trái"
+						return "Holding a Blox Fruit. Pausing the search to avoid losing it."
 					end
 				end
 			end
 
 			if index.Priority.Winner and not index.Priority.WinnerIsFarm then
-				return "Hub đang làm việc khác, tạm dừng dò"
+				return "The hub is busy with another task. Pausing the search."
 			end
 
 			return nil
@@ -48715,13 +48715,13 @@ setreadonly(gg, true)
 
 					if t1113.HopCheck(v23, { v23 }) then
 						t1113.StopFind()
-						bit32.bxor(fn15("Server này đang có " .. v23, 336078762), 294324956)
+						bit32.bxor(fn15("This server has " .. v23, 336078762), 294324956)
 						return
 					end
 
 					if n9 <= os.time() then
 						t1113.StopFind()
-						fn15("Đã tìm 30 phút mà chưa thấy, dừng lại", 336078762)
+						fn15("No result after 30 minutes. Search stopped.", 336078762)
 						return
 					end
 
@@ -48753,7 +48753,7 @@ setreadonly(gg, true)
 					task.wait(5)
 					state = 2
 				elseif state == 3 then
-					fn15("Đang qua server khác để tìm, bấm nút lần nữa để dừng", 336078762)
+					fn15("Switching servers to search. Press the button again to stop.", 336078762)
 					if fn5({ v23 }) then
 						state = 4
 						continue
@@ -48815,15 +48815,15 @@ setreadonly(gg, true)
 			t1113.SecretQuestTab = Window.SecretQuestTab
 			t1113.v110 = t1113.SecretQuestTab:AddParagraph({
 				Title = "Secret Quest Status",
-				Text = "Đang tải tiến độ...",
+				Text = "Loading progress...",
 			})
 			t1113.SecretQuestTab2 = Window.SecretQuestTab
 			Window.SecretQuestTab.CurrentStatus =
-				t1113.SecretQuestTab2:AddParagraph({ Title = "Current Quest", Text = "Auto Secret Quest đang tắt." })
+				t1113.SecretQuestTab2:AddParagraph({ Title = "Current Quest", Text = "Auto Secret Quest is disabled." })
 			t1113.SecretQuestTab3 = Window.SecretQuestTab
 			Window.SecretQuestTab.HintStatus = t1113.SecretQuestTab3:AddParagraph({
 				Title = "Upcoming Secret Quest",
-				Text = "Bật Auto Secret Quest để kiểm tra hint server.",
+				Text = "Enable Auto Secret Quest to check the server hint.",
 			})
 			t1113.SecretQuestTab4 = Window.SecretQuestTab
 			t1113.Toggle19 = t1113.SecretQuestTab4.Toggle
@@ -48831,7 +48831,7 @@ setreadonly(gg, true)
 			local toggle, v25 = fn10(324398997, "Toggle", {
 				FarmFlags = { "AutoHiddenQuest" },
 				Text = "Auto Secret Quest",
-				Description = "Hỗ trợ làm nhiệm vụ bí mật 40/40 quest",
+				Description = "Support all 40 secret quests",
 				Default = false,
 				Flag = "AutoHiddenQuest",
 				Callback = function(autoHiddenQuest)
@@ -48843,9 +48843,9 @@ setreadonly(gg, true)
 					local str3
 
 					if autoHiddenQuest then
-						str3 = "Đang kiểm tra quest..."
+						str3 = "Checking quest..."
 					else
-						str3 = "Auto Secret Quest đang tắt."
+						str3 = "Auto Secret Quest is disabled."
 					end
 
 					fn11(currentStatus, str3)
@@ -48871,7 +48871,7 @@ setreadonly(gg, true)
 		do
 			local toggle, v24 = fn10(324398997, "Toggle", {
 				Text = "Auto Hop Secret Hint",
-				Description = "Chỉ tìm quest hint chưa xong mỗi giờ khi có. Cần bật Auto Secret Quest.",
+				Description = "Only search once per hour for unfinished quest hints when available. Auto Secret Quest must be enabled.",
 				Default = false,
 				Flag = "AutoHopSecretHint",
 				Callback = function(autoHopSecretHint)
@@ -48894,12 +48894,12 @@ setreadonly(gg, true)
 
 		t1113.SecretQuestTab6:Button({
 			Name = "Hop Battle Plans Event",
-			Desc = "Hop event bắn thuyền ở pháo đài hải quân",
+			Desc = "Hop to the ship-shooting event at the Marine Fortress",
 			Callback = function()
 				if World1 then
 					if t1113.FindRun then
 						t1113.StopFind()
-						Window:Notify({ Title = "Battle Plans", Text = fn9("Đã dừng tìm"), Duration = 4 })
+						Window:Notify({ Title = "Battle Plans", Text = fn9("Search stopped."), Duration = 4 })
 						return
 					end
 
@@ -48910,7 +48910,7 @@ setreadonly(gg, true)
 				local notify = Window.Notify
 				local tbl4 = {}
 				tbl4.Title = "Battle Plans"
-				tbl4.Text = fn9("Chức năng này chỉ hỗ trợ Sea 1.")
+				tbl4.Text = fn9("This feature only supports Sea 1.")
 				tbl4.Duration = 4
 				notify(Window, tbl4)
 			end,
@@ -48920,7 +48920,7 @@ setreadonly(gg, true)
 		t1113.SecretQuestTab7 = Window.SecretQuestTab
 		Window.SecretQuestTab.CombatStatus = t1113.SecretQuestTab7:AddParagraph({
 			Title = "Combat V2 Status",
-			Text = fn9("Auto Combat V2 đang tắt."),
+			Text = fn9("Auto Combat V2 is disabled."),
 		})
 		t1113.SecretQuestTab8 = Window.SecretQuestTab
 		t1113.Toggle21 = t1113.SecretQuestTab8.Toggle
@@ -48929,7 +48929,7 @@ setreadonly(gg, true)
 			local toggle, v24 = fn10(324398997, "Toggle", {
 				FarmFlags = { "AutoCombatV2" },
 				Text = "Auto Combat V2",
-				Description = "Tự động lấy võ Combat V2 ( Beta )",
+				Description = "Automatically obtain Combat V2 (Beta)",
 				Default = false,
 				Flag = "AutoCombatV2",
 				Callback = function(autoCombatV2)
@@ -48939,9 +48939,9 @@ setreadonly(gg, true)
 					local str3
 
 					if autoCombatV2 then
-						str3 = "Đang kiểm tra Combat V2..."
+						str3 = "Checking Combat V2..."
 					else
-						str3 = "Auto Combat V2 đang tắt."
+						str3 = "Auto Combat V2 is disabled."
 					end
 
 					local v24 = pack(fn9(str3))
@@ -48972,8 +48972,8 @@ setreadonly(gg, true)
 						while true do
 							if state == 1 then
 								if not World1 then
-									fn11(t1113.v110, "Cần về Sea 1")
-									fn11(Window.SecretQuestTab.HintStatus, "Cần về Sea 1")
+									fn11(t1113.v110, "Return to Sea 1")
+									fn11(Window.SecretQuestTab.HintStatus, "Return to Sea 1")
 									return
 								end
 
@@ -49170,12 +49170,12 @@ setreadonly(gg, true)
 								local v31
 
 								if getAttribute(v30, str3) ~= true then
-									v31 = table.pack(("Hoàn thành: %d/40"):format(n10))
+									v31 = table.pack(("Completed: %d/40"):format(n10))
 									table.unpack(v31, 1, v31.n)
 									fn11(t1113.v110, table.unpack(v31, 1, v31.n))
 									return
 								else
-									v31 = table.pack(("Hoàn thành: %d/40"):format(n10 + 1))
+									v31 = table.pack(("Completed: %d/40"):format(n10 + 1))
 									table.unpack(v31, 1, v31.n)
 									fn11(t1113.v110, table.unpack(v31, 1, v31.n))
 									return
@@ -66942,27 +66942,27 @@ setreadonly(gg, true)
 			t324.CollectionService = game:GetService("CollectionService")
 
 			local t33 = {
-				Random = { "Auto Random Winter Fruit đang bật", "Auto Random Winter Fruit is on" },
-				RandomTravel = { "Đang đến Blox Fruit Gacha", "Approaching Blox Fruit Gacha" },
-				RandomCheck = { "Đang kiểm tra điều kiện random Winter", "Checking Winter roll requirements" },
-				RandomBuy = { "Đang random trái Winter", "Purchasing a Winter roll" },
-				HourlyCollect = { "Đang nhặt quà sự kiện", "Collecting event presents" },
-				HourlyWait = { "Đang chờ thả quà", "Waiting for presents to drop" },
-				HourlyIdle = { "Đang chờ đợt quà tiếp theo", "Waiting for the next present event" },
-				Off = { "Event Giáng sinh đang tắt.", "Christmas Event is off." },
-				Yield = { "Đang nhường việc ưu tiên cao hơn", "Yielding to a higher-priority task" },
-				Loading = { "Đang chờ dữ liệu event Giáng sinh", "Waiting for Christmas event data" },
-				Character = { "Đang chờ nhân vật", "Waiting for character" },
+				Random = { "Auto Random Winter Fruit is enabled", "Auto Random Winter Fruit is on" },
+				RandomTravel = { "Going to Blox Fruit Gacha", "Approaching Blox Fruit Gacha" },
+				RandomCheck = { "Checking Winter roll requirements", "Checking Winter roll requirements" },
+				RandomBuy = { "Rolling for Winter Fruit", "Purchasing a Winter roll" },
+				HourlyCollect = { "Collecting event presents", "Collecting event presents" },
+				HourlyWait = { "Waiting for presents to drop", "Waiting for presents to drop" },
+				HourlyIdle = { "Waiting for the next present drop", "Waiting for the next present event" },
+				Off = { "Christmas Event is disabled.", "Christmas Event is off." },
+				Yield = { "Yielding to a higher-priority task", "Yielding to a higher-priority task" },
+				Loading = { "Waiting for Christmas event data", "Waiting for Christmas event data" },
+				Character = { "Waiting for character", "Waiting for character" },
 				Film = {
-					"Đang vào/ra khu event hoặc xem đoạn phim",
+					"Entering or leaving the event area, or watching a cutscene",
 					"Entering/leaving the event or watching a cutscene",
 				},
-				Dialogue = { "Đang tiếp tục hội thoại", "Continuing dialogue" },
-				House = { "Đang làm nhiệm vụ trong nhà", "Completing house quest" },
-				Input = { "Đang tương tác nhiệm vụ", "Interacting with house challenge" },
-				Fight = { "Đang đánh quái", "Fighting enemy" },
-				Ring = { "Đang đến vòng nói chuyện", "Approaching conversation ring" },
-				ExitHouse = { "Đang ra khỏi nhà", "Leaving the house" },
+				Dialogue = { "Continuing the dialogue", "Continuing dialogue" },
+				House = { "Completing the indoor quest", "Completing house quest" },
+				Input = { "Interacting with the quest", "Interacting with house challenge" },
+				Fight = { "Fighting enemies", "Fighting enemy" },
+				Ring = { "Going to the dialogue stage", "Approaching conversation ring" },
+				ExitHouse = { "Leaving the house", "Leaving the house" },
 			}
 
 			local v32 = bit32.band((v31 + n16) // n16, 4294967295)
@@ -66974,30 +66974,30 @@ setreadonly(gg, true)
 				v34 * v36 + bit32.lshift(bit32.band(v34 * bit32.rshift(v33, 16) + v35 * v36, 65535), 16),
 				4294967295
 			)
-			t33.Chimney = { "Đang đến ống khói", "Approaching chimney" }
-			t33.NoChimney = { "Chưa có ống khói mở; đang chờ", "No open chimney; waiting" }
-			t33.Stock = { "Đang đến Santa đổi thêm lượt", "Approaching Santa to restock deliveries" }
-			t33.Restock = { "Kết quả đổi lượt", "Delivery restock result" }
-			t33.Empty = { "Hết lượt giao quà; chờ đợt mới", "No deliveries left; waiting for reset" }
-			t33.Gift = { "Đang phá hộp quà", "Breaking gift box" }
-			t33.NoGift = { "Chưa có hộp quà được tải", "No gift boxes currently loaded" }
-			t33.BossEntry = { "Đang vào khu Krampus", "Entering Krampus arena" }
-			t33.BossWait = { "Đang chờ Krampus", "Waiting for Krampus" }
-			t33.BossStorm = { "Đang núp bão tuyết", "Sheltering from the blizzard" }
+			t33.Chimney = { "Going to the chimney", "Approaching chimney" }
+			t33.NoChimney = { "No open chimney. Waiting...", "No open chimney; waiting" }
+			t33.Stock = { "Going to Santa to exchange for more attempts", "Approaching Santa to restock deliveries" }
+			t33.Restock = { "Delivery restock result", "Delivery restock result" }
+			t33.Empty = { "No delivery attempts left. Waiting for the next round.", "No deliveries left; waiting for reset" }
+			t33.Gift = { "Breaking gift boxes", "Breaking gift box" }
+			t33.NoGift = { "No gift boxes have loaded", "No gift boxes currently loaded" }
+			t33.BossEntry = { "Entering the Krampus area", "Entering Krampus arena" }
+			t33.BossWait = { "Waiting for Krampus", "Waiting for Krampus" }
+			t33.BossStorm = { "Taking cover from the snowstorm", "Sheltering from the blizzard" }
 
 			t33.BossFalling = {
-				"Krampus bị văng khỏi khu boss, đang chờ nó về",
+				"Krampus was knocked out of the boss area. Waiting for it to return.",
 				"Krampus was flung out of the arena, waiting for it",
 			}
 
 			t33.BossLost = {
-				"Krampus đã rơi mất, trận này hỏng. Hãy đổi server",
+				"Krampus fell out of the arena and the run failed. Please switch servers.",
 				"Krampus fell out of the arena, this fight is broken. Change server",
 			}
 
-			t33.Loot = { "Đang nhặt phần thưởng", "Collecting rewards" }
-			t33.ExitBoss = { "Đang tìm cổng ra khu Krampus", "Finding the Krampus arena exit" }
-			t33.Area = { "Đang tải khu event", "Loading the event area" }
+			t33.Loot = { "Collecting rewards", "Collecting rewards" }
+			t33.ExitBoss = { "Finding the exit from the Krampus area", "Finding the Krampus arena exit" }
+			t33.Area = { "Loading the event area", "Loading the event area" }
 			t324.t33 = t33
 
 			t324.Christmas.Status = function(arg2, arg3)
@@ -73540,7 +73540,7 @@ setreadonly(gg, true)
 				local str3
 
 				if getgenv().Flags.InterfaceLanguage ~= "English" then
-					str3 = "Đang triệu hồi Krampus"
+					str3 = "Summoning Krampus"
 				else
 					str3 = "Summoning Krampus"
 				end
@@ -75573,7 +75573,7 @@ setreadonly(gg, true)
 					end
 
 					if combatV2.Done then
-						fn16(66137669, n19 + 3332669316, "Đã lấy Advanced Combat", "Advanced Combat obtained")
+						fn16(66137669, n19 + 3332669316, "Advanced Combat obtained", "Advanced Combat obtained")
 						return
 					end
 					local now = tick()
@@ -75589,7 +75589,7 @@ setreadonly(gg, true)
 					local v51 = fn16(
 						66137669,
 						bit32.bxor(n20, 183166718),
-						"Đang kiểm tra giai đoạn Combat V2",
+						"Checking Combat V2 stage",
 						"Checking Combat V2 phase"
 					)
 					local response = RequestSecretStories:InvokeServer({ Type = "GetPhase" })
@@ -75603,7 +75603,7 @@ setreadonly(gg, true)
 									fn16(
 										66137669,
 										508421230,
-										"Giai đoạn: " .. tostring(response.Phase),
+										"Stage: " .. tostring(response.Phase),
 										"Phase: " .. tostring(response.Phase)
 									)
 								else
@@ -75634,7 +75634,7 @@ setreadonly(gg, true)
 												fn16(
 													66137669,
 													508421230,
-													"Đã đi 3/3 đảo; đang chờ phase đổi từ Stories",
+													"Visited all 3 islands. Waiting for the phase to change from Stories",
 													"Visited 3/3 islands; waiting for phase to advance from Stories"
 												)
 												return
@@ -75646,14 +75646,14 @@ setreadonly(gg, true)
 												fn16(
 													66137669,
 													508421230,
-													"Cần mở khóa WorldTeleporter",
+													"WorldTeleporter must be unlocked",
 													"Unlock WorldTeleporter first"
 												)
 											else
 												fn16(
 													66137669,
 													508421230,
-													"Về cổng Middle Town để đi "
+													"Return to the Middle Town gate to travel to "
 														.. combatV2.Index
 														.. "/3: "
 														.. v53.Index.Key,
@@ -75708,7 +75708,7 @@ setreadonly(gg, true)
 																	fn16(
 																		66137669,
 																		508421230,
-																		"Đang chờ nhân vật hết bận",
+																		"Waiting for the character to become available",
 																		"Waiting for character to be ready"
 																	)
 																	n22 = n24 - 309973579
@@ -75729,7 +75729,7 @@ setreadonly(gg, true)
 																			fn16(
 																				66137669,
 																				508421230,
-																				"Cổng chưa cho đi: "
+																				"Gate is not allowing travel: "
 																					.. v53.Index.Key,
 																				"Destination unavailable: "
 																					.. v53.Index.Key
@@ -75738,7 +75738,7 @@ setreadonly(gg, true)
 																			fn16(
 																				66137669,
 																				508421230,
-																				"Cổng chưa cho đi: "
+																				"Gate is not allowing travel: "
 																					.. v53.Index.Key,
 																				"Destination unavailable: "
 																					.. v53.Index.Key
@@ -75756,7 +75756,7 @@ setreadonly(gg, true)
 																				fn16(
 																					66137669,
 																					508421230,
-																					"Cổng chưa cho đi: "
+																					"Gate is not allowing travel: "
 																						.. v53.Index.Key,
 																					"Destination unavailable: "
 																						.. v53.Index.Key
@@ -75772,7 +75772,7 @@ setreadonly(gg, true)
 																				index2 = combatV2.Index
 																				key = v53.Index.Key
 																				v56 = bit32.bxor(n24, 4294967295)
-																				str3 = "Đang qua cổng "
+																				str3 = "Passing through gate "
 																					.. index2
 																					.. "/3: "
 																					.. key
@@ -75806,7 +75806,7 @@ setreadonly(gg, true)
 																							n25 = v57 + 2055077483
 																						end
 
-																						str4 = "Dịch chuyển bị từ chối: "
+																						str4 = "Teleport rejected: "
 																							.. tostring(errMessage)
 
 																						if
@@ -75849,7 +75849,7 @@ setreadonly(gg, true)
 																							n25 = v57 + 2055077483
 																						end
 
-																						str4 = "Dịch chuyển bị từ chối: "
+																						str4 = "Teleport rejected: "
 																							.. tostring(errMessage)
 
 																						if
@@ -75878,7 +75878,7 @@ setreadonly(gg, true)
 																						fn16(
 																							66137669,
 																							508421230,
-																							"Đã qua cổng "
+																							"Passed through gate "
 																								.. combatV2.Index
 																								.. "/3: "
 																								.. v53.Index.Key,
@@ -75903,7 +75903,7 @@ setreadonly(gg, true)
 																				fn16(
 																					66137669,
 																					508421230,
-																					"Cổng chưa cho đi: "
+																					"Gate is not allowing travel: "
 																						.. v53.Index.Key,
 																					"Destination unavailable: "
 																						.. v53.Index.Key
@@ -75932,14 +75932,14 @@ setreadonly(gg, true)
 																		fn16(
 																			66137669,
 																			508421230,
-																			"Cổng chưa cho đi: " .. v53.Index.Key,
+																			"Gate is not allowing travel: " .. v53.Index.Key,
 																			"Destination unavailable: " .. v53.Index.Key
 																		)
 																	elseif response2.WasSuccess ~= true then
 																		fn16(
 																			66137669,
 																			508421230,
-																			"Cổng chưa cho đi: " .. v53.Index.Key,
+																			"Gate is not allowing travel: " .. v53.Index.Key,
 																			"Destination unavailable: " .. v53.Index.Key
 																		)
 																		n22 = n24 - 309973579
@@ -75953,7 +75953,7 @@ setreadonly(gg, true)
 																			fn16(
 																				66137669,
 																				508421230,
-																				"Cổng chưa cho đi: "
+																				"Gate is not allowing travel: "
 																					.. v53.Index.Key,
 																				"Destination unavailable: "
 																					.. v53.Index.Key
@@ -75969,7 +75969,7 @@ setreadonly(gg, true)
 																			index2 = combatV2.Index
 																			key = v53.Index.Key
 																			v56 = bit32.bxor(n24, 4294967295)
-																			str3 = "Đang qua cổng "
+																			str3 = "Passing through gate "
 																				.. index2
 																				.. "/3: "
 																				.. key
@@ -75999,7 +75999,7 @@ setreadonly(gg, true)
 																						n25 = v57 + 2055077483
 																					end
 
-																					str4 = "Dịch chuyển bị từ chối: "
+																					str4 = "Teleport rejected: "
 																						.. tostring(errMessage)
 
 																					if type(response3) ~= "table" then
@@ -76032,7 +76032,7 @@ setreadonly(gg, true)
 																						n25 = v57 + 2055077483
 																					end
 
-																					str4 = "Dịch chuyển bị từ chối: "
+																					str4 = "Teleport rejected: "
 																						.. tostring(errMessage)
 
 																					if type(response3) ~= "table" then
@@ -76059,7 +76059,7 @@ setreadonly(gg, true)
 																					fn16(
 																						66137669,
 																						508421230,
-																						"Đã qua cổng "
+																						"Passed through gate "
 																							.. combatV2.Index
 																							.. "/3: "
 																							.. v53.Index.Key,
@@ -76082,7 +76082,7 @@ setreadonly(gg, true)
 																			fn16(
 																				66137669,
 																				508421230,
-																				"Cổng chưa cho đi: "
+																				"Gate is not allowing travel: "
 																					.. v53.Index.Key,
 																				"Destination unavailable: "
 																					.. v53.Index.Key
@@ -76112,7 +76112,7 @@ setreadonly(gg, true)
 																	fn16(
 																		66137669,
 																		508421230,
-																		"Cổng chưa cho đi: " .. v53.Index.Key,
+																		"Gate is not allowing travel: " .. v53.Index.Key,
 																		"Destination unavailable: " .. v53.Index.Key
 																	)
 																	n22 = n24 - 309973579
@@ -76121,7 +76121,7 @@ setreadonly(gg, true)
 																	fn16(
 																		66137669,
 																		508421230,
-																		"Cổng chưa cho đi: " .. v53.Index.Key,
+																		"Gate is not allowing travel: " .. v53.Index.Key,
 																		"Destination unavailable: " .. v53.Index.Key
 																	)
 																	n22 = n24 - 309973579
@@ -76134,7 +76134,7 @@ setreadonly(gg, true)
 																		fn16(
 																			66137669,
 																			508421230,
-																			"Cổng chưa cho đi: " .. v53.Index.Key,
+																			"Gate is not allowing travel: " .. v53.Index.Key,
 																			"Destination unavailable: " .. v53.Index.Key
 																		)
 																		n22 = n24 - 309973579
@@ -76145,7 +76145,7 @@ setreadonly(gg, true)
 																		index2 = combatV2.Index
 																		key = v53.Index.Key
 																		v56 = bit32.bxor(n24, 4294967295)
-																		str3 = "Đang qua cổng "
+																		str3 = "Passing through gate "
 																			.. index2
 																			.. "/3: "
 																			.. key
@@ -76175,7 +76175,7 @@ setreadonly(gg, true)
 																					n25 = v57 + 2055077483
 																				end
 
-																				str4 = "Dịch chuyển bị từ chối: "
+																				str4 = "Teleport rejected: "
 																					.. tostring(errMessage)
 
 																				if type(response3) ~= "table" then
@@ -76206,7 +76206,7 @@ setreadonly(gg, true)
 																					n25 = v57 + 2055077483
 																				end
 
-																				str4 = "Dịch chuyển bị từ chối: "
+																				str4 = "Teleport rejected: "
 																					.. tostring(errMessage)
 
 																				if type(response3) ~= "table" then
@@ -76231,7 +76231,7 @@ setreadonly(gg, true)
 																				fn16(
 																					66137669,
 																					508421230,
-																					"Đã qua cổng "
+																					"Passed through gate "
 																						.. combatV2.Index
 																						.. "/3: "
 																						.. v53.Index.Key,
@@ -76254,7 +76254,7 @@ setreadonly(gg, true)
 																		fn16(
 																			66137669,
 																			508421230,
-																			"Cổng chưa cho đi: " .. v53.Index.Key,
+																			"Gate is not allowing travel: " .. v53.Index.Key,
 																			"Destination unavailable: " .. v53.Index.Key
 																		)
 																		n22 = n24 - 309973579
@@ -76301,7 +76301,7 @@ setreadonly(gg, true)
 																		fn16(
 																			66137669,
 																			508421230,
-																			"Đang chờ nhân vật hết bận",
+																			"Waiting for the character to become available",
 																			"Waiting for character to be ready"
 																		)
 																		n22 = n24 - 309973579
@@ -76322,7 +76322,7 @@ setreadonly(gg, true)
 																				fn16(
 																					66137669,
 																					508421230,
-																					"Cổng chưa cho đi: "
+																					"Gate is not allowing travel: "
 																						.. v53.Index.Key,
 																					"Destination unavailable: "
 																						.. v53.Index.Key
@@ -76331,7 +76331,7 @@ setreadonly(gg, true)
 																				fn16(
 																					66137669,
 																					508421230,
-																					"Cổng chưa cho đi: "
+																					"Gate is not allowing travel: "
 																						.. v53.Index.Key,
 																					"Destination unavailable: "
 																						.. v53.Index.Key
@@ -76349,7 +76349,7 @@ setreadonly(gg, true)
 																					fn16(
 																						66137669,
 																						508421230,
-																						"Cổng chưa cho đi: "
+																						"Gate is not allowing travel: "
 																							.. v53.Index.Key,
 																						"Destination unavailable: "
 																							.. v53.Index.Key
@@ -76365,7 +76365,7 @@ setreadonly(gg, true)
 																					index3 = combatV2.Index
 																					key2 = v53.Index.Key
 																					v60 = bit32.bxor(n24, 4294967295)
-																					str5 = "Đang qua cổng "
+																					str5 = "Passing through gate "
 																						.. index3
 																						.. "/3: "
 																						.. key2
@@ -76403,7 +76403,7 @@ setreadonly(gg, true)
 																								n26 = v61 + 2055077483
 																							end
 
-																							str6 = "Dịch chuyển bị từ chối: "
+																							str6 = "Teleport rejected: "
 																								.. tostring(errMessage3)
 
 																							if
@@ -76449,7 +76449,7 @@ setreadonly(gg, true)
 																								n26 = v61 + 2055077483
 																							end
 
-																							str6 = "Dịch chuyển bị từ chối: "
+																							str6 = "Teleport rejected: "
 																								.. tostring(errMessage3)
 
 																							if
@@ -76480,7 +76480,7 @@ setreadonly(gg, true)
 																							fn16(
 																								66137669,
 																								508421230,
-																								"Đã qua cổng "
+																								"Passed through gate "
 																									.. combatV2.Index
 																									.. "/3: "
 																									.. v53.Index.Key,
@@ -76508,7 +76508,7 @@ setreadonly(gg, true)
 																					fn16(
 																						66137669,
 																						508421230,
-																						"Cổng chưa cho đi: "
+																						"Gate is not allowing travel: "
 																							.. v53.Index.Key,
 																						"Destination unavailable: "
 																							.. v53.Index.Key
@@ -76537,7 +76537,7 @@ setreadonly(gg, true)
 																			fn16(
 																				66137669,
 																				508421230,
-																				"Cổng chưa cho đi: "
+																				"Gate is not allowing travel: "
 																					.. v53.Index.Key,
 																				"Destination unavailable: "
 																					.. v53.Index.Key
@@ -76546,7 +76546,7 @@ setreadonly(gg, true)
 																			fn16(
 																				66137669,
 																				508421230,
-																				"Cổng chưa cho đi: "
+																				"Gate is not allowing travel: "
 																					.. v53.Index.Key,
 																				"Destination unavailable: "
 																					.. v53.Index.Key
@@ -76564,7 +76564,7 @@ setreadonly(gg, true)
 																				fn16(
 																					66137669,
 																					508421230,
-																					"Cổng chưa cho đi: "
+																					"Gate is not allowing travel: "
 																						.. v53.Index.Key,
 																					"Destination unavailable: "
 																						.. v53.Index.Key
@@ -76580,7 +76580,7 @@ setreadonly(gg, true)
 																				index3 = combatV2.Index
 																				key2 = v53.Index.Key
 																				v60 = bit32.bxor(n24, 4294967295)
-																				str5 = "Đang qua cổng "
+																				str5 = "Passing through gate "
 																					.. index3
 																					.. "/3: "
 																					.. key2
@@ -76614,7 +76614,7 @@ setreadonly(gg, true)
 																							n26 = v61 + 2055077483
 																						end
 
-																						str6 = "Dịch chuyển bị từ chối: "
+																						str6 = "Teleport rejected: "
 																							.. tostring(errMessage3)
 
 																						if
@@ -76657,7 +76657,7 @@ setreadonly(gg, true)
 																							n26 = v61 + 2055077483
 																						end
 
-																						str6 = "Dịch chuyển bị từ chối: "
+																						str6 = "Teleport rejected: "
 																							.. tostring(errMessage3)
 
 																						if
@@ -76688,7 +76688,7 @@ setreadonly(gg, true)
 																						fn16(
 																							66137669,
 																							508421230,
-																							"Đã qua cổng "
+																							"Passed through gate "
 																								.. combatV2.Index
 																								.. "/3: "
 																								.. v53.Index.Key,
@@ -76713,7 +76713,7 @@ setreadonly(gg, true)
 																				fn16(
 																					66137669,
 																					508421230,
-																					"Cổng chưa cho đi: "
+																					"Gate is not allowing travel: "
 																						.. v53.Index.Key,
 																					"Destination unavailable: "
 																						.. v53.Index.Key
@@ -76743,7 +76743,7 @@ setreadonly(gg, true)
 																		fn16(
 																			66137669,
 																			508421230,
-																			"Cổng chưa cho đi: " .. v53.Index.Key,
+																			"Gate is not allowing travel: " .. v53.Index.Key,
 																			"Destination unavailable: " .. v53.Index.Key
 																		)
 																		n22 = n24 - 309973579
@@ -76752,7 +76752,7 @@ setreadonly(gg, true)
 																		fn16(
 																			66137669,
 																			508421230,
-																			"Cổng chưa cho đi: " .. v53.Index.Key,
+																			"Gate is not allowing travel: " .. v53.Index.Key,
 																			"Destination unavailable: " .. v53.Index.Key
 																		)
 																		n22 = n24 - 309973579
@@ -76766,7 +76766,7 @@ setreadonly(gg, true)
 																			fn16(
 																				66137669,
 																				508421230,
-																				"Cổng chưa cho đi: "
+																				"Gate is not allowing travel: "
 																					.. v53.Index.Key,
 																				"Destination unavailable: "
 																					.. v53.Index.Key
@@ -76782,7 +76782,7 @@ setreadonly(gg, true)
 																			index3 = combatV2.Index
 																			key2 = v53.Index.Key
 																			v60 = bit32.bxor(n24, 4294967295)
-																			str5 = "Đang qua cổng "
+																			str5 = "Passing through gate "
 																				.. index3
 																				.. "/3: "
 																				.. key2
@@ -76812,7 +76812,7 @@ setreadonly(gg, true)
 																						n26 = v61 + 2055077483
 																					end
 
-																					str6 = "Dịch chuyển bị từ chối: "
+																					str6 = "Teleport rejected: "
 																						.. tostring(errMessage3)
 
 																					if type(response5) ~= "table" then
@@ -76845,7 +76845,7 @@ setreadonly(gg, true)
 																						n26 = v61 + 2055077483
 																					end
 
-																					str6 = "Dịch chuyển bị từ chối: "
+																					str6 = "Teleport rejected: "
 																						.. tostring(errMessage3)
 
 																					if type(response5) ~= "table" then
@@ -76872,7 +76872,7 @@ setreadonly(gg, true)
 																					fn16(
 																						66137669,
 																						508421230,
-																						"Đã qua cổng "
+																						"Passed through gate "
 																							.. combatV2.Index
 																							.. "/3: "
 																							.. v53.Index.Key,
@@ -76895,7 +76895,7 @@ setreadonly(gg, true)
 																			fn16(
 																				66137669,
 																				508421230,
-																				"Cổng chưa cho đi: "
+																				"Gate is not allowing travel: "
 																					.. v53.Index.Key,
 																				"Destination unavailable: "
 																					.. v53.Index.Key
@@ -76950,7 +76950,7 @@ setreadonly(gg, true)
 																	fn16(
 																		66137669,
 																		508421230,
-																		"Đang chờ nhân vật hết bận",
+																		"Waiting for the character to become available",
 																		"Waiting for character to be ready"
 																	)
 																	n22 = n24 - 309973579
@@ -76971,7 +76971,7 @@ setreadonly(gg, true)
 																			fn16(
 																				66137669,
 																				508421230,
-																				"Cổng chưa cho đi: "
+																				"Gate is not allowing travel: "
 																					.. v53.Index.Key,
 																				"Destination unavailable: "
 																					.. v53.Index.Key
@@ -76980,7 +76980,7 @@ setreadonly(gg, true)
 																			fn16(
 																				66137669,
 																				508421230,
-																				"Cổng chưa cho đi: "
+																				"Gate is not allowing travel: "
 																					.. v53.Index.Key,
 																				"Destination unavailable: "
 																					.. v53.Index.Key
@@ -76998,7 +76998,7 @@ setreadonly(gg, true)
 																				fn16(
 																					66137669,
 																					508421230,
-																					"Cổng chưa cho đi: "
+																					"Gate is not allowing travel: "
 																						.. v53.Index.Key,
 																					"Destination unavailable: "
 																						.. v53.Index.Key
@@ -77014,7 +77014,7 @@ setreadonly(gg, true)
 																				index3 = combatV2.Index
 																				key2 = v53.Index.Key
 																				v60 = bit32.bxor(n24, 4294967295)
-																				str5 = "Đang qua cổng "
+																				str5 = "Passing through gate "
 																					.. index3
 																					.. "/3: "
 																					.. key2
@@ -77048,7 +77048,7 @@ setreadonly(gg, true)
 																							n26 = v61 + 2055077483
 																						end
 
-																						str6 = "Dịch chuyển bị từ chối: "
+																						str6 = "Teleport rejected: "
 																							.. tostring(errMessage3)
 
 																						if
@@ -77091,7 +77091,7 @@ setreadonly(gg, true)
 																							n26 = v61 + 2055077483
 																						end
 
-																						str6 = "Dịch chuyển bị từ chối: "
+																						str6 = "Teleport rejected: "
 																							.. tostring(errMessage3)
 
 																						if
@@ -77122,7 +77122,7 @@ setreadonly(gg, true)
 																						fn16(
 																							66137669,
 																							508421230,
-																							"Đã qua cổng "
+																							"Passed through gate "
 																								.. combatV2.Index
 																								.. "/3: "
 																								.. v53.Index.Key,
@@ -77147,7 +77147,7 @@ setreadonly(gg, true)
 																				fn16(
 																					66137669,
 																					508421230,
-																					"Cổng chưa cho đi: "
+																					"Gate is not allowing travel: "
 																						.. v53.Index.Key,
 																					"Destination unavailable: "
 																						.. v53.Index.Key
@@ -77177,14 +77177,14 @@ setreadonly(gg, true)
 																		fn16(
 																			66137669,
 																			508421230,
-																			"Cổng chưa cho đi: " .. v53.Index.Key,
+																			"Gate is not allowing travel: " .. v53.Index.Key,
 																			"Destination unavailable: " .. v53.Index.Key
 																		)
 																	elseif response4.WasSuccess ~= true then
 																		fn16(
 																			66137669,
 																			508421230,
-																			"Cổng chưa cho đi: " .. v53.Index.Key,
+																			"Gate is not allowing travel: " .. v53.Index.Key,
 																			"Destination unavailable: " .. v53.Index.Key
 																		)
 																		n22 = n24 - 309973579
@@ -77198,7 +77198,7 @@ setreadonly(gg, true)
 																			fn16(
 																				66137669,
 																				508421230,
-																				"Cổng chưa cho đi: "
+																				"Gate is not allowing travel: "
 																					.. v53.Index.Key,
 																				"Destination unavailable: "
 																					.. v53.Index.Key
@@ -77214,7 +77214,7 @@ setreadonly(gg, true)
 																			index3 = combatV2.Index
 																			key2 = v53.Index.Key
 																			v60 = bit32.bxor(n24, 4294967295)
-																			str5 = "Đang qua cổng "
+																			str5 = "Passing through gate "
 																				.. index3
 																				.. "/3: "
 																				.. key2
@@ -77244,7 +77244,7 @@ setreadonly(gg, true)
 																						n26 = v61 + 2055077483
 																					end
 
-																					str6 = "Dịch chuyển bị từ chối: "
+																					str6 = "Teleport rejected: "
 																						.. tostring(errMessage3)
 
 																					if type(response5) ~= "table" then
@@ -77277,7 +77277,7 @@ setreadonly(gg, true)
 																						n26 = v61 + 2055077483
 																					end
 
-																					str6 = "Dịch chuyển bị từ chối: "
+																					str6 = "Teleport rejected: "
 																						.. tostring(errMessage3)
 
 																					if type(response5) ~= "table" then
@@ -77304,7 +77304,7 @@ setreadonly(gg, true)
 																					fn16(
 																						66137669,
 																						508421230,
-																						"Đã qua cổng "
+																						"Passed through gate "
 																							.. combatV2.Index
 																							.. "/3: "
 																							.. v53.Index.Key,
@@ -77327,7 +77327,7 @@ setreadonly(gg, true)
 																			fn16(
 																				66137669,
 																				508421230,
-																				"Cổng chưa cho đi: "
+																				"Gate is not allowing travel: "
 																					.. v53.Index.Key,
 																				"Destination unavailable: "
 																					.. v53.Index.Key
@@ -77357,7 +77357,7 @@ setreadonly(gg, true)
 																	fn16(
 																		66137669,
 																		508421230,
-																		"Cổng chưa cho đi: " .. v53.Index.Key,
+																		"Gate is not allowing travel: " .. v53.Index.Key,
 																		"Destination unavailable: " .. v53.Index.Key
 																	)
 																	n22 = n24 - 309973579
@@ -77366,7 +77366,7 @@ setreadonly(gg, true)
 																	fn16(
 																		66137669,
 																		508421230,
-																		"Cổng chưa cho đi: " .. v53.Index.Key,
+																		"Gate is not allowing travel: " .. v53.Index.Key,
 																		"Destination unavailable: " .. v53.Index.Key
 																	)
 																	n22 = n24 - 309973579
@@ -77379,7 +77379,7 @@ setreadonly(gg, true)
 																		fn16(
 																			66137669,
 																			508421230,
-																			"Cổng chưa cho đi: " .. v53.Index.Key,
+																			"Gate is not allowing travel: " .. v53.Index.Key,
 																			"Destination unavailable: " .. v53.Index.Key
 																		)
 																		n22 = n24 - 309973579
@@ -77390,7 +77390,7 @@ setreadonly(gg, true)
 																		index3 = combatV2.Index
 																		key2 = v53.Index.Key
 																		v60 = bit32.bxor(n24, 4294967295)
-																		str5 = "Đang qua cổng "
+																		str5 = "Passing through gate "
 																			.. index3
 																			.. "/3: "
 																			.. key2
@@ -77420,7 +77420,7 @@ setreadonly(gg, true)
 																					n26 = v61 + 2055077483
 																				end
 
-																				str6 = "Dịch chuyển bị từ chối: "
+																				str6 = "Teleport rejected: "
 																					.. tostring(errMessage3)
 
 																				if type(response5) ~= "table" then
@@ -77451,7 +77451,7 @@ setreadonly(gg, true)
 																					n26 = v61 + 2055077483
 																				end
 
-																				str6 = "Dịch chuyển bị từ chối: "
+																				str6 = "Teleport rejected: "
 																					.. tostring(errMessage3)
 
 																				if type(response5) ~= "table" then
@@ -77476,7 +77476,7 @@ setreadonly(gg, true)
 																				fn16(
 																					66137669,
 																					508421230,
-																					"Đã qua cổng "
+																					"Passed through gate "
 																						.. combatV2.Index
 																						.. "/3: "
 																						.. v53.Index.Key,
@@ -77499,7 +77499,7 @@ setreadonly(gg, true)
 																		fn16(
 																			66137669,
 																			508421230,
-																			"Cổng chưa cho đi: " .. v53.Index.Key,
+																			"Gate is not allowing travel: " .. v53.Index.Key,
 																			"Destination unavailable: " .. v53.Index.Key
 																		)
 																		n22 = n24 - 309973579
@@ -77521,7 +77521,7 @@ setreadonly(gg, true)
 											fn16(
 												66137669,
 												508421230,
-												"Không nhận diện được câu chuyện "
+												"Unrecognized story "
 													.. n23
 													.. ": "
 													.. table.concat(combatV2.Stories[n23], " "),
@@ -77689,14 +77689,14 @@ setreadonly(gg, true)
 														fn16(
 															66137669,
 															508421230,
-															"Cần mở khóa WorldTeleporter",
+															"WorldTeleporter must be unlocked",
 															"Unlock WorldTeleporter first"
 														)
 													else
 														fn16(
 															66137669,
 															508421230,
-															"Về cổng Middle Town để đi "
+															"Return to the Middle Town gate to travel to "
 																.. combatV2.Index
 																.. "/3: "
 																.. v53.Index.Key,
@@ -77743,7 +77743,7 @@ setreadonly(gg, true)
 																					fn16(
 																						66137669,
 																						508421230,
-																						"Đang chờ nhân vật hết bận",
+																						"Waiting for the character to become available",
 																						"Waiting for character to be ready"
 																					)
 																				else
@@ -77767,7 +77767,7 @@ setreadonly(gg, true)
 																							fn16(
 																								66137669,
 																								508421230,
-																								"Cổng chưa cho đi: "
+																								"Gate is not allowing travel: "
 																									.. v53.Index.Key,
 																								"Destination unavailable: "
 																									.. v53.Index.Key
@@ -77779,7 +77779,7 @@ setreadonly(gg, true)
 																							fn16(
 																								66137669,
 																								508421230,
-																								"Cổng chưa cho đi: "
+																								"Gate is not allowing travel: "
 																									.. v53.Index.Key,
 																								"Destination unavailable: "
 																									.. v53.Index.Key
@@ -77799,7 +77799,7 @@ setreadonly(gg, true)
 																								fn16(
 																									66137669,
 																									508421230,
-																									"Cổng chưa cho đi: "
+																									"Gate is not allowing travel: "
 																										.. v53.Index.Key,
 																									"Destination unavailable: "
 																										.. v53.Index.Key
@@ -77818,7 +77818,7 @@ setreadonly(gg, true)
 																									n24,
 																									4294967295
 																								)
-																								str3 = "Đang qua cổng "
+																								str3 = "Passing through gate "
 																									.. index2
 																									.. "/3: "
 																									.. key
@@ -77863,7 +77863,7 @@ setreadonly(gg, true)
 																												+ 2055077483
 																										end
 
-																										str4 = "Dịch chuyển bị từ chối: "
+																										str4 = "Teleport rejected: "
 																											.. tostring(
 																												errMessage
 																											)
@@ -77926,7 +77926,7 @@ setreadonly(gg, true)
 																												+ 2055077483
 																										end
 
-																										str4 = "Dịch chuyển bị từ chối: "
+																										str4 = "Teleport rejected: "
 																											.. tostring(
 																												errMessage
 																											)
@@ -77969,7 +77969,7 @@ setreadonly(gg, true)
 																										fn16(
 																											66137669,
 																											508421230,
-																											"Đã qua cổng "
+																											"Passed through gate "
 																												.. combatV2.Index
 																												.. "/3: "
 																												.. v53.Index.Key,
@@ -78002,7 +78002,7 @@ setreadonly(gg, true)
 																								fn16(
 																									66137669,
 																									508421230,
-																									"Cổng chưa cho đi: "
+																									"Gate is not allowing travel: "
 																										.. v53.Index.Key,
 																									"Destination unavailable: "
 																										.. v53.Index.Key
@@ -78031,7 +78031,7 @@ setreadonly(gg, true)
 																						fn16(
 																							66137669,
 																							508421230,
-																							"Cổng chưa cho đi: "
+																							"Gate is not allowing travel: "
 																								.. v53.Index.Key,
 																							"Destination unavailable: "
 																								.. v53.Index.Key
@@ -78042,7 +78042,7 @@ setreadonly(gg, true)
 																						fn16(
 																							66137669,
 																							508421230,
-																							"Cổng chưa cho đi: "
+																							"Gate is not allowing travel: "
 																								.. v53.Index.Key,
 																							"Destination unavailable: "
 																								.. v53.Index.Key
@@ -78060,7 +78060,7 @@ setreadonly(gg, true)
 																							fn16(
 																								66137669,
 																								508421230,
-																								"Cổng chưa cho đi: "
+																								"Gate is not allowing travel: "
 																									.. v53.Index.Key,
 																								"Destination unavailable: "
 																									.. v53.Index.Key
@@ -78079,7 +78079,7 @@ setreadonly(gg, true)
 																								n24,
 																								4294967295
 																							)
-																							str3 = "Đang qua cổng "
+																							str3 = "Passing through gate "
 																								.. index2
 																								.. "/3: "
 																								.. key
@@ -78121,7 +78121,7 @@ setreadonly(gg, true)
 																											+ 2055077483
 																									end
 
-																									str4 = "Dịch chuyển bị từ chối: "
+																									str4 = "Teleport rejected: "
 																										.. tostring(
 																											errMessage
 																										)
@@ -78176,7 +78176,7 @@ setreadonly(gg, true)
 																											+ 2055077483
 																									end
 
-																									str4 = "Dịch chuyển bị từ chối: "
+																									str4 = "Teleport rejected: "
 																										.. tostring(
 																											errMessage
 																										)
@@ -78214,7 +78214,7 @@ setreadonly(gg, true)
 																									fn16(
 																										66137669,
 																										508421230,
-																										"Đã qua cổng "
+																										"Passed through gate "
 																											.. combatV2.Index
 																											.. "/3: "
 																											.. v53.Index.Key,
@@ -78245,7 +78245,7 @@ setreadonly(gg, true)
 																							fn16(
 																								66137669,
 																								508421230,
-																								"Cổng chưa cho đi: "
+																								"Gate is not allowing travel: "
 																									.. v53.Index.Key,
 																								"Destination unavailable: "
 																									.. v53.Index.Key
@@ -78273,7 +78273,7 @@ setreadonly(gg, true)
 																					fn16(
 																						66137669,
 																						508421230,
-																						"Cổng chưa cho đi: "
+																						"Gate is not allowing travel: "
 																							.. v53.Index.Key,
 																						"Destination unavailable: "
 																							.. v53.Index.Key
@@ -78282,7 +78282,7 @@ setreadonly(gg, true)
 																					fn16(
 																						66137669,
 																						508421230,
-																						"Cổng chưa cho đi: "
+																						"Gate is not allowing travel: "
 																							.. v53.Index.Key,
 																						"Destination unavailable: "
 																							.. v53.Index.Key
@@ -78300,7 +78300,7 @@ setreadonly(gg, true)
 																						fn16(
 																							66137669,
 																							508421230,
-																							"Cổng chưa cho đi: "
+																							"Gate is not allowing travel: "
 																								.. v53.Index.Key,
 																							"Destination unavailable: "
 																								.. v53.Index.Key
@@ -78320,7 +78320,7 @@ setreadonly(gg, true)
 																						fn16(
 																							66137669,
 																							508421230,
-																							"Đang qua cổng "
+																							"Passing through gate "
 																								.. index2
 																								.. "/3: "
 																								.. key,
@@ -78358,7 +78358,7 @@ setreadonly(gg, true)
 																										+ 2055077483
 																								end
 
-																								str4 = "Dịch chuyển bị từ chối: "
+																								str4 = "Teleport rejected: "
 																									.. tostring(
 																										errMessage
 																									)
@@ -78406,7 +78406,7 @@ setreadonly(gg, true)
 																										+ 2055077483
 																								end
 
-																								str4 = "Dịch chuyển bị từ chối: "
+																								str4 = "Teleport rejected: "
 																									.. tostring(
 																										errMessage
 																									)
@@ -78435,7 +78435,7 @@ setreadonly(gg, true)
 																								fn16(
 																									66137669,
 																									508421230,
-																									"Đã qua cổng "
+																									"Passed through gate "
 																										.. combatV2.Index
 																										.. "/3: "
 																										.. v53.Index.Key,
@@ -78457,7 +78457,7 @@ setreadonly(gg, true)
 																						fn16(
 																							66137669,
 																							508421230,
-																							"Cổng chưa cho đi: "
+																							"Gate is not allowing travel: "
 																								.. v53.Index.Key,
 																							"Destination unavailable: "
 																								.. v53.Index.Key
@@ -78518,7 +78518,7 @@ setreadonly(gg, true)
 																			fn16(
 																				66137669,
 																				508421230,
-																				"Đang chờ nhân vật hết bận",
+																				"Waiting for the character to become available",
 																				"Waiting for character to be ready"
 																			)
 																			n22 = n24 - 309973579
@@ -78540,7 +78540,7 @@ setreadonly(gg, true)
 																					fn16(
 																						66137669,
 																						508421230,
-																						"Cổng chưa cho đi: "
+																						"Gate is not allowing travel: "
 																							.. v53.Index.Key,
 																						"Destination unavailable: "
 																							.. v53.Index.Key
@@ -78549,7 +78549,7 @@ setreadonly(gg, true)
 																					fn16(
 																						66137669,
 																						508421230,
-																						"Cổng chưa cho đi: "
+																						"Gate is not allowing travel: "
 																							.. v53.Index.Key,
 																						"Destination unavailable: "
 																							.. v53.Index.Key
@@ -78567,7 +78567,7 @@ setreadonly(gg, true)
 																						fn16(
 																							66137669,
 																							508421230,
-																							"Cổng chưa cho đi: "
+																							"Gate is not allowing travel: "
 																								.. v53.Index.Key,
 																							"Destination unavailable: "
 																								.. v53.Index.Key
@@ -78584,7 +78584,7 @@ setreadonly(gg, true)
 																						key2 = v53.Index.Key
 																						v60 =
 																							bit32.bxor(n24, 4294967295)
-																						str5 = "Đang qua cổng "
+																						str5 = "Passing through gate "
 																							.. index3
 																							.. "/3: "
 																							.. key2
@@ -78626,7 +78626,7 @@ setreadonly(gg, true)
 																										+ 2055077483
 																								end
 
-																								str6 = "Dịch chuyển bị từ chối: "
+																								str6 = "Teleport rejected: "
 																									.. tostring(
 																										errMessage3
 																									)
@@ -78680,7 +78680,7 @@ setreadonly(gg, true)
 																										+ 2055077483
 																								end
 
-																								str6 = "Dịch chuyển bị từ chối: "
+																								str6 = "Teleport rejected: "
 																									.. tostring(
 																										errMessage3
 																									)
@@ -78717,7 +78717,7 @@ setreadonly(gg, true)
 																								fn16(
 																									66137669,
 																									508421230,
-																									"Đã qua cổng "
+																									"Passed through gate "
 																										.. combatV2.Index
 																										.. "/3: "
 																										.. v53.Index.Key,
@@ -78747,7 +78747,7 @@ setreadonly(gg, true)
 																						fn16(
 																							66137669,
 																							508421230,
-																							"Cổng chưa cho đi: "
+																							"Gate is not allowing travel: "
 																								.. v53.Index.Key,
 																							"Destination unavailable: "
 																								.. v53.Index.Key
@@ -78778,7 +78778,7 @@ setreadonly(gg, true)
 																				fn16(
 																					66137669,
 																					508421230,
-																					"Cổng chưa cho đi: "
+																					"Gate is not allowing travel: "
 																						.. v53.Index.Key,
 																					"Destination unavailable: "
 																						.. v53.Index.Key
@@ -78787,7 +78787,7 @@ setreadonly(gg, true)
 																				fn16(
 																					66137669,
 																					508421230,
-																					"Cổng chưa cho đi: "
+																					"Gate is not allowing travel: "
 																						.. v53.Index.Key,
 																					"Destination unavailable: "
 																						.. v53.Index.Key
@@ -78805,7 +78805,7 @@ setreadonly(gg, true)
 																					fn16(
 																						66137669,
 																						508421230,
-																						"Cổng chưa cho đi: "
+																						"Gate is not allowing travel: "
 																							.. v53.Index.Key,
 																						"Destination unavailable: "
 																							.. v53.Index.Key
@@ -78821,7 +78821,7 @@ setreadonly(gg, true)
 																					index3 = combatV2.Index
 																					key2 = v53.Index.Key
 																					v60 = bit32.bxor(n24, 4294967295)
-																					str5 = "Đang qua cổng "
+																					str5 = "Passing through gate "
 																						.. index3
 																						.. "/3: "
 																						.. key2
@@ -78859,7 +78859,7 @@ setreadonly(gg, true)
 																								n26 = v61 + 2055077483
 																							end
 
-																							str6 = "Dịch chuyển bị từ chối: "
+																							str6 = "Teleport rejected: "
 																								.. tostring(errMessage3)
 
 																							if
@@ -78905,7 +78905,7 @@ setreadonly(gg, true)
 																								n26 = v61 + 2055077483
 																							end
 
-																							str6 = "Dịch chuyển bị từ chối: "
+																							str6 = "Teleport rejected: "
 																								.. tostring(errMessage3)
 
 																							if
@@ -78938,7 +78938,7 @@ setreadonly(gg, true)
 																							fn16(
 																								66137669,
 																								508421230,
-																								"Đã qua cổng "
+																								"Passed through gate "
 																									.. combatV2.Index
 																									.. "/3: "
 																									.. v53.Index.Key,
@@ -78966,7 +78966,7 @@ setreadonly(gg, true)
 																					fn16(
 																						66137669,
 																						508421230,
-																						"Cổng chưa cho đi: "
+																						"Gate is not allowing travel: "
 																							.. v53.Index.Key,
 																						"Destination unavailable: "
 																							.. v53.Index.Key
@@ -78996,7 +78996,7 @@ setreadonly(gg, true)
 																			fn16(
 																				66137669,
 																				508421230,
-																				"Cổng chưa cho đi: "
+																				"Gate is not allowing travel: "
 																					.. v53.Index.Key,
 																				"Destination unavailable: "
 																					.. v53.Index.Key
@@ -79007,7 +79007,7 @@ setreadonly(gg, true)
 																			fn16(
 																				66137669,
 																				508421230,
-																				"Cổng chưa cho đi: "
+																				"Gate is not allowing travel: "
 																					.. v53.Index.Key,
 																				"Destination unavailable: "
 																					.. v53.Index.Key
@@ -79025,7 +79025,7 @@ setreadonly(gg, true)
 																				fn16(
 																					66137669,
 																					508421230,
-																					"Cổng chưa cho đi: "
+																					"Gate is not allowing travel: "
 																						.. v53.Index.Key,
 																					"Destination unavailable: "
 																						.. v53.Index.Key
@@ -79041,7 +79041,7 @@ setreadonly(gg, true)
 																				index3 = combatV2.Index
 																				key2 = v53.Index.Key
 																				v60 = bit32.bxor(n24, 4294967295)
-																				str5 = "Đang qua cổng "
+																				str5 = "Passing through gate "
 																					.. index3
 																					.. "/3: "
 																					.. key2
@@ -79075,7 +79075,7 @@ setreadonly(gg, true)
 																							n26 = v61 + 2055077483
 																						end
 
-																						str6 = "Dịch chuyển bị từ chối: "
+																						str6 = "Teleport rejected: "
 																							.. tostring(errMessage3)
 
 																						if
@@ -79118,7 +79118,7 @@ setreadonly(gg, true)
 																							n26 = v61 + 2055077483
 																						end
 
-																						str6 = "Dịch chuyển bị từ chối: "
+																						str6 = "Teleport rejected: "
 																							.. tostring(errMessage3)
 
 																						if
@@ -79149,7 +79149,7 @@ setreadonly(gg, true)
 																						fn16(
 																							66137669,
 																							508421230,
-																							"Đã qua cổng "
+																							"Passed through gate "
 																								.. combatV2.Index
 																								.. "/3: "
 																								.. v53.Index.Key,
@@ -79174,7 +79174,7 @@ setreadonly(gg, true)
 																				fn16(
 																					66137669,
 																					508421230,
-																					"Cổng chưa cho đi: "
+																					"Gate is not allowing travel: "
 																						.. v53.Index.Key,
 																					"Destination unavailable: "
 																						.. v53.Index.Key
@@ -79217,7 +79217,7 @@ setreadonly(gg, true)
 																				fn16(
 																					66137669,
 																					508421230,
-																					"Đang chờ nhân vật hết bận",
+																					"Waiting for the character to become available",
 																					"Waiting for character to be ready"
 																				)
 																			else
@@ -79238,7 +79238,7 @@ setreadonly(gg, true)
 																						fn16(
 																							66137669,
 																							508421230,
-																							"Cổng chưa cho đi: "
+																							"Gate is not allowing travel: "
 																								.. v53.Index.Key,
 																							"Destination unavailable: "
 																								.. v53.Index.Key
@@ -79250,7 +79250,7 @@ setreadonly(gg, true)
 																						fn16(
 																							66137669,
 																							508421230,
-																							"Cổng chưa cho đi: "
+																							"Gate is not allowing travel: "
 																								.. v53.Index.Key,
 																							"Destination unavailable: "
 																								.. v53.Index.Key
@@ -79269,7 +79269,7 @@ setreadonly(gg, true)
 																							fn16(
 																								66137669,
 																								508421230,
-																								"Cổng chưa cho đi: "
+																								"Gate is not allowing travel: "
 																									.. v53.Index.Key,
 																								"Destination unavailable: "
 																									.. v53.Index.Key
@@ -79288,7 +79288,7 @@ setreadonly(gg, true)
 																								n24,
 																								4294967295
 																							)
-																							str5 = "Đang qua cổng "
+																							str5 = "Passing through gate "
 																								.. index3
 																								.. "/3: "
 																								.. key2
@@ -79330,7 +79330,7 @@ setreadonly(gg, true)
 																											+ 2055077483
 																									end
 
-																									str6 = "Dịch chuyển bị từ chối: "
+																									str6 = "Teleport rejected: "
 																										.. tostring(
 																											errMessage3
 																										)
@@ -79385,7 +79385,7 @@ setreadonly(gg, true)
 																											+ 2055077483
 																									end
 
-																									str6 = "Dịch chuyển bị từ chối: "
+																									str6 = "Teleport rejected: "
 																										.. tostring(
 																											errMessage3
 																										)
@@ -79423,7 +79423,7 @@ setreadonly(gg, true)
 																									fn16(
 																										66137669,
 																										508421230,
-																										"Đã qua cổng "
+																										"Passed through gate "
 																											.. combatV2.Index
 																											.. "/3: "
 																											.. v53.Index.Key,
@@ -79454,7 +79454,7 @@ setreadonly(gg, true)
 																							fn16(
 																								66137669,
 																								508421230,
-																								"Cổng chưa cho đi: "
+																								"Gate is not allowing travel: "
 																									.. v53.Index.Key,
 																								"Destination unavailable: "
 																									.. v53.Index.Key
@@ -79482,7 +79482,7 @@ setreadonly(gg, true)
 																					fn16(
 																						66137669,
 																						508421230,
-																						"Cổng chưa cho đi: "
+																						"Gate is not allowing travel: "
 																							.. v53.Index.Key,
 																						"Destination unavailable: "
 																							.. v53.Index.Key
@@ -79491,7 +79491,7 @@ setreadonly(gg, true)
 																					fn16(
 																						66137669,
 																						508421230,
-																						"Cổng chưa cho đi: "
+																						"Gate is not allowing travel: "
 																							.. v53.Index.Key,
 																						"Destination unavailable: "
 																							.. v53.Index.Key
@@ -79509,7 +79509,7 @@ setreadonly(gg, true)
 																						fn16(
 																							66137669,
 																							508421230,
-																							"Cổng chưa cho đi: "
+																							"Gate is not allowing travel: "
 																								.. v53.Index.Key,
 																							"Destination unavailable: "
 																								.. v53.Index.Key
@@ -79526,7 +79526,7 @@ setreadonly(gg, true)
 																						key2 = v53.Index.Key
 																						v60 =
 																							bit32.bxor(n24, 4294967295)
-																						str5 = "Đang qua cổng "
+																						str5 = "Passing through gate "
 																							.. index3
 																							.. "/3: "
 																							.. key2
@@ -79568,7 +79568,7 @@ setreadonly(gg, true)
 																										+ 2055077483
 																								end
 
-																								str6 = "Dịch chuyển bị từ chối: "
+																								str6 = "Teleport rejected: "
 																									.. tostring(
 																										errMessage3
 																									)
@@ -79622,7 +79622,7 @@ setreadonly(gg, true)
 																										+ 2055077483
 																								end
 
-																								str6 = "Dịch chuyển bị từ chối: "
+																								str6 = "Teleport rejected: "
 																									.. tostring(
 																										errMessage3
 																									)
@@ -79659,7 +79659,7 @@ setreadonly(gg, true)
 																								fn16(
 																									66137669,
 																									508421230,
-																									"Đã qua cổng "
+																									"Passed through gate "
 																										.. combatV2.Index
 																										.. "/3: "
 																										.. v53.Index.Key,
@@ -79689,7 +79689,7 @@ setreadonly(gg, true)
 																						fn16(
 																							66137669,
 																							508421230,
-																							"Cổng chưa cho đi: "
+																							"Gate is not allowing travel: "
 																								.. v53.Index.Key,
 																							"Destination unavailable: "
 																								.. v53.Index.Key
@@ -79717,7 +79717,7 @@ setreadonly(gg, true)
 																				fn16(
 																					66137669,
 																					508421230,
-																					"Cổng chưa cho đi: "
+																					"Gate is not allowing travel: "
 																						.. v53.Index.Key,
 																					"Destination unavailable: "
 																						.. v53.Index.Key
@@ -79726,7 +79726,7 @@ setreadonly(gg, true)
 																				fn16(
 																					66137669,
 																					508421230,
-																					"Cổng chưa cho đi: "
+																					"Gate is not allowing travel: "
 																						.. v53.Index.Key,
 																					"Destination unavailable: "
 																						.. v53.Index.Key
@@ -79744,7 +79744,7 @@ setreadonly(gg, true)
 																					fn16(
 																						66137669,
 																						508421230,
-																						"Cổng chưa cho đi: "
+																						"Gate is not allowing travel: "
 																							.. v53.Index.Key,
 																						"Destination unavailable: "
 																							.. v53.Index.Key
@@ -79763,7 +79763,7 @@ setreadonly(gg, true)
 																					fn16(
 																						66137669,
 																						508421230,
-																						"Đang qua cổng "
+																						"Passing through gate "
 																							.. index3
 																							.. "/3: "
 																							.. key2,
@@ -79797,7 +79797,7 @@ setreadonly(gg, true)
 																								n26 = v61 + 2055077483
 																							end
 
-																							str6 = "Dịch chuyển bị từ chối: "
+																							str6 = "Teleport rejected: "
 																								.. tostring(errMessage3)
 
 																							if
@@ -79837,7 +79837,7 @@ setreadonly(gg, true)
 																								n26 = v61 + 2055077483
 																							end
 
-																							str6 = "Dịch chuyển bị từ chối: "
+																							str6 = "Teleport rejected: "
 																								.. tostring(errMessage3)
 
 																							if
@@ -79862,7 +79862,7 @@ setreadonly(gg, true)
 																							fn16(
 																								66137669,
 																								508421230,
-																								"Đã qua cổng "
+																								"Passed through gate "
 																									.. combatV2.Index
 																									.. "/3: "
 																									.. v53.Index.Key,
@@ -79883,7 +79883,7 @@ setreadonly(gg, true)
 																					fn16(
 																						66137669,
 																						508421230,
-																						"Cổng chưa cho đi: "
+																						"Gate is not allowing travel: "
 																							.. v53.Index.Key,
 																						"Destination unavailable: "
 																							.. v53.Index.Key
@@ -79908,7 +79908,7 @@ setreadonly(gg, true)
 													fn16(
 														66137669,
 														508421230,
-														"Đã đi 3/3 đảo; đang chờ phase đổi từ Stories",
+														"Visited all 3 islands. Waiting for the phase to change from Stories",
 														"Visited 3/3 islands; waiting for phase to advance from Stories"
 													)
 												end
@@ -79916,7 +79916,7 @@ setreadonly(gg, true)
 												fn16(
 													66137669,
 													508421230,
-													"Không nhận diện được câu chuyện "
+													"Unrecognized story "
 														.. n23
 														.. ": "
 														.. table.concat(combatV2.Stories[n23], " "),
@@ -79949,7 +79949,7 @@ setreadonly(gg, true)
 
 											if response2 ~= 1 then
 												if response2 ~= 2 then
-													local str3 = "Nhận võ bị từ chối: " .. tostring(response2)
+													local str3 = "Fighting style acquisition rejected: " .. tostring(response2)
 													local styleRequestRejected = tostring(response2)
 													fn16(
 														66137669,
@@ -79962,7 +79962,7 @@ setreadonly(gg, true)
 													fn16(
 														66137669,
 														bit32.bxor(n20, 183166718),
-														"Đã lấy Advanced Combat",
+														"Advanced Combat obtained",
 														"Advanced Combat obtained"
 													)
 												end
@@ -79971,7 +79971,7 @@ setreadonly(gg, true)
 												fn16(
 													66137669,
 													bit32.bxor(n20, 183166718),
-													"Đã lấy Advanced Combat",
+													"Advanced Combat obtained",
 													"Advanced Combat obtained"
 												)
 												n22 = bit32.bxor(v53, 1073753860)
@@ -79981,7 +79981,7 @@ setreadonly(gg, true)
 											fn16(
 												66137669,
 												bit32.bxor(n19, 1239711876),
-												"Đang đến Secrets Master nhận võ",
+												"Going to Secrets Master to obtain the fighting style",
 												"Approaching Secrets Master to obtain the style"
 											)
 											_tp(pivot * CFrame.new(0, 0, 4))
@@ -79990,7 +79990,7 @@ setreadonly(gg, true)
 										fn16(
 											66137669,
 											bit32.bxor(n19, 1239711876),
-											"Đang đến Secrets Master nhận võ",
+											"Going to Secrets Master to obtain the fighting style",
 											"Approaching Secrets Master to obtain the style"
 										)
 										_tp(pivot * CFrame.new(0, 0, 4))
@@ -80001,7 +80001,7 @@ setreadonly(gg, true)
 									fn16(
 										66137669,
 										bit32.bxor(v53, 2808931407),
-										"Đang tìm Secrets Master tại Middle Town",
+										"Searching for Secrets Master in Middle Town",
 										"Locating Secrets Master in Middle Town"
 									)
 									_tp(CFrame.new(-900.3, 10.98, 1639.48))
@@ -80022,7 +80022,7 @@ setreadonly(gg, true)
 											if not (plr.Data.Beli.Value < 50000) then
 												local response2 =
 													replicated.Remotes.CommF_:InvokeServer("RemoveFruit", "Beli")
-												local str3 = "Xóa trái: "
+												local str3 = "Remove fruit: "
 													.. tostring(response2)
 													.. " (1=thành công, 3/4=cần tắt chiêu/biến hình)"
 												local str4 = "Remove fruit: "
@@ -80033,7 +80033,7 @@ setreadonly(gg, true)
 												fn16(
 													66137669,
 													bit32.bxor(v51, 216478550),
-													"Cần 50.000 Beli để xóa trái",
+													"50,000 Beli is required to remove a fruit",
 													"Need 50,000 Beli to remove the fruit"
 												)
 											end
@@ -80043,7 +80043,7 @@ setreadonly(gg, true)
 											fn16(
 												66137669,
 												n19 + 3332669316,
-												"Bỏ võ về Combat: "
+												"Switch fighting style back to Combat: "
 													.. tostring(response2)
 													.. " (1=xong, 2=đã có Combat); đang chờ phase",
 												"Restore Combat: "
@@ -80055,7 +80055,7 @@ setreadonly(gg, true)
 										fn16(
 											66137669,
 											bit32.bxor(n22, 3882666827),
-											"Đang đến NPC xóa trái/võ",
+											"Going to the fruit/style removal NPC",
 											"Approaching fruit/style remover"
 										)
 										_tp(pivot * CFrame.new(0, 0, 4))
@@ -80064,7 +80064,7 @@ setreadonly(gg, true)
 									fn16(
 										66137669,
 										bit32.bxor(n22, 3882666827),
-										"Đang đến NPC xóa trái/võ",
+										"Going to the fruit/style removal NPC",
 										"Approaching fruit/style remover"
 									)
 									_tp(pivot * CFrame.new(0, 0, 4))
@@ -80074,7 +80074,7 @@ setreadonly(gg, true)
 								fn16(
 									66137669,
 									n22 - 3671280311,
-									"Đang tải NPC Remove Blox Fruit tại Prison",
+									"Loading the Remove Blox Fruit NPC at Prison",
 									"Loading Remove Blox Fruit NPC at Prison"
 								)
 								_tp(CFrame.new(5201.2, 19.55, 735.93))
@@ -80085,7 +80085,7 @@ setreadonly(gg, true)
 					return
 				end
 
-				fn16(66137669, 508421230, "Cần về Sea 1", "Return to Sea 1")
+				fn16(66137669, 508421230, "Return to Sea 1", "Return to Sea 1")
 			end
 
 			t324.t21.FinishMap = function(arg2)
@@ -80631,18 +80631,18 @@ setreadonly(gg, true)
 												v92 = table.pack(0)
 											end
 
-											local str10 = tostring(table.unpack(v92, 1, v92.n)) .. " giây"
+											local str10 = tostring(table.unpack(v92, 1, v92.n)) .. " seconds"
 
-											str9 = "Còn " .. str10
+											str9 = "Remaining " .. str10
 										else
-											str9 = "Đã kích hoạt"
+											str9 = "Triggered"
 										end
 
 										str6 = str3 .. "\nĐảo: " .. str7 .. " | " .. str8 .. "\n" .. str9
 									elseif v52 then
-										str6 = "Server chưa có hint sự kiện."
+										str6 = "No event hint is available on this server."
 									else
-										str6 = "Không đọc được hint server."
+										str6 = "Could not read the server hint."
 									end
 
 									fn11(hintStatus, str6)
@@ -80660,12 +80660,12 @@ setreadonly(gg, true)
 									if v52 then
 										if v53 ~= nil then
 											str4 =
-												"Không đọc được hint; chưa xác định có quest hay không."
+												"Could not read the hint, so quest availability is unknown."
 										else
-											str4 = "Server hiện chưa báo sự kiện qua hint."
+											str4 = "The server has not announced an event through its hint yet."
 										end
 									else
-										str4 = "Không đọc được hint; chưa xác định có quest hay không."
+										str4 = "Could not read the hint, so quest availability is unknown."
 									end
 
 									if not t324.v188 then
@@ -80699,10 +80699,10 @@ setreadonly(gg, true)
 												continue
 											end
 											n22 = 41
-											str5 = "Còn " .. math.ceil(num) .. " giây"
+											str5 = "Remaining " .. math.ceil(num) .. " seconds"
 											state = 8
 										else
-											str5 = "Sự kiện đã kích hoạt"
+											str5 = "Event triggered"
 											state = 10
 										end
 									end
@@ -80711,13 +80711,13 @@ setreadonly(gg, true)
 										state = 9
 										continue
 									end
-									str5 = "Chưa rõ thời gian"
+									str5 = "Time unknown"
 									state = 9
 								elseif state == 9 then
 									state = 10
 								elseif state == 10 then
 									local v91, v92, v93 = ipairs(t324.t21.Routes)
-									str4 = "Boss: " .. boss .. " | Đảo: " .. island .. "\n" .. str5
+									str4 = "Boss: " .. boss .. " | Island: " .. island .. "\n" .. str5
 									v60 = __geniter(v91, v92, v93)
 									state = 11
 								elseif state == 11 then
@@ -80754,9 +80754,9 @@ setreadonly(gg, true)
 										local str6
 
 										if v50.Data[v61.path] == true then
-											str6 = " — đã hoàn thành"
+											str6 = " — completed"
 										else
-											str6 = " — chưa hoàn thành"
+											str6 = " — not completed"
 										end
 
 										str4 = match .. str6 .. "\n" .. str4
@@ -80774,7 +80774,7 @@ setreadonly(gg, true)
 									state = 15
 								elseif state == 15 then
 									Window:Notify({
-										Title = "Secret Quest — Server hiện tại",
+										Title = "Secret Quest — Current Server",
 										Text = fn9(str4),
 										Duration = 12,
 									})
@@ -82328,7 +82328,7 @@ setreadonly(gg, true)
 					elseif state == 136 then
 						fn11(
 							Window.SecretQuestTab.CurrentStatus,
-							"Chưa có quest phù hợp; đang chờ sự kiện hoặc kiểm tra lại."
+							"No suitable quest is available. Waiting for an event or checking again."
 						)
 
 						if scheduler.Current ~= path then
@@ -82420,7 +82420,7 @@ setreadonly(gg, true)
 
 						if state == 141 then
 							scheduler.Checked[v69.path] = now
-							fn11(Window.SecretQuestTab.CurrentStatus, "Đang làm: " .. v69.path)
+							fn11(Window.SecretQuestTab.CurrentStatus, "Current task: " .. v69.path)
 							local v91 = pcall
 
 							local function fn16()
@@ -82539,7 +82539,7 @@ setreadonly(gg, true)
 									str6 = ""
 								end
 
-								v95(currentStatus, "Đang làm: " .. path3 .. str6)
+								v95(currentStatus, "Current task: " .. path3 .. str6)
 								state = 147
 							else
 								skipped = scheduler.Skipped
@@ -82606,7 +82606,7 @@ setreadonly(gg, true)
 							state = 146
 						elseif state == 146 then
 							scheduler.Checked[v69.path] = now
-							fn11(Window.SecretQuestTab.CurrentStatus, "Đang làm: " .. v69.path)
+							fn11(Window.SecretQuestTab.CurrentStatus, "Current task: " .. v69.path)
 							local v91 = pcall
 
 							local function fn16()
@@ -82725,7 +82725,7 @@ setreadonly(gg, true)
 									str6 = ""
 								end
 
-								v95(currentStatus, "Đang làm: " .. path3 .. str6)
+								v95(currentStatus, "Current task: " .. path3 .. str6)
 								state = 147
 							else
 								skipped = scheduler.Skipped
@@ -82797,7 +82797,7 @@ setreadonly(gg, true)
 											local str3
 
 											if getgenv().Flags.InterfaceLanguage ~= "English" then
-												str3 = "Lỗi Combat V2: "
+												str3 = "Error Combat V2: "
 												fn11(combatStatus, str3 .. tostring(result))
 												return
 											else
@@ -82844,9 +82844,9 @@ setreadonly(gg, true)
 										local str3
 
 										if World1 then
-											str3 = "Auto Secret Quest đang tắt."
+											str3 = "Auto Secret Quest is disabled."
 										else
-											str3 = "Cần về Sea 1"
+											str3 = "Return to Sea 1"
 										end
 
 										fn11(currentStatus, str3)
@@ -85013,7 +85013,7 @@ setreadonly(gg, true)
 			index.Mas(v24, v25)
 		end
 
-		t1113.v192 = v12:AddParagraph({ Title = "Cake Prince", Text = "Killed: Đang tải..." })
+		t1113.v192 = v12:AddParagraph({ Title = "Cake Prince", Text = "Killed: Loading..." })
 
 		task.spawn(function()
 			while task.wait(0.5) do
@@ -85032,15 +85032,15 @@ setreadonly(gg, true)
 
 					local v25 = match(v24(response), "%d+")
 					if v25 then
-						fn11(t1113.v192, "Còn lại: " .. 500 - tonumber(v25) .. " / 500")
+						fn11(t1113.v192, "Remaining: " .. 500 - tonumber(v25) .. " / 500")
 						return
 					end
-					fn11(t1113.v192, "Đã Spawn Boss !")
+					fn11(t1113.v192, "Boss spawned!")
 				end)
 			end
 		end)
 
-		t1113.v193 = v12:AddParagraph({ Title = "Bones", Text = "Bones: Đang tải..." })
+		t1113.v193 = v12:AddParagraph({ Title = "Bones", Text = "Bones: Loading..." })
 
 		task.spawn(function()
 			while task.wait(0.2) do
@@ -85055,7 +85055,7 @@ setreadonly(gg, true)
 		do
 			local tbl4 = {
 				Text = "Choose Farm Target",
-				Description = "Chọn mục tiêu farm",
+				Description = "Select farming targets",
 				Options = { "Auto Level", "Cake Prince", "Bones" },
 				Default = "Auto Level",
 				Flag = "selected_farm_target",
@@ -85077,7 +85077,7 @@ setreadonly(gg, true)
 			local toggle, v25 = fn10(324398997, "Toggle", {
 				FarmFlags = { "Level", "Auto_Cake_Prince", "AutoFarm_Bone" },
 				Text = "Auto Farm",
-				Description = "Tự động farm mục tiêu đã chọn",
+				Description = "Automatically farm selected targets",
 				Default = false,
 				Flag = "auto_farm_general",
 				Callback = function(autoFarmGeneral)
@@ -85116,18 +85116,18 @@ setreadonly(gg, true)
 
 		do
 			local t112 = {
-				[0] = { "Event: đang trong nhà / khu boss", "Event: inside a house / boss arena" },
-				[0.5] = { "Đang trong hang boss", "Inside a lair" },
-				{ "1. Nhặt trái", "1. Collecting fruit" },
-				[1.5] = { "1. Random trái", "1. Rolling a random fruit" },
-				{ "2. Nhặt quà theo giờ / cất quà", "2. Hourly presents / storing gifts" },
-				{ "3. Nhà máy / Hải tặc", "3. Factory / Pirate raid" },
+				[0] = { "Event: inside the house / boss area", "Event: inside a house / boss arena" },
+				[0.5] = { "Inside the boss lair", "Inside a lair" },
+				{ "1. Collect Fruit", "1. Collecting fruit" },
+				[1.5] = { "1. Roll for Fruit", "1. Rolling a random fruit" },
+				{ "2. Collect hourly presents / store gifts", "2. Hourly presents / storing gifts" },
+				{ "3. Factory / Pirates", "3. Factory / Pirate raid" },
 			}
 
-			t112[3.5] = { "Tới hang boss", "Going to a lair" }
-			t112[4] = { "4. Giao quà", "4. Delivering gifts" }
-			t112[5] = { "5. Farm kẹo / Krampus", "5. Candy farm / Krampus" }
-			t112[6] = { "6. Farm bình thường", "6. Normal farm" }
+			t112[3.5] = { "Go to Boss Lair", "Going to a lair" }
+			t112[4] = { "4. Deliver Presents", "4. Delivering gifts" }
+			t112[5] = { "5. Farm Candy / Krampus", "5. Candy farm / Krampus" }
+			t112[6] = { "6. Normal Farming", "6. Normal farm" }
 			t1113.t112 = t112
 
 			task.spawn(function()
@@ -85254,7 +85254,7 @@ setreadonly(gg, true)
 
 			local tbl4 = {
 				Text = "Ignore Cake Prince",
-				Description = "Bỏ qua Cake Prince khi farm",
+				Description = "Skip Cake Prince while farming",
 				Default = false,
 			}
 
@@ -86966,16 +86966,16 @@ setreadonly(gg, true)
 
 			if World3 then
 				local tbl5 = {
-					v197 = v12:AddParagraph({ Title = "Tyrant of the Skies", Text = "Đang kiểm tra..." }),
+					v197 = v12:AddParagraph({ Title = "Tyrant of the Skies", Text = "Checking..." }),
 				}
 
 				task.spawn(function()
 					pcall(function()
 						while task.wait(1) do
 							if game:GetService("Workspace").Enemies:FindFirstChild("Tyrant of the Skies") then
-								fn11(tbl5.v197, "Đã Spawn!")
+								fn11(tbl5.v197, "Spawned!")
 							else
-								fn11(tbl5.v197, "Không có")
+								fn11(tbl5.v197, "None")
 							end
 						end
 					end)
@@ -87027,7 +87027,7 @@ setreadonly(gg, true)
 					return n12
 				end
 
-				tbl5.v198 = v12:AddParagraph({ Title = "Eyes Tyrant Status", Text = "Đang kiểm tra..." })
+				tbl5.v198 = v12:AddParagraph({ Title = "Eyes Tyrant Status", Text = "Checking..." })
 
 				task.spawn(function()
 					while task.wait(1) do
@@ -87035,12 +87035,12 @@ setreadonly(gg, true)
 						local str3
 
 						if v26 == 4 then
-							str3 = "Đã đủ 4 mắt"
+							str3 = "All 4 eyes collected"
 						else
-							str3 = v26 .. "/4 mắt"
+							str3 = v26 .. "/4 eyes"
 						end
 
-						fn11(tbl5.v198, "Trạng thái: " .. str3)
+						fn11(tbl5.v198, "Status: " .. str3)
 					end
 				end)
 
@@ -87049,7 +87049,7 @@ setreadonly(gg, true)
 				local toggle2, v26 = fn10(324398997, "Toggle", {
 					FarmFlags = { "FarmTyrant" },
 					Text = "Farm Tyrant + Monster",
-					Description = "Farm Quái Và Đánh Boss",
+					Description = "Farm Enemies and Fight Bosses",
 					Default = false,
 					Flag = "auto_farm_tyrant",
 					Callback = function(farmTyrant)
@@ -87064,7 +87064,7 @@ setreadonly(gg, true)
 				local tbl6 = {
 					FarmFlags = { "FarmPhaBinh" },
 					Text = "Break the Bottle and Summon Boss",
-					Description = "Phá Bình Triệu Hồi Boss",
+					Description = "Break the Boss Summoning Pots",
 					Default = false,
 				}
 
@@ -87089,7 +87089,7 @@ setreadonly(gg, true)
 
 				local toggle4, v29 = fn10(324398997, "Toggle", {
 					Text = "Use Skull Guitar for Bottles",
-					Description = "Dùng Skull Guitar thay vì spam chiêu khi phá bình",
+					Description = "Use Skull Guitar instead of spamming abilities when breaking pots",
 					Default = false,
 					Flag = "tyrant_skull_guitar",
 					Callback = function(useSkullGuitarBottles)
@@ -87267,7 +87267,7 @@ setreadonly(gg, true)
 		do
 			local toggle, v25 = fn10(324398997, "Toggle", {
 				Text = "Accept Quests",
-				Description = "Chấp nhận nhiệm vụ Bone/Cake/Tyrant",
+				Description = "Accept Bone/Cake/Tyrant quests",
 				Default = false,
 				Flag = "accept_quests",
 				Callback = function(acceptQuestC)
@@ -87285,7 +87285,7 @@ setreadonly(gg, true)
 		do
 			local dropdown, v25 = fn10(324398997, "Dropdown", {
 				Text = "Choose Boss",
-				Description = "Lựa chọn Boss muốn Farm",
+				Description = "Select the boss to farm",
 				Options = Boss,
 				Default = "",
 				Flag = "Select_Boss_Farm",
@@ -87298,13 +87298,13 @@ setreadonly(gg, true)
 		end
 
 		t1113.Dropdown8(v12, t1113.v203)
-		t1113.v204 = v12:AddParagraph({ Title = "Boss Status", Text = "Chưa chọn Boss" })
+		t1113.v204 = v12:AddParagraph({ Title = "Boss Status", Text = "No boss selected" })
 		t1113.Toggle28 = v12.Toggle
 
 		do
 			local tbl4 = {
 				Text = "Auto Accept Quest",
-				Description = "Tự động nhận nhiệm vụ từ NPC trước khi đánh",
+				Description = "Automatically accept the quest from the NPC before fighting",
 				Default = false,
 				Flag = "AutoQuestBoss",
 			}
@@ -87327,7 +87327,7 @@ setreadonly(gg, true)
 			if arg2 and not arg3 and not _G.AutoFarmGeneral and not _G.FarmTyrant and not _G.AutoFarmNear then
 				Window:Notify({
 					Title = "Farm Mastery",
-					Text = fn9("Bật Auto Farm ở trên trước"),
+					Text = fn9("Enable Auto Farm above first"),
 					Duration = 4,
 				})
 
@@ -87341,7 +87341,7 @@ setreadonly(gg, true)
 			local toggle, v26 = fn10(324398997, "Toggle", {
 				FarmFlags = { "AutoBoss" },
 				Text = "Auto Farm Boss",
-				Description = "Tự động dịch chuyển và tiêu diệt Boss",
+				Description = "Automatically teleport to and defeat the boss",
 				Default = false,
 				Flag = "AutoBossToggle",
 				Callback = function(autoBoss)
@@ -87358,7 +87358,7 @@ setreadonly(gg, true)
 		do
 			local toggle, v26 = fn10(324398997, "Toggle", {
 				Text = "Hop After Boss",
-				Description = "Tự đổi server khi không có boss hoặc boss đã chết. Cần bật Auto Farm Boss.",
+				Description = "Automatically switch servers when the boss is missing or defeated. Auto Farm Boss must be enabled.",
 				Default = false,
 				Flag = "HopAfterBoss",
 				Callback = function(hopAfterBoss)
@@ -87383,18 +87383,18 @@ setreadonly(gg, true)
 							end
 
 							if GetConnectionEnemies(v26) then
-								fn11(t1113.v204, "🟢 Đang Sống: " .. v26)
+								fn11(t1113.v204, "🟢 Alive: " .. v26)
 								return
 							end
-							fn11(t1113.v204, "🔴 Đã Chết: " .. v26 .. " (Đang chờ hồi sinh...)")
+							fn11(t1113.v204, "🔴 Dead: " .. v26 .. " (Waiting to respawn...)")
 							return
 						end
 
-						fn11(t1113.v204, "Chưa chọn Boss")
+						fn11(t1113.v204, "No boss selected")
 						return
 					end
 
-					fn11(t1113.v204, "Chưa chọn Boss")
+					fn11(t1113.v204, "No boss selected")
 				end)
 			end
 		end)
@@ -87490,7 +87490,7 @@ setreadonly(gg, true)
 																				Window:Notify({
 																					Title = "Boss Hop",
 																					Text = fn9(
-																						"Boss đã chết, đang đổi server..."
+																						"Boss is dead. Switching servers..."
 																					),
 																					Duration = 3,
 																				})
@@ -87603,7 +87603,7 @@ setreadonly(gg, true)
 																	Window:Notify({
 																		Title = "Boss Hop",
 																		Text = fn9(
-																			"Boss đã chết, đang đổi server..."
+																			"Boss is dead. Switching servers..."
 																		),
 																		Duration = 3,
 																	})
@@ -87688,7 +87688,7 @@ setreadonly(gg, true)
 																Window:Notify({
 																	Title = "Boss Hop",
 																	Text = fn9(
-																		"Boss đã chết, đang đổi server..."
+																		"Boss is dead. Switching servers..."
 																	),
 																	Duration = 3,
 																})
@@ -87773,7 +87773,7 @@ setreadonly(gg, true)
 														then
 															Window:Notify({
 																Title = "Boss Hop",
-																Text = fn9("Boss đã chết, đang đổi server..."),
+																Text = fn9("Boss is dead. Switching servers..."),
 																Duration = 3,
 															})
 
@@ -87857,7 +87857,7 @@ setreadonly(gg, true)
 													then
 														Window:Notify({
 															Title = "Boss Hop",
-															Text = fn9("Boss đã chết, đang đổi server..."),
+															Text = fn9("Boss is dead. Switching servers..."),
 															Duration = 3,
 														})
 
@@ -87955,7 +87955,7 @@ setreadonly(gg, true)
 																				Window:Notify({
 																					Title = "Boss Hop",
 																					Text = fn9(
-																						"Boss đã chết, đang đổi server..."
+																						"Boss is dead. Switching servers..."
 																					),
 																					Duration = 3,
 																				})
@@ -88068,7 +88068,7 @@ setreadonly(gg, true)
 																	Window:Notify({
 																		Title = "Boss Hop",
 																		Text = fn9(
-																			"Boss đã chết, đang đổi server..."
+																			"Boss is dead. Switching servers..."
 																		),
 																		Duration = 3,
 																	})
@@ -88153,7 +88153,7 @@ setreadonly(gg, true)
 																Window:Notify({
 																	Title = "Boss Hop",
 																	Text = fn9(
-																		"Boss đã chết, đang đổi server..."
+																		"Boss is dead. Switching servers..."
 																	),
 																	Duration = 3,
 																})
@@ -88238,7 +88238,7 @@ setreadonly(gg, true)
 														then
 															Window:Notify({
 																Title = "Boss Hop",
-																Text = fn9("Boss đã chết, đang đổi server..."),
+																Text = fn9("Boss is dead. Switching servers..."),
 																Duration = 3,
 															})
 
@@ -88322,7 +88322,7 @@ setreadonly(gg, true)
 													then
 														Window:Notify({
 															Title = "Boss Hop",
-															Text = fn9("Boss đã chết, đang đổi server..."),
+															Text = fn9("Boss is dead. Switching servers..."),
 															Duration = 3,
 														})
 
@@ -88362,7 +88362,7 @@ setreadonly(gg, true)
 									else
 										Window:Notify({
 											Title = "Boss Hop",
-											Text = fn9("Không có boss, đang đổi server..."),
+											Text = fn9("No boss found. Switching servers..."),
 											Duration = 3,
 										})
 
@@ -88438,7 +88438,7 @@ setreadonly(gg, true)
 																		Window:Notify({
 																			Title = "Boss Hop",
 																			Text = fn9(
-																				"Boss đã chết, đang đổi server..."
+																				"Boss is dead. Switching servers..."
 																			),
 																			Duration = 3,
 																		})
@@ -88545,7 +88545,7 @@ setreadonly(gg, true)
 																Window:Notify({
 																	Title = "Boss Hop",
 																	Text = fn9(
-																		"Boss đã chết, đang đổi server..."
+																		"Boss is dead. Switching servers..."
 																	),
 																	Duration = 3,
 																})
@@ -88630,7 +88630,7 @@ setreadonly(gg, true)
 														then
 															Window:Notify({
 																Title = "Boss Hop",
-																Text = fn9("Boss đã chết, đang đổi server..."),
+																Text = fn9("Boss is dead. Switching servers..."),
 																Duration = 3,
 															})
 
@@ -88714,7 +88714,7 @@ setreadonly(gg, true)
 													then
 														Window:Notify({
 															Title = "Boss Hop",
-															Text = fn9("Boss đã chết, đang đổi server..."),
+															Text = fn9("Boss is dead. Switching servers..."),
 															Duration = 3,
 														})
 
@@ -88797,7 +88797,7 @@ setreadonly(gg, true)
 												then
 													Window:Notify({
 														Title = "Boss Hop",
-														Text = fn9("Boss đã chết, đang đổi server..."),
+														Text = fn9("Boss is dead. Switching servers..."),
 														Duration = 3,
 													})
 
@@ -88892,7 +88892,7 @@ setreadonly(gg, true)
 																	Window:Notify({
 																		Title = "Boss Hop",
 																		Text = fn9(
-																			"Boss đã chết, đang đổi server..."
+																			"Boss is dead. Switching servers..."
 																		),
 																		Duration = 3,
 																	})
@@ -88991,7 +88991,7 @@ setreadonly(gg, true)
 														then
 															Window:Notify({
 																Title = "Boss Hop",
-																Text = fn9("Boss đã chết, đang đổi server..."),
+																Text = fn9("Boss is dead. Switching servers..."),
 																Duration = 3,
 															})
 
@@ -89075,7 +89075,7 @@ setreadonly(gg, true)
 													then
 														Window:Notify({
 															Title = "Boss Hop",
-															Text = fn9("Boss đã chết, đang đổi server..."),
+															Text = fn9("Boss is dead. Switching servers..."),
 															Duration = 3,
 														})
 
@@ -89158,7 +89158,7 @@ setreadonly(gg, true)
 												then
 													Window:Notify({
 														Title = "Boss Hop",
-														Text = fn9("Boss đã chết, đang đổi server..."),
+														Text = fn9("Boss is dead. Switching servers..."),
 														Duration = 3,
 													})
 
@@ -89240,7 +89240,7 @@ setreadonly(gg, true)
 											then
 												Window:Notify({
 													Title = "Boss Hop",
-													Text = fn9("Boss đã chết, đang đổi server..."),
+													Text = fn9("Boss is dead. Switching servers..."),
 													Duration = 3,
 												})
 
@@ -89864,7 +89864,7 @@ setreadonly(gg, true)
 				local toggle2, v28 = fn10(324398997, "Toggle", {
 					FarmFlags = { "AutoRaidCastle" },
 					Text = "Auto Pirate Raid",
-					Description = "Auto Đánh Hải Tặc",
+					Description = "Auto Pirate Farming",
 					Default = false,
 					Flag = "auto_pirate_raid",
 					Callback = function(autoRaidCastle)
@@ -89879,7 +89879,7 @@ setreadonly(gg, true)
 
 			local dropdown, v28 = fn10(324398997, "Dropdown", {
 				Text = "Choose Material",
-				Description = "Chọn Nguyên Liệu",
+				Description = "Select Materials",
 				Options = MaterialList,
 				Flag = "material_choice",
 				Callback = function(selectMaterial)
@@ -89894,7 +89894,7 @@ setreadonly(gg, true)
 			local toggle2, v29 = fn10(324398997, "Toggle", {
 				FarmFlags = { "AutoMaterial" },
 				Text = "Auto Materials",
-				Description = "Farm Nguyên Liệu",
+				Description = "Farm Materials",
 				Default = false,
 				Flag = "auto_farm_materials",
 				Callback = function(autoMaterial)
@@ -90203,7 +90203,7 @@ setreadonly(gg, true)
 				local toggle3, v30 = fn10(324398997, "Toggle", {
 					FarmFlags = { "AutoEctoplasm" },
 					Text = "Auto Farm Ectoplasm",
-					Description = "Farm Vật Chất Kì Dị",
+					Description = "Farm Ectoplasm",
 					Default = false,
 					Flag = "auto_farm_ectoplasm",
 					Callback = function(autoEctoplasm)
@@ -90263,7 +90263,7 @@ setreadonly(gg, true)
 				local toggle5, v31 = fn10(324398997, "Toggle", {
 					FarmFlags = { "Bartilo_Quest" },
 					Text = "Auto Complete Bartilo Quest",
-					Description = "Auto Hoàn Thành Nhiệm Vụ Bartilo",
+					Description = "Auto Complete Bartilo Quest",
 					Default = false,
 					Flag = "auto_bartilo_quest",
 					Callback = function(bartiloQuest)
@@ -90867,7 +90867,7 @@ setreadonly(gg, true)
 				local toggle3, v30 = fn10(324398997, "Toggle", {
 					FarmFlags = { "CitizenQuest" },
 					Text = "Auto Citizen Quest",
-					Description = "Auto Nhiệm Vụ Công Dân",
+					Description = "Auto Citizen Quest",
 					Default = false,
 					Flag = "auto_citizen_quest",
 					Callback = function(citizenQuest)
@@ -91052,7 +91052,7 @@ setreadonly(gg, true)
 			local toggle3, v30 = fn10(324398997, "Toggle", {
 				FarmFlags = { "DummyMan" },
 				Text = "Auto Training Dummy",
-				Description = "Huấn Luyện Hình Nộm",
+				Description = "Train with the Training Dummy",
 				Default = false,
 				Flag = "auto_training_dummy",
 				Callback = function(dummyMan)
@@ -91115,7 +91115,7 @@ setreadonly(gg, true)
 			local toggle4, v32 = fn10(324398997, "Toggle", {
 				FarmFlags = { "AutoBerry" },
 				Text = "Auto Collect Berry",
-				Description = "Thu thập tất cả Berry trên Map",
+				Description = "Collect all Berries on the map",
 				Default = false,
 				Flag = "Berry",
 				Callback = function(autoBerry)
@@ -91129,7 +91129,7 @@ setreadonly(gg, true)
 
 			local toggle5, v33 = fn10(324398997, "Toggle", {
 				Text = "Auto Hop Find Berry",
-				Description = "Đổi Server khi hết Berry",
+				Description = "Switch servers when no Berries remain",
 				Default = false,
 				Flag = "HopBerry",
 				Callback = function(autoHopBerry)
@@ -91731,7 +91731,7 @@ setreadonly(gg, true)
 													if n18 == 0 and _G.AutoHopBerry and _G.AutoBerry then
 														Window:Notify({
 															Title = "GOBLIN HUB",
-															Text = fn9("Đang hop server tìm berry"),
+															Text = fn9("Hopping to a server to find berries"),
 															Image = "rbxassetid://109312391453397",
 															Duration = 5,
 														})
@@ -91743,7 +91743,7 @@ setreadonly(gg, true)
 													if n18 == 0 and _G.AutoHopBerry and _G.AutoBerry then
 														Window:Notify({
 															Title = "GOBLIN HUB",
-															Text = fn9("Đang hop server tìm berry"),
+															Text = fn9("Hopping to a server to find berries"),
 															Image = "rbxassetid://109312391453397",
 															Duration = 5,
 														})
@@ -91755,7 +91755,7 @@ setreadonly(gg, true)
 													if n19 == 0 and _G.AutoHopBerry and _G.AutoBerry then
 														Window:Notify({
 															Title = "GOBLIN HUB",
-															Text = fn9("Đang hop server tìm berry"),
+															Text = fn9("Hopping to a server to find berries"),
 															Image = "rbxassetid://109312391453397",
 															Duration = 5,
 														})
@@ -91767,7 +91767,7 @@ setreadonly(gg, true)
 													if _G.AutoHopBerry and _G.AutoBerry then
 														Window:Notify({
 															Title = "GOBLIN HUB",
-															Text = fn9("Đang hop server tìm berry"),
+															Text = fn9("Hopping to a server to find berries"),
 															Image = "rbxassetid://109312391453397",
 															Duration = 5,
 														})
@@ -91780,7 +91780,7 @@ setreadonly(gg, true)
 												if _G.AutoHopBerry and _G.AutoBerry then
 													Window:Notify({
 														Title = "GOBLIN HUB",
-														Text = fn9("Đang hop server tìm berry"),
+														Text = fn9("Hopping to a server to find berries"),
 														Image = "rbxassetid://109312391453397",
 														Duration = 5,
 													})
@@ -91793,7 +91793,7 @@ setreadonly(gg, true)
 											if _G.AutoHopBerry and _G.AutoBerry then
 												Window:Notify({
 													Title = "GOBLIN HUB",
-													Text = fn9("Đang hop server tìm berry"),
+													Text = fn9("Hopping to a server to find berries"),
 													Image = "rbxassetid://109312391453397",
 													Duration = 5,
 												})
@@ -92239,7 +92239,7 @@ setreadonly(gg, true)
 												if n18 == 0 and _G.AutoHopBerry and _G.AutoBerry then
 													Window:Notify({
 														Title = "GOBLIN HUB",
-														Text = fn9("Đang hop server tìm berry"),
+														Text = fn9("Hopping to a server to find berries"),
 														Image = "rbxassetid://109312391453397",
 														Duration = 5,
 													})
@@ -92251,7 +92251,7 @@ setreadonly(gg, true)
 												if n18 == 0 and _G.AutoHopBerry and _G.AutoBerry then
 													Window:Notify({
 														Title = "GOBLIN HUB",
-														Text = fn9("Đang hop server tìm berry"),
+														Text = fn9("Hopping to a server to find berries"),
 														Image = "rbxassetid://109312391453397",
 														Duration = 5,
 													})
@@ -92263,7 +92263,7 @@ setreadonly(gg, true)
 												if n19 == 0 and _G.AutoHopBerry and _G.AutoBerry then
 													Window:Notify({
 														Title = "GOBLIN HUB",
-														Text = fn9("Đang hop server tìm berry"),
+														Text = fn9("Hopping to a server to find berries"),
 														Image = "rbxassetid://109312391453397",
 														Duration = 5,
 													})
@@ -92275,7 +92275,7 @@ setreadonly(gg, true)
 												if _G.AutoHopBerry and _G.AutoBerry then
 													Window:Notify({
 														Title = "GOBLIN HUB",
-														Text = fn9("Đang hop server tìm berry"),
+														Text = fn9("Hopping to a server to find berries"),
 														Image = "rbxassetid://109312391453397",
 														Duration = 5,
 													})
@@ -92288,7 +92288,7 @@ setreadonly(gg, true)
 											if _G.AutoHopBerry and _G.AutoBerry then
 												Window:Notify({
 													Title = "GOBLIN HUB",
-													Text = fn9("Đang hop server tìm berry"),
+													Text = fn9("Hopping to a server to find berries"),
 													Image = "rbxassetid://109312391453397",
 													Duration = 5,
 												})
@@ -92301,7 +92301,7 @@ setreadonly(gg, true)
 										if _G.AutoHopBerry and _G.AutoBerry then
 											Window:Notify({
 												Title = "GOBLIN HUB",
-												Text = fn9("Đang hop server tìm berry"),
+												Text = fn9("Hopping to a server to find berries"),
 												Image = "rbxassetid://109312391453397",
 												Duration = 5,
 											})
@@ -92798,7 +92798,7 @@ setreadonly(gg, true)
 																if n18 == 0 and _G.AutoHopBerry and _G.AutoBerry then
 																	Window:Notify({
 																		Title = "GOBLIN HUB",
-																		Text = fn9("Đang hop server tìm berry"),
+																		Text = fn9("Hopping to a server to find berries"),
 																		Image = "rbxassetid://109312391453397",
 																		Duration = 5,
 																	})
@@ -92810,7 +92810,7 @@ setreadonly(gg, true)
 																if n18 == 0 and _G.AutoHopBerry and _G.AutoBerry then
 																	Window:Notify({
 																		Title = "GOBLIN HUB",
-																		Text = fn9("Đang hop server tìm berry"),
+																		Text = fn9("Hopping to a server to find berries"),
 																		Image = "rbxassetid://109312391453397",
 																		Duration = 5,
 																	})
@@ -92822,7 +92822,7 @@ setreadonly(gg, true)
 																if n19 == 0 and _G.AutoHopBerry and _G.AutoBerry then
 																	Window:Notify({
 																		Title = "GOBLIN HUB",
-																		Text = fn9("Đang hop server tìm berry"),
+																		Text = fn9("Hopping to a server to find berries"),
 																		Image = "rbxassetid://109312391453397",
 																		Duration = 5,
 																	})
@@ -92834,7 +92834,7 @@ setreadonly(gg, true)
 																if _G.AutoHopBerry and _G.AutoBerry then
 																	Window:Notify({
 																		Title = "GOBLIN HUB",
-																		Text = fn9("Đang hop server tìm berry"),
+																		Text = fn9("Hopping to a server to find berries"),
 																		Image = "rbxassetid://109312391453397",
 																		Duration = 5,
 																	})
@@ -92847,7 +92847,7 @@ setreadonly(gg, true)
 															if _G.AutoHopBerry and _G.AutoBerry then
 																Window:Notify({
 																	Title = "GOBLIN HUB",
-																	Text = fn9("Đang hop server tìm berry"),
+																	Text = fn9("Hopping to a server to find berries"),
 																	Image = "rbxassetid://109312391453397",
 																	Duration = 5,
 																})
@@ -92860,7 +92860,7 @@ setreadonly(gg, true)
 														if _G.AutoHopBerry and _G.AutoBerry then
 															Window:Notify({
 																Title = "GOBLIN HUB",
-																Text = fn9("Đang hop server tìm berry"),
+																Text = fn9("Hopping to a server to find berries"),
 																Image = "rbxassetid://109312391453397",
 																Duration = 5,
 															})
@@ -92906,7 +92906,7 @@ setreadonly(gg, true)
 			local toggle6, v34 = fn10(324398997, "Toggle", {
 				FarmFlags = { "AutoFarmChest" },
 				Text = "Auto Collect Chest",
-				Description = "Nhặt Rương trong map",
+				Description = "Collect chests around the map",
 				Default = false,
 				Flag = "Chest",
 				Callback = function(autoFarmChest)
@@ -92938,7 +92938,7 @@ setreadonly(gg, true)
 		do
 			local toggle, v26 = fn10(324398997, "Toggle", {
 				Text = "Auto Hop Server",
-				Description = "Bật để tự đổi Server khi nhặt đủ số lượng rương",
+				Description = "Enable to switch servers automatically after collecting the selected number of chests",
 				Default = getgenv().AutoHopChest,
 				Flag = "AutoHopChest",
 				Callback = function(autoHopChest)
@@ -94831,7 +94831,7 @@ setreadonly(gg, true)
 		do
 			local slider, v26 = fn10(324398997, "Slider", {
 				Text = "Choose Health Percent",
-				Description = "Chọn % máu để bắt đầu dùng skill",
+				Description = "Choose the health percentage at which to use abilities",
 				Min = 10,
 				Max = 100,
 				Default = 30,
@@ -94852,7 +94852,7 @@ setreadonly(gg, true)
 			local tbl4 = {}
 
 			tbl4.Text = "Auto Mastery Fruits"
-			tbl4.Description = "Cày thông thạo trái"
+			tbl4.Description = "Train Fruit Mastery"
 			tbl4.Default = false
 			tbl4.Flag = "auto_mastery_fruits"
 
@@ -94868,7 +94868,7 @@ setreadonly(gg, true)
 
 			local toggle2, v28 = fn10(324398997, "Toggle", {
 				Text = "Auto Mastery Gun",
-				Description = "Cày thông thạo súng",
+				Description = "Train Gun Mastery",
 				Default = false,
 				Flag = "FarmMastery_G",
 				Callback = function(farmMasteryG, arg2)
@@ -94895,7 +94895,7 @@ setreadonly(gg, true)
 
 			local toggle3, v30 = fn10(324398997, "Toggle", {
 				Text = "Auto Mastery All Sword",
-				Description = "Cày thông thạo tất cả kiểm",
+				Description = "Train all Sword Mastery",
 				Default = false,
 				Flag = "MasterySword",
 				Callback = function(farmMasteryS, arg2)
@@ -94914,7 +94914,7 @@ setreadonly(gg, true)
 				local toggle4, v31 = fn10(324398997, "Toggle", {
 					FarmFlags = { "AutoUnHaki" },
 					Text = "Auto Unlocked Puzzle",
-					Description = "Tự động mở haki màu trên pháo đài",
+					Description = "Automatically unlock Aura colors at the fortress",
 					Default = false,
 					Flag = "AutoUnlockedPuzzle",
 					Callback = function(autoUnHaki)
@@ -95281,7 +95281,7 @@ setreadonly(gg, true)
 				local toggle5, v33 = fn10(324398997, "Toggle", {
 					FarmFlags = { "AutoSpawnRipIndra", "AutoUnHaki" },
 					Text = "Auto Spawn Rip Indra",
-					Description = "Tự mở Haki màu và dùng God's Chalice gọi Rip Indra",
+					Description = "Automatically unlock Aura colors and use God's Chalice to summon Rip Indra",
 					Default = false,
 					Flag = "AutoSpawnRipIndra",
 					Callback = function(autoSpawnRipIndra)
@@ -95400,7 +95400,7 @@ setreadonly(gg, true)
 				local toggle6, v34 = fn10(324398997, "Toggle", {
 					FarmFlags = { "AutoHytHallow" },
 					Text = "Auto Soul Reaper [Fully]",
-					Description = "Tự động farm Soul Reaper",
+					Description = "Automatically farm Soul Reaper",
 					Default = false,
 					Flag = "AutoSoulReaper",
 					Callback = function(autoHytHallow)
@@ -95967,7 +95967,7 @@ setreadonly(gg, true)
 				end)
 
 				tbl5.Toggle48 = v7.Toggle
-				local tbl6 = { Text = "Auto Random Bones", Description = "Quay Xương" }
+				local tbl6 = { Text = "Auto Random Bones", Description = "Roll for rewards using Bones" }
 
 				tbl6.Default = false
 				tbl6.Flag = "AutoRandomBones"
@@ -95998,7 +95998,7 @@ setreadonly(gg, true)
 				local toggle8, v37 = fn10(324398997, "Toggle", {
 					FarmFlags = { "TryLucky" },
 					Text = "Auto Try Luck Gravestone",
-					Description = "Lọ Để Thử Vận May",
+					Description = "Try Your Luck at the Gravestone",
 					Default = false,
 					Flag = "AutoTryLuck",
 					Callback = function(tryLucky)
@@ -96028,7 +96028,7 @@ setreadonly(gg, true)
 				local toggle9, v38 = fn10(324398997, "Toggle", {
 					FarmFlags = { "Praying" },
 					Text = "Auto Pray Gravestone",
-					Description = "Cầu Nguyện Hòn Đá (Bú Cần)",
+					Description = "Pray at the Gravestone",
 					Default = false,
 					Flag = "AutoPrayGravestone",
 					Callback = function(praying)
@@ -96071,7 +96071,7 @@ setreadonly(gg, true)
 				local toggle10, v40 = fn10(324398997, "Toggle", {
 					FarmFlags = { "Doughv2", "FarmEliteHunt" },
 					Text = "Auto Dough King Fully",
-					Description = "Tự động Triệu Hồi Dough King",
+					Description = "Automatically Summon Dough King",
 					Default = false,
 					Flag = "AutoUnlockDoughDungeon",
 					Callback = function(doughv2, arg2)
@@ -96929,7 +96929,7 @@ setreadonly(gg, true)
 				local toggle11, v41 = fn10(324398997, "Toggle", {
 					FarmFlags = { "AutoPhoenixF" },
 					Text = "Auto Unlock Phoenix Dungeon",
-					Description = "Mở raid Phonenix",
+					Description = "Unlock the Phoenix Raid",
 					Default = false,
 					Flag = "AutoPhoenixDungeon",
 					Callback = function(autoPhoenixF)
@@ -97284,7 +97284,7 @@ setreadonly(gg, true)
 				local toggle4, v32 = fn10(324398997, "Toggle", {
 					FarmFlags = { "AutoRaidLaw" },
 					Text = "Auto Raid Law (Order)",
-					Description = "Tự động đánh Order",
+					Description = "Automatically Defeat Order",
 					Default = false,
 					Flag = "auto_raid_law",
 					Callback = function(autoRaidLaw)
@@ -98854,7 +98854,7 @@ setreadonly(gg, true)
 
 			v7:Button({
 				Name = "Buy Buso Haki Recipes",
-				Desc = "Mua haki màu từ Barista Cousin",
+				Desc = "Buy Aura colors from Barista Cousin",
 				Callback = function()
 					replicated.Remotes.CommF_:InvokeServer("ColorsDealer", "2")
 				end,
@@ -98865,7 +98865,7 @@ setreadonly(gg, true)
 
 			local toggle6, v39 = fn10(324398997, "Toggle", {
 				Text = "Auto Buy Haki Recipes",
-				Description = "Tự mua công thức haki từ Barista Cousin",
+				Description = "Automatically buy Aura recipes from Barista Cousin",
 				Default = false,
 				Flag = "AutoBuyHakiRecipes",
 				Callback = function(autoBuyHakiRecipes)
@@ -98887,7 +98887,7 @@ setreadonly(gg, true)
 			end)
 
 			v12:Section("Instinct / Observation")
-			t1113.v253 = v12:AddParagraph({ Title = "Observation", Text = "Điểm né hiện tại: Đang tải..." })
+			t1113.v253 = v12:AddParagraph({ Title = "Observation", Text = "Current dodges: Loading..." })
 
 			task.spawn(function()
 				while task.wait(3) do
@@ -98905,18 +98905,18 @@ setreadonly(gg, true)
 								v40 = fn11
 							else
 								v253 = t1113.v253
-								num = "Không có dữ liệu"
+								num = "No data"
 								v40 = fn11
 							end
 						else
 							v253 = t1113.v253
-							num = "Không có dữ liệu"
+							num = "No data"
 							v40 = fn11
-							v40(v253, "Điểm né hiện tại: " .. num)
+							v40(v253, "Current dodges: " .. num)
 							return
 						end
 
-						v40(v253, "Điểm né hiện tại: " .. num)
+						v40(v253, "Current dodges: " .. num)
 					end)
 				end
 			end)
@@ -98926,7 +98926,7 @@ setreadonly(gg, true)
 			local tbl5 = {
 				FarmFlags = { "obsFarm" },
 				Text = "Auto Farm Observation",
-				Description = "Tự động farm haki quan sát",
+				Description = "Automatically train Instinct",
 				Default = false,
 				Flag = "AutoFarmObservation",
 			}
@@ -99103,7 +99103,7 @@ setreadonly(gg, true)
 			local tbl4 = {
 				FarmFlags = { "hopfarmken" },
 				Text = "Auto Farm Observation Hop",
-				Description = "Tự động chuyển server khi hết đòn né",
+				Description = "Automatically switch servers when all dodges are used",
 				Default = false,
 				Flag = "AutoFarmObservationHop",
 			}
@@ -99127,7 +99127,7 @@ setreadonly(gg, true)
 			local toggle, v26 = fn10(324398997, "Toggle", {
 				FarmFlags = { "AutoKenVTWO" },
 				Text = "Auto Observation V2",
-				Description = "Tự động farm haki quan sát (V2)",
+				Description = "Automatically unlock Instinct V2",
 				Default = false,
 				Flag = "AutoObservationV2",
 				Callback = function(autoKenVTWO)
@@ -99764,7 +99764,7 @@ setreadonly(gg, true)
 			local tbl5 = {
 				FarmFlags = { "Auto_Rainbow_Haki" },
 				Text = "Auto Rainbow Colors",
-				Description = "Tự động farm Rainbow Colors",
+				Description = "Automatically unlock Rainbow Colors",
 				Default = false,
 			}
 
@@ -100350,7 +100350,7 @@ setreadonly(gg, true)
 
 			local toggle2, v28 = fn10(324398997, "Toggle", {
 				Text = "Accept Rainbow Quest Faster",
-				Description = "Nhận nhiệm vụ nhanh",
+				Description = "Quickly Accept Quests",
 				Default = false,
 				Flag = "AcceptRainbowQuest",
 				Callback = function(getQFast)
@@ -100370,7 +100370,7 @@ setreadonly(gg, true)
 			local toggle, v27 = fn10(324398997, "Toggle", {
 				FarmFlags = { "TravelDres" },
 				Text = "Auto Travel Dressrosa",
-				Description = "Tự động lên sea 2 (yêu cầu level 700)",
+				Description = "Automatically travel to Sea 2 (requires level 700)",
 				Default = false,
 				Flag = "auto_travel_dressrosa",
 				Callback = function(travelDres)
@@ -100388,7 +100388,7 @@ setreadonly(gg, true)
 			local tbl4 = {
 				FarmFlags = { "AutoZou" },
 				Text = "Auto Zou Quest",
-				Description = "Tự động lên sea 3 (yêu cầu level 1500)",
+				Description = "Automatically travel to Sea 3 (requires level 1500)",
 				Default = false,
 				Flag = "auto_zou_quest",
 			}
@@ -100405,7 +100405,7 @@ setreadonly(gg, true)
 		do
 			t1113.Toggle62(v26, t1113.v261)
 			v26:Section("Multi Farm")
-			t1113.v262 = v26:AddParagraph({ Title = "Elites Process", Text = "Đang tải tiến độ..." })
+			t1113.v262 = v26:AddParagraph({ Title = "Elites Process", Text = "Loading progress..." })
 
 			task.spawn(function()
 				while task.wait(1) do
@@ -100413,10 +100413,10 @@ setreadonly(gg, true)
 						local response = game:GetService("ReplicatedStorage").Remotes.CommF_
 							:InvokeServer("EliteHunter", "Progress")
 						if response then
-							fn11(t1113.v262, "Tiến độ Elite: " .. tostring(response))
+							fn11(t1113.v262, "Elite progress: " .. tostring(response))
 							return
 						end
-						fn11(t1113.v262, "Tiến độ Elite: Chưa có dữ liệu")
+						fn11(t1113.v262, "Elite progress: No data")
 					end)
 				end
 			end)
@@ -100441,7 +100441,7 @@ setreadonly(gg, true)
 			local toggle2, v28 = fn10(324398997, "Toggle", {
 				FarmFlags = { "AutoMiror" },
 				Text = "Auto Dough King",
-				Description = "Farm Vua Bột",
+				Description = "Farm Dough King",
 				Default = false,
 				Flag = "AutoMirror",
 				Callback = function(autoMiror)
@@ -100457,7 +100457,7 @@ setreadonly(gg, true)
 			local toggle3, v30 = fn10(324398997, "Toggle", {
 				FarmFlags = { "AutoStackDarkbeard" },
 				Text = "Auto Darkbeard",
-				Description = "Tự động đánh Darkbeard",
+				Description = "Automatically Defeat Darkbeard",
 				Default = false,
 				Flag = "AutoStackDarkbeard",
 				Callback = function(autoStackDarkbeard)
@@ -100472,7 +100472,7 @@ setreadonly(gg, true)
 			local toggle4, v31 = fn10(324398997, "Toggle", {
 				FarmFlags = { "AutoRipIngay" },
 				Text = "Auto Farm Rip_indra",
-				Description = "Tự động đánh Rip_indra",
+				Description = "Automatically Defeat Rip_indra",
 				Default = false,
 				Flag = "AutoValkyrie",
 				Callback = function(autoRipIngay)
@@ -100487,7 +100487,7 @@ setreadonly(gg, true)
 			local toggle5, v32 = fn10(324398997, "Toggle", {
 				FarmFlags = { "AutoFactory" },
 				Text = "Auto Factory Raid",
-				Description = "Đánh Nhà Máy tự động",
+				Description = "Auto Factory Raid",
 				Default = false,
 				Flag = "auto_factory_raid",
 				Callback = function(autoFactory)
@@ -100603,7 +100603,7 @@ setreadonly(gg, true)
 
 		v9:Button({
 			Name = "Refresh Players",
-			Desc = "Làm mới danh sách người chơi",
+			Desc = "Refresh player list",
 			Callback = function()
 				pcall(function()
 					local tbl4 = {}
@@ -100620,7 +100620,7 @@ setreadonly(gg, true)
 
 		do
 			local tbl4 = { FarmFlags = { "TpPly" }, Text = "Teleport to choose players" }
-			tbl4.Description = "Bay đến người chơi đã chọn"
+			tbl4.Description = "Fly to the selected player"
 			tbl4.Default = false
 			tbl4.Flag = "TeleportToPlayer"
 
@@ -100648,7 +100648,7 @@ setreadonly(gg, true)
 		do
 			local tbl4 = {
 				Text = "Spectate Choose Players",
-				Description = "Rình tắm người chơi đã chọn",
+				Description = "Spectate the selected player",
 				Default = false,
 				Flag = "SpectatePlayer",
 			}
@@ -100731,7 +100731,7 @@ setreadonly(gg, true)
 
 		do
 			local slider, v15 = fn10(324398997, "Slider", {
-				Text = "Bán kính vòng aim PvP (px)",
+				Text = "PvP Aim Circle Radius (px)",
 				Flag = "PvPAimRadius",
 				Default = 150,
 				Min = 50,
@@ -100753,7 +100753,7 @@ setreadonly(gg, true)
 		do
 			local toggle, v15 = fn10(324398997, "Toggle", {
 				Text = "Aimbot Skills",
-				Description = "Bật Aim Bot Skills",
+				Description = "Enable Skill Aimbot",
 				Default = false,
 				Callback = function(aimMethod)
 					_G.AimMethod = aimMethod
@@ -101095,7 +101095,7 @@ setreadonly(gg, true)
 		do
 			local tbl5 = {
 				Text = "Change Speed",
-				Description = "Thay đổi tốc độ di chuyển",
+				Description = "Change movement speed",
 				Flag = "WalkSpeed",
 				Default = false,
 			}
@@ -101116,7 +101116,7 @@ setreadonly(gg, true)
 		do
 			local slider, v16 = fn10(324398997, "Slider", {
 				Text = "Speed",
-				Description = "Chọn tốc độ di chuyển cho nhân vật",
+				Description = "Set the character movement speed",
 				Flag = "WalkSpeedSliderV2",
 				Default = 100,
 				Min = 100,
@@ -101141,7 +101141,7 @@ setreadonly(gg, true)
 		do
 			local toggle, v16 = fn10(324398997, "Toggle", {
 				Text = "Change Jump Power",
-				Description = "Bật/tắt nhảy cao",
+				Description = "Toggle high jump",
 				Flag = "JumpPower",
 				Default = false,
 				Callback = function(arg2)
@@ -101159,7 +101159,7 @@ setreadonly(gg, true)
 		do
 			local slider, v16 = fn10(324398997, "Slider", {
 				Text = "Jump Power",
-				Description = "Chọn lực nhảy cho nhân vật",
+				Description = "Set the character jump power",
 				Flag = "JumpPowerSliderV2",
 				Default = 50,
 				Min = 50,
@@ -101187,7 +101187,7 @@ setreadonly(gg, true)
 
 			local toggle, v16 = fn10(324398997, "Toggle", {
 				Text = "Walk On Water",
-				Description = "Đi trên nước",
+				Description = "Walk on water",
 				Default = true,
 				Callback = function(walkWater)
 					getgenv().WalkWater = walkWater
@@ -101328,12 +101328,12 @@ setreadonly(gg, true)
 
 			_G.SelectedRod = tbl5[1]
 			_G.SelectedBait = tbl6[1]
-			v16:Section("Câu Cá/Fishing Không hoạt ảnh")
+			v16:Section("Fishing (No Animation)")
 			t1113.Dropdown12 = v16.Dropdown
 
 			local dropdown, v17 = fn10(324398997, "Dropdown", {
-				Text = "Chọn Cần Câu",
-				Description = "Chọn loại cần câu để sử dụng",
+				Text = "Select Fishing Rod",
+				Description = "Select the fishing rod to use",
 				Options = tbl5,
 				Default = tbl5[1],
 				Flag = "RodSelection",
@@ -101347,8 +101347,8 @@ setreadonly(gg, true)
 			t1113.Dropdown13 = v16.Dropdown
 
 			local dropdown2, v18 = fn10(324398997, "Dropdown", {
-				Text = "Chọn Mồi Câu",
-				Description = "Chọn loại mồi để sử dụng khi câu cá",
+				Text = "Select Fishing Bait",
+				Description = "Select the bait to use when fishing",
 				Options = tbl6,
 				Default = tbl6[1],
 				Flag = "BaitSelection",
@@ -101363,7 +101363,7 @@ setreadonly(gg, true)
 
 			local toggle, v19 = fn10(324398997, "Toggle", {
 				Text = "Auto Z Skill",
-				Description = "Tự động dùng chiêu Z",
+				Description = "Automatically use move Z",
 				Default = false,
 				Callback = function(autoRageZ)
 					getgenv().AutoRageZ = autoRageZ
@@ -101401,7 +101401,7 @@ setreadonly(gg, true)
 		do
 			local toggle, v17 = fn10(324398997, "Toggle", {
 				Text = "Auto Fishing Quest",
-				Description = "Tự nhận quest câu cá",
+				Description = "Automatically accept the fishing quest",
 				Default = false,
 				Callback = function(autoQuestFishing)
 					getgenv().AutoQuestFishing = autoQuestFishing
@@ -101417,7 +101417,7 @@ setreadonly(gg, true)
 		do
 			local toggle, v23 = fn10(324398997, "Toggle", {
 				Text = "Auto Sell Fish",
-				Description = "Tự động bán cá mỗi 5 giây",
+				Description = "Automatically sell fish every 5 seconds",
 				Default = false,
 				Flag = "AutoSellFish",
 				Callback = function(autoSellFish)
@@ -101443,7 +101443,7 @@ setreadonly(gg, true)
 			local toggle2, v24 = fn10(324398997, "Toggle", {
 				FarmFlags = { "AutoTweenEventFishingSpot" },
 				Text = "Auto Tween To Event Fishing Spot",
-				Description = "Tự bay đến Golden Vortex để câu rương event",
+				Description = "Automatically fly to Golden Vortex to fish for event chests",
 				Default = false,
 				Flag = "AutoTweenEventFishingSpot",
 				Callback = function(autoTweenEventFishingSpot)
@@ -101749,8 +101749,8 @@ setreadonly(gg, true)
 		do
 			local toggle, v17 = fn10(324398997, "Toggle", {
 				FarmFlags = { "AutoFishing" },
-				Text = "Tự Động Câu Cá",
-				Description = "Tự động thực hiện câu cá",
+				Text = "Auto Fishing",
+				Description = "Automatically fish",
 				Default = false,
 				Callback = function(autoFishing)
 					_G.AutoFishing = autoFishing
@@ -102179,7 +102179,7 @@ setreadonly(gg, true)
 		end
 
 		t1113.Toggle78(v16, t1113.v307)
-		v16:Section("Vả Cá/Slap Fish Event")
+		v16:Section("Slap Fish Event")
 		t1113.Toggle79 = v16.Toggle
 		local v17
 		v17 = v5
@@ -102188,7 +102188,7 @@ setreadonly(gg, true)
 			local toggle, v18 = fn10(324398997, "Toggle", {
 				FarmFlags = { "Auto_GoTo_NPC" },
 				Text = "Auto Teleport to Sharkman Master",
-				Description = "Tự động bay đến vị trí NPC Sharkman Master",
+				Description = "Automatically fly to the Sharkman Master NPC",
 				Default = false,
 				Flag = "GoToSharkmanNPC",
 				Callback = function(autoGoToNpc)
@@ -102295,7 +102295,7 @@ setreadonly(gg, true)
 
 			local toggle, v18 = fn10(324398997, "Toggle", {
 				Text = "Auto Slap Fish",
-				Description = "Tự Động Vả Cá",
+				Description = "Auto Slap Fish",
 				Default = false,
 				Flag = "AutoSlapDodgeAABB",
 				Callback = function(autoSlapDodge)
@@ -106119,7 +106119,7 @@ setreadonly(gg, true)
 
 		local v18
 		v18 = Window:AddTab({ Name = "Esp", Icon = "◉" })
-		v18:Section("ESP/Định Vị")
+		v18:Section("ESP / Locations")
 		t1113.Toggle81 = v18.Toggle
 		local n9
 		n9 = n8 // v17
@@ -106127,7 +106127,7 @@ setreadonly(gg, true)
 		do
 			local toggle, v19 = fn10(324398997, "Toggle", {
 				Text = "Esp Berries",
-				Description = "Hiển thị vị trí Berries trên bản đồ",
+				Description = "Show Berry locations on the map",
 				Default = false,
 				Flag = "EspBerries",
 				Callback = function(arg2)
@@ -106145,7 +106145,7 @@ setreadonly(gg, true)
 		do
 			local toggle, v19 = fn10(324398997, "Toggle", {
 				Text = "Esp Players",
-				Description = "Hiển thị vị trí người chơi",
+				Description = "Show player locations",
 				Default = false,
 				Flag = "EspPlayers",
 				Callback = function(arg2)
@@ -106163,7 +106163,7 @@ setreadonly(gg, true)
 		do
 			local toggle, v19 = fn10(324398997, "Toggle", {
 				Text = "Esp Chests",
-				Description = "Hiển thị vị trí rương",
+				Description = "Show chest locations",
 				Default = false,
 				Flag = "EspChests",
 				Callback = function(arg2)
@@ -106184,7 +106184,7 @@ setreadonly(gg, true)
 
 			local toggle, v20 = fn10(324398997, "Toggle", {
 				Text = "Esp Fruits",
-				Description = "Hiển thị vị trí Trái Ác Quỷ trên bản đồ",
+				Description = "Show Blox Fruit locations on the map",
 				Default = false,
 				Flag = "EspFruits",
 				Callback = function(arg2)
@@ -106199,7 +106199,7 @@ setreadonly(gg, true)
 
 			local toggle2, v21 = fn10(324398997, "Toggle", {
 				Text = "Esp Island Location",
-				Description = "Hiển thị vị trí các hòn đảo",
+				Description = "Show island locations",
 				Default = false,
 				Flag = "EspIslandLocation",
 				Callback = function(arg2)
@@ -106219,7 +106219,7 @@ setreadonly(gg, true)
 
 			local toggle, v19 = fn10(324398997, "Toggle", {
 				Text = "Esp Flower",
-				Description = "Hiển thị vị trí hoa cho nhiệm vụ V2",
+				Description = "Show flower locations for the V2 quest",
 				Default = false,
 				Flag = "EspFlower",
 				Callback = function(arg2)
@@ -106243,7 +106243,7 @@ setreadonly(gg, true)
 
 			local toggle2, v26 = fn10(324398997, "Toggle", {
 				Text = "Esp Legendary Sword",
-				Description = "Hiển thị vị trí NPC kiếm huyền thoại",
+				Description = "Show the Legendary Sword Dealer location",
 				Default = false,
 				Flag = "EspLegendarySword",
 				Callback = function(arg2)
@@ -106264,7 +106264,7 @@ setreadonly(gg, true)
 
 				toggle, v19 = fn10(324398997, "Toggle", {
 					Text = "Esp Aura Colour Dealers",
-					Description = "Hiển thị vị trí NPC bán màu Haki",
+					Description = "Show the Aura color dealer location",
 					Default = false,
 					Flag = "EspAuraColourDealers",
 					Callback = function(arg2)
@@ -106279,7 +106279,7 @@ setreadonly(gg, true)
 
 				toggle, v19 = fn10(324398997, "Toggle", {
 					Text = "Esp Aura Colour Dealers",
-					Description = "Hiển thị vị trí NPC bán màu Haki",
+					Description = "Show the Aura color dealer location",
 					Default = false,
 					Flag = "EspAuraColourDealers",
 					Callback = function(arg2)
@@ -106297,7 +106297,7 @@ setreadonly(gg, true)
 
 			local toggle, v19 = fn10(324398997, "Toggle", {
 				Text = "Esp Gears",
-				Description = "Hiển thị vị trí Gears (Rengoku, Leviathan...)",
+				Description = "Show Gear locations (Rengoku, Leviathan, etc.)",
 				Default = false,
 				Flag = "EspGears",
 				Callback = function(arg2)
@@ -106312,7 +106312,7 @@ setreadonly(gg, true)
 
 			local toggle2, v20 = fn10(324398997, "Toggle", {
 				Text = "Esp SeaEvent Island",
-				Description = "Hiển thị vị trí đảo sự kiện trên biển",
+				Description = "Show Sea Event island locations",
 				Default = false,
 				Flag = "EspSeaEventIsland",
 				Callback = function(arg2)
@@ -106327,7 +106327,7 @@ setreadonly(gg, true)
 
 			local toggle3, v21 = fn10(324398997, "Toggle", {
 				Text = "Esp Advanced Fruits Dealer",
-				Description = "Hiển thị vị trí NPC bán Trái cấp cao",
+				Description = "Show the advanced Fruit Dealer location",
 				Default = false,
 				Flag = "EspAdvancedFruitsDealer",
 				Callback = function(arg2)
@@ -106384,7 +106384,7 @@ setreadonly(gg, true)
 			local toggle, v20 = fn10(324398997, "Toggle", {
 				FarmFlags = { "Auto_Soul_Guitar" },
 				Text = "Auto Skull Guitar",
-				Description = "Tự động lấy đàn",
+				Description = "Automatically obtain the guitar",
 				Default = false,
 				Flag = "AutoSkullGuitar",
 				Callback = function(autoSoulGuitar)
@@ -106720,8 +106720,8 @@ setreadonly(gg, true)
 
 												if GetIn("Soul Guitar") then
 													Window:Notify({
-														Title = "THÀNH CÔNG",
-														Text = fn9("Chúc Mừng! Bạn Đã Sở Hữu Soul Guitar."),
+														Title = "SUCCESS",
+														Text = fn9("Congratulations! You own the Soul Guitar."),
 														Image = "rbxassetid://109312391453397",
 														Duration = 5,
 													})
@@ -106731,9 +106731,9 @@ setreadonly(gg, true)
 												end
 
 												Window:Notify({
-													Title = "THẤT BẠI",
+													Title = "FAILED",
 													Text = fn9(
-														"Chưa Đủ Nguyên Liệu (Bones, Ecto, Dark Frag, Frags)!"
+														"Not enough materials (Bones, Ecto, Dark Fragments, Fragments)!"
 													),
 													Image = "rbxassetid://109312391453397",
 													Duration = 7,
@@ -106799,7 +106799,7 @@ setreadonly(gg, true)
 			local toggle, v21 = fn10(324398997, "Toggle", {
 				FarmFlags = { "AutoMatSoul" },
 				Text = "Auto Farm Material Skull Guitar",
-				Description = "Cày nguyên liệu mua Đàn Cầu Đặc",
+				Description = "Farm materials to buy the Soul Guitar",
 				Default = false,
 				Flag = "AutoFarmMaterialSkullGuitar",
 				Callback = function(autoMatSoul)
@@ -106896,7 +106896,7 @@ setreadonly(gg, true)
 
 											Window:Notify({
 												Title = "Skull Guitar",
-												Text = fn9("Chờ Dark Beard xuất hiện"),
+												Text = fn9("Waiting for Darkbeard to spawn"),
 												Duration = 5,
 											})
 										end
@@ -106956,7 +106956,7 @@ setreadonly(gg, true)
 
 			v7:Button({
 				Name = "Talk With Stone",
-				Desc = "Nói chuyện với cục đá từ xa",
+				Desc = "Talk to the gravestone from a distance",
 				Callback = function()
 					replicated:WaitForChild("Remotes"):WaitForChild("CommF_"):InvokeServer("RaceV4Progress", "Begin")
 					replicated:WaitForChild("Remotes"):WaitForChild("CommF_"):InvokeServer("RaceV4Progress", "Check")
@@ -106974,7 +106974,7 @@ setreadonly(gg, true)
 				local toggle2, v24 = fn10(324398997, "Toggle", {
 					FarmFlags = { "Auto_Tushita" },
 					Text = "Auto Tushita Sword",
-					Description = "Tự động lấy kiếm Tushita",
+					Description = "Automatically obtain Tushita",
 					Default = false,
 					Flag = "AutoTushitaSword",
 					Callback = function(autoTushita)
@@ -107037,7 +107037,7 @@ setreadonly(gg, true)
 
 													local tbl6 = {
 														Title = "Auto Tushita",
-														Text = fn9("Cửa đóng & Không có Rip Indra. Tắt Auto."),
+														Text = fn9("The door is closed and Rip Indra is not present. Auto disabled."),
 														Duration = 5,
 													}
 
@@ -107119,7 +107119,7 @@ setreadonly(gg, true)
 
 													local tbl6 = {
 														Title = "Auto Tushita",
-														Text = fn9("Chờ Boss Longma Spawn Hoặc Đổi Server Tìm"),
+														Text = fn9("Wait for Longma to spawn or switch servers to find it"),
 													}
 
 													tbl6.Duration = 5
@@ -107172,7 +107172,7 @@ setreadonly(gg, true)
 				local toggle3, v28 = fn10(324398997, "Toggle", {
 					FarmFlags = { "Auto_Yama", "FarmEliteHunt" },
 					Text = "Auto Yama Sword",
-					Description = "Tự động lấy kiếm Yama",
+					Description = "Automatically obtain Yama",
 					Default = false,
 					Flag = "AutoYamaSword",
 					Callback = function(autoYama, arg2)
@@ -107390,20 +107390,20 @@ setreadonly(gg, true)
 				end)
 
 				v7:Section("Cursed Dual Katana")
-				local v29 = v7:AddParagraph({ Title = "CDK Status", Text = "Đang kiểm tra..." })
+				local v29 = v7:AddParagraph({ Title = "CDK Status", Text = "Checking..." })
 
 				v29.Refresh = function(arg2)
-					if arg2.Instance:GetAttribute("KasumiParagraphText") ~= "Đã có Cursed Dual Katana." then
+					if arg2.Instance:GetAttribute("KasumiParagraphText") ~= "Cursed Dual Katana already obtained." then
 						local str3
 
 						if _G.AutoCDKFully then
-							str3 = "Đang kiểm tra quest..."
+							str3 = "Checking quest..."
 						elseif _G.AutoYamaCDK then
-							str3 = "Đang kiểm tra quest..."
+							str3 = "Checking quest..."
 						elseif _G.AutoTushitaCDK then
-							str3 = "Đang kiểm tra quest..."
+							str3 = "Checking quest..."
 						else
-							str3 = "Đã tắt cả ba chế độ CDK."
+							str3 = "All three CDK modes have been disabled."
 						end
 
 						fn11(arg2, str3)
@@ -107495,7 +107495,7 @@ setreadonly(gg, true)
 
 				local toggle4, v30 = fn10(324398997, "Toggle", {
 					Text = "Auto CDK Fully",
-					Description = "Tự lấy CDK khi có 2 kiếm đủ 350 mastery",
+					Description = "Automatically obtain CDK when both swords reach 350 mastery",
 					Default = false,
 					Flag = "AutoCDKFully",
 					FarmFlags = { "AutoCDKFully", "CDK", "CDK_YM", "CDK_TS" },
@@ -107519,7 +107519,7 @@ setreadonly(gg, true)
 
 				local toggle5, v31 = fn10(324398997, "Toggle", {
 					Text = "Auto Yama CDK",
-					Description = "Tự làm nhiệm vụ Yama cho CDK",
+					Description = "Automatically complete the Yama quest for CDK",
 					Default = false,
 					Flag = "AutoYamaCDK",
 					FarmFlags = { "AutoYamaCDK" },
@@ -107536,7 +107536,7 @@ setreadonly(gg, true)
 
 				local tbl6 = {
 					Text = "Auto Tushita CDK",
-					Description = "Tự làm nhiệm vụ Tushita cho CDK",
+					Description = "Automatically complete the Tushita quest for CDK",
 					Default = false,
 				}
 
@@ -111450,7 +111450,7 @@ setreadonly(gg, true)
 											if GetIn("Cursed Dual Katana") then
 												tbl5.fn74(nil)
 												_G.AutoCDKFully = false
-												fn11(v29, "Đã có Cursed Dual Katana.")
+												fn11(v29, "Cursed Dual Katana already obtained.")
 												tbl5.v339:Set(false)
 												state = 46
 											else
@@ -111471,7 +111471,7 @@ setreadonly(gg, true)
 											end
 										elseif state == 2 then
 											tbl5.fn74(nil)
-											fn11(v29, "Cần có Yama và Tushita.")
+											fn11(v29, "Yama and Tushita are required.")
 											state = 46
 										elseif state == 3 then
 											local v41
@@ -111620,7 +111620,7 @@ setreadonly(gg, true)
 											end
 										elseif state == 13 then
 											tbl5.fn74(nil)
-											fn11(v29, "Cần Yama và Tushita đạt 350 mastery.")
+											fn11(v29, "Yama and Tushita must both reach 350 mastery.")
 											state = 42
 										elseif state == 14 then
 											local v41 = table.pack(commF:InvokeServer("CDKQuest", "OpenDoor"))
@@ -111628,7 +111628,7 @@ setreadonly(gg, true)
 
 											if tostring(table.unpack(v41, 1, v41.n)) ~= "opened" then
 												tbl5.fn74(nil)
-												fn11(v29, "Đang mở cửa CDK...")
+												fn11(v29, "Opening the CDK door...")
 												commF:InvokeServer("CDKQuest", "OpenDoor", true)
 												state = 41
 											else
@@ -111865,9 +111865,9 @@ setreadonly(gg, true)
 										local str6
 
 										if str3 ~= "Good" then
-											str6 = "Đang nhận nhiệm vụ Yama..."
+											str6 = "Accepting the Yama quest..."
 										else
-											str6 = "Đang nhận nhiệm vụ Tushita..."
+											str6 = "Accepting the Tushita quest..."
 										end
 
 										fn11(v29, str6)
@@ -111899,13 +111899,13 @@ setreadonly(gg, true)
 											v40 = v29
 											state = 35
 										else
-											str5 = "CDK: Nhiệm vụ " .. str4
+											str5 = "CDK: Quest " .. str4
 											v39 = fn11
 											v40 = v29
 											state = 35
 										end
 									elseif state == 34 then
-										str5 = "CDK: Nhiệm vụ " .. str4
+										str5 = "CDK: Quest " .. str4
 										v39 = fn11
 										v40 = v29
 										state = 35
@@ -111929,9 +111929,9 @@ setreadonly(gg, true)
 										local str6
 
 										if str3 ~= "Good" then
-											str6 = "Đang nhận nhiệm vụ Yama..."
+											str6 = "Accepting the Yama quest..."
 										else
-											str6 = "Đang nhận nhiệm vụ Tushita..."
+											str6 = "Accepting the Tushita quest..."
 										end
 
 										fn11(v29, str6)
@@ -111945,7 +111945,7 @@ setreadonly(gg, true)
 										state = 40
 									elseif state == 40 then
 										tbl5.fn74("Final")
-										fn11(v29, "CDK: Bệ kiếm / nhiệm vụ cuối")
+										fn11(v29, "CDK: Sword pedestal / final quest")
 										tbl5.fn75(response)
 										state = 41
 									elseif state == 41 then
@@ -111971,11 +111971,11 @@ setreadonly(gg, true)
 							end)
 						then
 							if _G.AutoCDKFully then
-								fn11(v29, "Chưa xử lý được nhiệm vụ CDK.")
+								fn11(v29, "Could not process the CDK quest.")
 							elseif _G.AutoYamaCDK then
-								fn11(v29, "Chưa xử lý được nhiệm vụ CDK.")
+								fn11(v29, "Could not process the CDK quest.")
 							elseif _G.AutoTushitaCDK then
-								fn11(v29, "Chưa xử lý được nhiệm vụ CDK.")
+								fn11(v29, "Could not process the CDK quest.")
 							end
 						end
 					end
@@ -111989,7 +111989,7 @@ setreadonly(gg, true)
 			if World2 then
 				local tbl5 = {}
 				v7:Section("True Triple Katana Sword")
-				tbl5.v342 = v7:AddParagraph({ Title = "Legendary Sword", Text = "Trạng Thái: Đang kiểm tra..." })
+				tbl5.v342 = v7:AddParagraph({ Title = "Legendary Sword", Text = "Status: Checking..." })
 				local v24 = bit32.bor(n13, n8)
 
 				task.spawn(function()
@@ -112001,7 +112001,7 @@ setreadonly(gg, true)
 								if response ~= "Oroshi" then
 									if response ~= "Saishi" then
 										if type(response) ~= "string" then
-											fn11(tbl5.v342, "Chưa tìm thấy Dealer")
+											fn11(tbl5.v342, "Dealer not found")
 											return
 										end
 
@@ -112009,19 +112009,19 @@ setreadonly(gg, true)
 											fn11(tbl5.v342, response)
 											return
 										end
-										fn11(tbl5.v342, "Chưa tìm thấy Dealer")
+										fn11(tbl5.v342, "Dealer not found")
 										return
 									end
 
-									fn11(tbl5.v342, "Đang bán: Saishi")
+									fn11(tbl5.v342, "Selling: Saishi")
 									return
 								end
 
-								fn11(tbl5.v342, "Đang bán: Oroshi")
+								fn11(tbl5.v342, "Selling: Oroshi")
 								return
 							end
 
-							fn11(tbl5.v342, "Đang bán: Shizu")
+							fn11(tbl5.v342, "Selling: Shizu")
 						end)
 					end
 				end)
@@ -112031,7 +112031,7 @@ setreadonly(gg, true)
 				local toggle2, v25 = fn10(324398997, "Toggle", {
 					Text = "Auto Buy Legendary Sword",
 					Default = false,
-					Description = "Tự động mua kiếm huyền thoại",
+					Description = "Automatically buy Legendary Swords",
 					Flag = "AutoBuyLegendary",
 					Callback = function(arg2)
 						AutoBuyLegendary = arg2
@@ -112054,7 +112054,7 @@ setreadonly(gg, true)
 
 				v7:Button({
 					Name = "Buy Legendary Sword",
-					Desc = "Mua kiếm huyền thoại",
+					Desc = "Buy Legendary Swords",
 					Callback = function()
 						replicated.Remotes.CommF_:InvokeServer("LegendarySwordDealer", "2")
 					end,
@@ -112062,7 +112062,7 @@ setreadonly(gg, true)
 
 				v7:Button({
 					Name = "Buy True Triple Katana Sword",
-					Desc = "Mua tam bảo kiếm",
+					Desc = "Buy the three legendary swords",
 					Callback = function()
 						replicated.Remotes.CommF_:InvokeServer("MysteriousMan", "2")
 					end,
@@ -112073,7 +112073,7 @@ setreadonly(gg, true)
 				local toggle3, v26 = fn10(324398997, "Toggle", {
 					FarmFlags = { "Tp_LgS" },
 					Text = "Tween to Legendary Sword Dealer",
-					Description = "Di chuyển đến người bán kiếm",
+					Description = "Move to the sword dealer",
 					Default = false,
 					Flag = "TweenToLegendarySwordDealer",
 					Callback = function(tpLgS)
@@ -112105,7 +112105,7 @@ setreadonly(gg, true)
 
 				local toggle2, v24 = fn10(324398997, "Toggle", {
 					Text = "Auto Dark Blade V2",
-					Description = "Tự động nâng cấp Dark Blade V2",
+					Description = "Automatically upgrade Dark Blade to V2",
 					Default = false,
 					Flag = "AutoDarkBladeV2",
 					FarmFlags = { "AutoDarkBladeV2" },
@@ -112223,7 +112223,7 @@ setreadonly(gg, true)
 				local toggle3, v25 = fn10(324398997, "Toggle", {
 					FarmFlags = { "AutoSaw" },
 					Text = "Auto Saw Sword",
-					Description = "Tự động farm Saw Sword",
+					Description = "Automatically farm Saw Sword",
 					Default = false,
 					Flag = "AutoSawSword",
 					Callback = function(autoSaw)
@@ -112266,7 +112266,7 @@ setreadonly(gg, true)
 				tbl5.Toggle103 = v7.Toggle
 				local tbl6 = { FarmFlags = { "AutoSaber" }, Text = "Auto Saber Sword" }
 				local v26 = bit32.band(v19 - 1321359888, v10)
-				tbl6.Description = "Tự động farm Saber Sword"
+				tbl6.Description = "Automatically farm Saber Sword"
 				tbl6.Default = false
 				tbl6.Flag = "AutoSaberSword"
 
@@ -112519,7 +112519,7 @@ setreadonly(gg, true)
 				local toggle2, v24 = fn10(324398997, "Toggle", {
 					FarmFlags = { "IceBossRen" },
 					Text = "Auto Rengoku Sword",
-					Description = "Tự động farm Rengoku Sword",
+					Description = "Automatically farm Rengoku",
 					Default = false,
 					Flag = "AutoRengokuSword",
 					Callback = function(iceBossRen)
@@ -112565,7 +112565,7 @@ setreadonly(gg, true)
 				local toggle3, v25 = fn10(324398997, "Toggle", {
 					FarmFlags = { "KeysRen" },
 					Text = "Auto Key Rengoku",
-					Description = "Tự động lấy key Rengoku",
+					Description = "Automatically obtain the Rengoku Key",
 					Default = false,
 					Flag = "AutoKeyRengoku",
 					Callback = function(keysRen)
@@ -112686,7 +112686,7 @@ setreadonly(gg, true)
 
 				local tbl6 = {
 					Text = "Dark Blade V3 Partner",
-					Description = "Chọn acc đồng đội. Cả hai acc chọn tên của nhau.",
+					Description = "Select your teammate account. Both accounts must select each other.",
 					Options = fn18(),
 					Default = "",
 					Flag = "DarkBladeV3Partner",
@@ -112716,7 +112716,7 @@ setreadonly(gg, true)
 
 				local toggle4, v28 = fn10(324398997, "Toggle", {
 					Text = "Auto Dark Blade V3",
-					Description = "Tìm Fist, đến Graveyard chờ đồng đội triệu hồi Darkbeard rồi mở skin.",
+					Description = "Find a Fist, go to Graveyard, wait for your teammate to summon Darkbeard, then unlock the skin.",
 					Default = false,
 					Flag = "AutoDarkBladeV3",
 					FarmFlags = { "DarkBladev3" },
@@ -112736,7 +112736,7 @@ setreadonly(gg, true)
 
 				local toggle5, v29 = fn10(324398997, "Toggle", {
 					Text = "Help Dark Blade V3",
-					Description = "Tìm Fist và triệu hồi Darkbeard khi đồng đội đã cầm Fist chờ ở Graveyard.",
+					Description = "Find a Fist and summon Darkbeard when your teammate is waiting at Graveyard with the Fist.",
 					Default = false,
 					Flag = "HelpDarkBladeV3",
 					FarmFlags = { "HelpDarkBladeV3" },
@@ -112908,7 +112908,7 @@ setreadonly(gg, true)
 				local toggle6, v30 = fn10(324398997, "Toggle", {
 					FarmFlags = { "AutoEcBoss" },
 					Text = "Auto Midnight Blade",
-					Description = "Tự động farm Midnight Blade",
+					Description = "Automatically farm Midnight Blade",
 					Default = false,
 					Flag = "AutoMidnightBlade",
 					Callback = function(autoEcBoss)
@@ -112962,7 +112962,7 @@ setreadonly(gg, true)
 				local toggle7, v32 = fn10(324398997, "Toggle", {
 					FarmFlags = { "Auto_Def_DarkCoat" },
 					Text = "Auto Darkbeard",
-					Description = "Tự động farm Darkbeard",
+					Description = "Automatically farm Darkbeard",
 					Default = false,
 					Flag = "AutoDarkbeard",
 					Callback = function(autoDefDarkCoat)
@@ -113043,7 +113043,7 @@ setreadonly(gg, true)
 				local toggle8, v33 = fn10(324398997, "Toggle", {
 					FarmFlags = { "Auto_DonAcces" },
 					Text = "Auto Unlocked Don Swan",
-					Description = "Tự động mở khóa Don Swan",
+					Description = "Automatically unlock Don Swan",
 					Default = false,
 					Flag = "AutoUnlockedDonSwan",
 					Callback = function(autoDonAcces)
@@ -113374,7 +113374,7 @@ setreadonly(gg, true)
 				local toggle9, v34 = fn10(324398997, "Toggle", {
 					FarmFlags = { "Auto_SwanGG" },
 					Text = "Auto Swan Glasses",
-					Description = "Tự động làm nhiệm vụ kính thiên nga",
+					Description = "Automatically complete the Swan Glasses quest",
 					Default = false,
 					Flag = "AutoSwanGlasses",
 					Callback = function(autoSwanGG)
@@ -113429,7 +113429,7 @@ setreadonly(gg, true)
 				local toggle2, v25 = fn10(324398997, "Toggle", {
 					FarmFlags = { "AutoBigmom" },
 					Text = "Auto Bigmom",
-					Description = "Tự động farm Bigmom",
+					Description = "Automatically farm Big Mom",
 					Default = false,
 					Flag = "AutoBigmom",
 					Callback = function(autoBigmom)
@@ -113477,7 +113477,7 @@ setreadonly(gg, true)
 				local toggle3, v26 = fn10(324398997, "Toggle", {
 					FarmFlags = { "Auto_Cavender" },
 					Text = "Auto Canvendish Sword",
-					Description = "Tự động farm Canvendish Sword",
+					Description = "Automatically farm the Cavander Sword",
 					Default = false,
 					Flag = "AutoCanvendishSword",
 					Callback = function(autoCavender)
@@ -113522,7 +113522,7 @@ setreadonly(gg, true)
 				local toggle4, v27 = fn10(324398997, "Toggle", {
 					FarmFlags = { "TwinHook" },
 					Text = "Auto Twin Hooks",
-					Description = "Tự động farm Twin Hooks",
+					Description = "Automatically farm Twin Hooks",
 					Default = false,
 					Flag = "AutoTwinHooks",
 					Callback = function(twinHook)
@@ -113569,7 +113569,7 @@ setreadonly(gg, true)
 				local toggle5, v29 = fn10(324398997, "Toggle", {
 					FarmFlags = { "AutoSerpentBow" },
 					Text = "Auto Serpent Bow",
-					Description = "Tự động farm Serpent Bow",
+					Description = "Automatically farm Serpent Bow",
 					Default = false,
 					Flag = "AutoSerpentBow",
 					Callback = function(autoSerpentBow)
@@ -113621,7 +113621,7 @@ setreadonly(gg, true)
 				local tbl6 = {
 					FarmFlags = { "AutoKilo" },
 					Text = "Auto Lei Accessory",
-					Description = "Tự động farm Lei Accessory",
+					Description = "Automatically farm the Lei accessory",
 					Default = false,
 					Flag = "AutoLeiAccessory",
 				}
@@ -113674,7 +113674,7 @@ setreadonly(gg, true)
 			index.FruitTask = { Skip = {} }
 			v20 = Window:AddTab({ Name = "Fruits / Raid", Icon = "♣" })
 			v20:Section("Fruits / Raiding")
-			t1113.v366 = v20:AddParagraph({ Title = "Check Fruit", Text = "Đang kiểm tra..." })
+			t1113.v366 = v20:AddParagraph({ Title = "Check Fruit", Text = "Checking..." })
 
 			task.spawn(function()
 				while task.wait(1) do
@@ -113759,7 +113759,7 @@ setreadonly(gg, true)
 									state = 7
 								end
 							elseif state == 7 then
-								fn11(t1113.v366, "Không Có Trái")
+								fn11(t1113.v366, "No fruit")
 								return
 							elseif state == 8 then
 								isModel2 = v25.Name:sub(-6) == " Fruit"
@@ -113841,14 +113841,14 @@ setreadonly(gg, true)
 								end
 							elseif state == 15 then
 								if n15 == 0 then
-									fn11(t1113.v366, "Không Có Trái")
+									fn11(t1113.v366, "No fruit")
 									return
 								end
 
 								if flag8 then
 									return
 								else
-									fn11(t1113.v366, "Không Có Trái")
+									fn11(t1113.v366, "No fruit")
 									return
 								end
 							end
@@ -113858,8 +113858,8 @@ setreadonly(gg, true)
 			end)
 
 			v20:Section("Stock Fruits")
-			t1113.v367 = v20:AddParagraph({ Title = "Normal Stock", Text = "Đang tải dữ liệu từ Server..." })
-			t1113.v368 = v20:AddParagraph({ Title = "Mirage Stock", Text = "Đang tải dữ liệu từ Server..." })
+			t1113.v367 = v20:AddParagraph({ Title = "Normal Stock", Text = "Loading data from server..." })
+			t1113.v368 = v20:AddParagraph({ Title = "Mirage Stock", Text = "Loading data from server..." })
 
 			t1113.fn80 = function(arg2)
 				return tostring(arg2):reverse():gsub("%d%d%d", "%1,"):reverse():gsub("^,", "")
@@ -113880,7 +113880,7 @@ setreadonly(gg, true)
 
 				if ok then
 					if type(result) ~= "table" then
-						str3 = "Đang cập nhật / Không có trái nào bán"
+						str3 = "Updating / No fruits are currently in stock"
 					else
 						local v24, v25, v26 = pairs(result)
 						str3 = ""
@@ -113901,7 +113901,7 @@ setreadonly(gg, true)
 									exitTo = 1
 									break
 								else
-									str3 ..= v29.Name .. " | Giá: " .. t1113.fn80(v29.Price) .. "$\n"
+									str3 ..= v29.Name .. " | Price: " .. t1113.fn80(v29.Price) .. "$\n"
 									local v30 = table.pack(v27())
 									if v30[1] then
 										v29 = v30[3]
@@ -113918,13 +113918,13 @@ setreadonly(gg, true)
 						end
 
 						if str3 == "" then
-							str3 = "Đang cập nhật / Không có trái nào bán"
+							str3 = "Updating / No fruits are currently in stock"
 							fn11(arg2, str3)
 							return
 						end
 					end
 				else
-					str3 = "Đang cập nhật / Không có trái nào bán"
+					str3 = "Updating / No fruits are currently in stock"
 					fn11(arg2, str3)
 					return
 				end
@@ -113955,7 +113955,7 @@ setreadonly(gg, true)
 			if t1113.v369 then
 				v20:Button({
 					Name = "Open Fruit Shop",
-					Desc = "Mở cửa hàng bán Trái Ác Quỷ",
+					Desc = "Open the Blox Fruit Shop",
 					Callback = function()
 						if type(identifyexecutor) ~= "function" then
 							local v24 = pcall
@@ -113982,7 +113982,7 @@ setreadonly(gg, true)
 								local tbl5 = { Title = "Fruit Shop" }
 
 								if getgenv().Flags.InterfaceLanguage ~= "English" then
-									tbl5.Text = "Không hỗ trợ mở cửa hàng trái trên Arceus X."
+									tbl5.Text = "Opening the fruit shop is not supported on Arceus X."
 									tbl5.Duration = 5
 									notify(v26, tbl5)
 								else
@@ -114015,7 +114015,7 @@ setreadonly(gg, true)
 
 			v20:Button({
 				Name = "Random Fruits",
-				Desc = "Mua ngẫu nhiên trái ác quỷ",
+				Desc = "Buy a random Blox Fruit",
 				Callback = function()
 					replicated.Modules.Net["RF/GachaNetworkRF"]:InvokeServer({
 						Context = "Purchase",
@@ -114028,7 +114028,7 @@ setreadonly(gg, true)
 
 			local toggle2, v24 = fn10(324398997, "Toggle", {
 				Text = "Auto Buy Random Fruits",
-				Description = "Bay đến NPC rồi mua trái ác quỷ ngẫu nhiên",
+				Description = "Fly to the NPC and buy a random Blox Fruit",
 				Default = false,
 				Flag = "AutoBuyFruitsFlag",
 				Callback = function(autoBuyFruits)
@@ -114111,7 +114111,7 @@ setreadonly(gg, true)
 
 			local toggle3, v26 = fn10(324398997, "Toggle", {
 				Text = "Store Fruits",
-				Description = "Cất trái ác quỷ",
+				Description = "Store Blox Fruits",
 				Default = false,
 				Flag = "AutoStoreFruitFlag",
 				Callback = function(autoStoreFruit)
@@ -114138,7 +114138,7 @@ setreadonly(gg, true)
 			local toggle4, v27 = fn10(324398997, "Toggle", {
 				FarmFlags = { "TweenFruit" },
 				Text = "Auto Tween Fruits",
-				Description = "Tự động di chuyển đến trái ác quỷ",
+				Description = "Automatically move to Blox Fruits",
 				Flag = "autotwfruits",
 				Default = false,
 				Callback = function(tweenFruit)
@@ -114631,7 +114631,7 @@ setreadonly(gg, true)
 		do
 			local toggle, v21 = fn10(324398997, "Toggle", {
 				Text = "Auto Select Dungeon Chip From Using Fruits",
-				Description = "Chọn loại raid từ trái đang dùng",
+				Description = "Choose the raid type based on your equipped fruit",
 				Default = false,
 				Flag = "AutoSelectDungeon",
 				Callback = function(autoSelectDungeon)
@@ -114664,7 +114664,7 @@ setreadonly(gg, true)
 
 		do
 			local button = v20.Button
-			local tbl5 = { Name = "Buy Dungeon Chips [Beli]", Desc = "Mua chip bằng beli" }
+			local tbl5 = { Name = "Buy Dungeon Chips [Beli]", Desc = "Buy a chip with Beli" }
 
 			local function callback()
 				if GetBP("Special Microchip") then
@@ -114696,7 +114696,7 @@ setreadonly(gg, true)
 			local toggle, v21 = fn10(324398997, "Toggle", {
 				FarmFlags = { "Auto_BuyChipFruit" },
 				Text = "Auto Buy Dungeon Chips [Devil Fruit]",
-				Description = "Tự mua chip: raid thường dùng trái ≤1M; Dough/Phoenix dùng trái >1M và <2M.",
+				Description = "Automatically buy chips: use a fruit worth ≤1M for normal raids; use a fruit worth >1M and <2M for Dough/Phoenix.",
 				Default = false,
 				Flag = "AutoBuyChipFruit",
 				Callback = function(autoBuyChipFruit)
@@ -115063,7 +115063,7 @@ setreadonly(gg, true)
 
 			local toggle, v25 = fn10(324398997, "Toggle", {
 				Text = "Account Pick Slot Raid",
-				Description = "Tự đứng vào pad trống",
+				Description = "Automatically stand on an empty pad",
 				Default = false,
 				Flag = "account_pick_slot_raid",
 				Callback = function(accountPickSlotRaid)
@@ -115080,7 +115080,7 @@ setreadonly(gg, true)
 			local toggle, v21 = fn10(324398997, "Toggle", {
 				FarmFlags = { "AutoMultiRaid" },
 				Text = "Auto Multi Raid",
-				Description = "Chờ acc đã chọn ở Raid Summon, sau đó tự raid cùng nhau",
+				Description = "Wait for the selected account at Raid Summon, then raid together automatically",
 				Default = false,
 				Flag = "auto_multi_raid",
 				Callback = function(autoMultiRaid)
@@ -115291,7 +115291,7 @@ setreadonly(gg, true)
 			local toggle, v21 = fn10(324398997, "Toggle", {
 				FarmFlags = { "Auto_StartRaid" },
 				Text = "Auto Start Raid And Raid Full",
-				Description = "Bắt đầu Raid Và Dùng Kill Aura",
+				Description = "Start the Raid and use Kill Aura",
 				Default = false,
 				Flag = "AutoStartRaid",
 				Callback = function(autoStartRaid)
@@ -123019,7 +123019,7 @@ setreadonly(gg, true)
 		do
 			local toggle, v21 = fn10(324398997, "Toggle", {
 				Text = "Auto Awakening",
-				Description = "Tự động thức tỉnh ( sau khi raid)",
+				Description = "Automatically awaken after the raid",
 				Default = false,
 				Flag = "AutoAwakening",
 				Callback = function(autoAwakener)
@@ -126174,7 +126174,7 @@ setreadonly(gg, true)
 		end
 
 		lair2.Retreat = function()
-			lair2.Say("Máu thấp, lùi ra chờ hồi")
+			lair2.Say("Low health. Move back and wait to recover.")
 			local now = os.clock()
 			local n17 = #lair2.Crumbs
 			local n18, v22
@@ -127098,7 +127098,7 @@ setreadonly(gg, true)
 				if type(arg2) ~= "string" then
 					return
 				end
-				lair2.Say("Lấy relic trong rương")
+				lair2.Say("Collect the relic from the chest")
 				local ok, result = pcall(rfRelicLoot.InvokeServer, rfRelicLoot, { Action = "Open", Chest = arg2 })
 
 				if not (ok and type(result) == "table" and result.Relics) then
@@ -127879,7 +127879,7 @@ setreadonly(gg, true)
 								state = 13
 								continue
 							end
-							lair2.Say("Tới rương relic")
+							lair2.Say("Go to the relic chest")
 							local walk = lair2.Walk
 
 							local function fn18()
@@ -127968,7 +127968,7 @@ setreadonly(gg, true)
 									state = 17
 									continue
 								end
-								lair2.Say("Mang chìa tới cửa boss")
+								lair2.Say("Bring the key to the boss door")
 								local walk = lair2.Walk
 								local position = state2.door.Position
 
@@ -128069,7 +128069,7 @@ setreadonly(gg, true)
 						tbl6.z = math.floor(n21 / #lair2.Known.R1.cells)
 						tbl6.s = lair2.Known.R1
 						local v51 = mid(v23, tbl6)
-						lair2.Say("Đủ chìa, về cửa boss")
+						lair2.Say("Keys collected. Return to the boss door.")
 						if not ((v51 - v22.Position).Magnitude > 40) then
 							lair2.Rest(0.4)
 							return
@@ -128109,7 +128109,7 @@ setreadonly(gg, true)
 							end
 
 							local position = parent:GetPivot().Position
-							lair2.Say("Nhặt chìa")
+							lair2.Say("Collect key")
 							table.insert(
 								lair2.Log,
 								"  chia o " .. tostring(position) .. " " .. v51:GetFullName():sub(-60)
@@ -128363,7 +128363,7 @@ setreadonly(gg, true)
 						v39 = lair2.Sweep(v23, v22)
 
 						if not v39 then
-							lair2.Say("Chờ quái")
+							lair2.Say("Waiting for enemies")
 							lair2.Rest(0.5)
 							return
 						end
@@ -128495,10 +128495,10 @@ setreadonly(gg, true)
 					roomDone[id] = true
 					return
 				elseif state == 39 then
-					lair2.Say("Chờ boss")
+					lair2.Say("Waiting for boss")
 
 					if state2.gate then
-						lair2.Say("Tới bệ gọi boss")
+						lair2.Say("Go to the boss summoning platform")
 						if not ((v22.Position - state2.gate.at.Position).Magnitude > 9) then
 							state = 45
 							continue
@@ -128557,7 +128557,7 @@ setreadonly(gg, true)
 						state = 44
 						continue
 					end
-					lair2.Say("Bay tới chỗ boss")
+					lair2.Say("Fly to the boss")
 					local walk = lair2.Walk
 
 					local function fn18()
@@ -128583,7 +128583,7 @@ setreadonly(gg, true)
 					lair2.Rest(0.4)
 					return
 				elseif state == 46 then
-					lair2.Say("Ra cổng thoát")
+					lair2.Say("Go to the exit gate")
 					if type(lair2.Gate) ~= "table" then
 						state = 47
 						continue
@@ -128978,7 +128978,7 @@ setreadonly(gg, true)
 					if lair3.StandUp() then
 						return true
 					end
-					lair3.Say("Máu thấp, bay lên cao chờ hồi")
+					lair3.Say("Low health. Fly higher and wait to recover.")
 					v28 = lair3
 					local healAt = lair3.HealAt
 
@@ -129075,7 +129075,7 @@ setreadonly(gg, true)
 					if lair3.StandUp() then
 						return true
 					end
-					lair3.Say("Máu thấp, bay lên cao chờ hồi")
+					lair3.Say("Low health. Fly higher and wait to recover.")
 					v28 = lair3
 					vector_4 = lair3.HealAt
 
@@ -129290,7 +129290,7 @@ setreadonly(gg, true)
 				local v26 = CheckBoat()
 
 				if not v26 and lair3.Boat and lair3.Boat.Parent then
-					lair3.Say("Bay về thuyền")
+					lair3.Say("Fly back to the boat")
 					_tp(lair3.Boat:GetPivot() * CFrame.new(0, 60, 0))
 					return
 				end
@@ -129302,7 +129302,7 @@ setreadonly(gg, true)
 						lair3.Cruise(v26)
 						return
 					end
-					lair3.Say("Lên thuyền")
+					lair3.Say("Board the boat")
 					t1113.Board(v26)
 					return
 				end
@@ -129310,7 +129310,7 @@ setreadonly(gg, true)
 				if tick() - (lair3.BoughtAt or 0) < 6 then
 					return
 				end
-				lair3.Say("Mua thuyền đi tìm hang")
+				lair3.Say("Buy a boat to search for the lair")
 				local value = plr.Data.Beli.Value
 				TryBuySelectedBoat()
 				task.wait(0.3)
@@ -129321,7 +129321,7 @@ setreadonly(gg, true)
 			end
 
 			lair3.Cruise = function(arg2)
-				lair3.Say("Lái thuyền tìm hang ở Danger 6")
+				lair3.Say("Pilot the boat to search for a lair at Danger 6")
 				lair3.SailAt = lair3.SailAt or 1
 				local fleeTo = lair3.SailSpots[lair3.SailAt]
 
@@ -129335,7 +129335,7 @@ setreadonly(gg, true)
 				if not (#v26 > 0) then
 					lair3.FleeTo = nil
 				else
-					lair3.Say("Lái né quái biển")
+					lair3.Say("Steer to avoid sea monsters")
 					local position, unit, v27, n16, n17, n18, n19, v28, exitTo, n20, sin, vector_3, n21, v29, v30, n22
 					local n23, v31, v32, vector_4, now
 
@@ -129643,7 +129643,7 @@ setreadonly(gg, true)
 								v34.HelmAt = now
 
 								if not host then
-									lair3.Say("Chưa có thuyền nào để đi nhờ")
+									lair3.Say("No boat is available to ride")
 									lair3.StandUp()
 									task.wait(0.5)
 									return
@@ -129741,7 +129741,7 @@ setreadonly(gg, true)
 							v34.HelmAt = now
 
 							if not host then
-								lair3.Say("Chưa có thuyền nào để đi nhờ")
+								lair3.Say("No boat is available to ride")
 								lair3.StandUp()
 								task.wait(0.5)
 								return
@@ -129839,7 +129839,7 @@ setreadonly(gg, true)
 						v34.HelmAt = now
 
 						if not host then
-							lair3.Say("Chưa có thuyền nào để đi nhờ")
+							lair3.Say("No boat is available to ride")
 							lair3.StandUp()
 							task.wait(0.5)
 							return
@@ -129872,7 +129872,7 @@ setreadonly(gg, true)
 								return
 							end
 
-							lair3.Say("Lên lái thuyền giúp bạn")
+							lair3.Say("Take the helm to help your teammate")
 							t1113.Board(host)
 							return
 						end
@@ -129883,7 +129883,7 @@ setreadonly(gg, true)
 					end
 
 					if plr.Character:HasTag("ServerSeated") then
-						lair3.Say("Ngồi nhờ thuyền chờ đảo hang")
+						lair3.Say("Ride along and wait for the lair island")
 						task.wait(0.2)
 						return
 					end
@@ -129949,7 +129949,7 @@ setreadonly(gg, true)
 					end
 
 					if v38 then
-						lair3.Say("Bay tới thuyền đi nhờ")
+						lair3.Say("Fly to a boat to ride")
 
 						if v37 < 25 then
 							v27:UnequipTools()
@@ -129959,7 +129959,7 @@ setreadonly(gg, true)
 						return
 					end
 
-					lair3.Say("Thuyền hết ghế, bay theo thuyền")
+					lair3.Say("The boat is full. Following it by flight.")
 					_tp(host:GetPivot() * CFrame.new(0, 45, 0))
 					return
 				end
@@ -130047,7 +130047,7 @@ setreadonly(gg, true)
 						local threshold = v27:FindFirstChild("Threshold")
 
 						if attribute == "Open" and threshold then
-							lair3.Say("Vào hang")
+							lair3.Say("Enter the lair")
 							local n16
 
 							if not (os.clock() % 1.2 < 0.6) then
@@ -130074,7 +130074,7 @@ setreadonly(gg, true)
 						end
 
 						if attribute ~= "Challenge" then
-							lair3.Say("Chờ cửa hang mở")
+							lair3.Say("Wait for the lair door to open")
 							if not threshold then
 								return
 							end
@@ -130089,7 +130089,7 @@ setreadonly(gg, true)
 							local Doppelganger = lair3.Nearby("Doppelganger", darkMirror:GetPivot().Position, 700)
 
 							if Doppelganger then
-								lair3.Say("Đánh bản sao ở Gương Đen")
+								lair3.Say("Fight the copy at the Black Mirror")
 								index.Kill(Doppelganger, true)
 								BringEnemy()
 								return
@@ -130098,7 +130098,7 @@ setreadonly(gg, true)
 							local proximityPrompt = darkMirror:FindFirstChildWhichIsA("ProximityPrompt", true)
 
 							if proximityPrompt then
-								lair3.Say("Gọi bản sao ở Gương Đen")
+								lair3.Say("Summon the copy at the Black Mirror")
 								local parent = proximityPrompt.Parent
 								local worldPosition
 
@@ -130132,18 +130132,18 @@ setreadonly(gg, true)
 							return
 						end
 
-						lair3.Say(tostring(v27:GetAttribute("CaveGateLock") or "Chờ mở cửa hang"))
+						lair3.Say(tostring(v27:GetAttribute("CaveGateLock") or "Waiting for the lair door to open"))
 						return
 					end
 
-					lair3.Say("Server này chưa có đảo hang boss")
+					lair3.Say("This server has no boss lair island")
 					return false
 				end
 			end
 		end
 
 		v20:Section("Lair - Hang Boss")
-		t1113.LairStatus = v20:AddParagraph({ Title = "Lair Status", Text = "Đang tắt" })
+		t1113.LairStatus = v20:AddParagraph({ Title = "Lair Status", Text = "Disabled" })
 		index.Lair.Toggle = v20.Toggle
 
 		do
@@ -130152,7 +130152,7 @@ setreadonly(gg, true)
 			local toggle, v23 = fn10(324398997, "Toggle", {
 				FarmFlags = { "AutoLair" },
 				Text = "Auto Lair",
-				Description = "Tự tới đảo hang boss, mở cửa, gom chìa và đánh boss",
+				Description = "Automatically travel to the boss lair, open the door, collect keys, and fight the boss",
 				Default = false,
 				Flag = "AutoLair",
 				Callback = function(autoLair)
@@ -130173,7 +130173,7 @@ setreadonly(gg, true)
 			v23 = bit32.band(v22, n13)
 			tbl5.Text = "Hop Find Lair"
 			tbl5.Description =
-				"Server không có hang mở được thì tự đổi server để tìm (cần bật Auto Lair)"
+				"Automatically switch servers if no accessible lair is available (requires Auto Lair)"
 			tbl5.Default = false
 			tbl5.Flag = "AutoLairHop"
 
@@ -130198,7 +130198,7 @@ setreadonly(gg, true)
 
 			local toggle, v24 = fn10(324398997, "Toggle", {
 				Text = "Sail Find Lair",
-				Description = "Lái thuyền ở Danger 6 chờ đảo hang hiện ra, tự mua thuyền đã chọn (tốn Beli)",
+				Description = "Sail around Danger 6 until the lair island appears. Automatically buy the selected boat (costs Beli).",
 				Default = false,
 				Flag = "AutoLairSail",
 				Callback = function(autoLairSail)
@@ -130217,7 +130217,7 @@ setreadonly(gg, true)
 
 			local toggle, v24 = fn10(324398997, "Toggle", {
 				Text = "Ride Friend Boat",
-				Description = "Đi nhờ thuyền người khác để tìm đảo hang, ghế lái trống thì tự lái, không mua thuyền (cần bật Auto Lair)",
+				Description = "Ride another player's boat to find the lair island. Take the helm if it is free; do not buy a boat (Auto Lair must be enabled).",
 				Default = false,
 				Flag = "AutoLairRide",
 				Callback = function(autoLairRide)
@@ -130280,7 +130280,7 @@ setreadonly(gg, true)
 										lair4.Outside()
 										return
 									end
-									lair4.Say("Chờ việc ưu tiên hơn xong")
+									lair4.Say("Waiting for a higher-priority task to finish")
 									return
 								end
 
@@ -130297,7 +130297,7 @@ setreadonly(gg, true)
 
 										if now then
 											now = v29
-											lair4.Say("Server này chưa có hang mở được")
+											lair4.Say("There is no accessible lair in this server")
 
 											if not _G.AutoLairHop then
 												task.wait(0.5)
@@ -130312,7 +130312,7 @@ setreadonly(gg, true)
 												if getgenv().KasumiLairStop ~= jobId then
 													str3 = t1113.HopHold()
 												else
-													str3 = "Đã dừng dò, bật lại Hop Find Lair để dò tiếp"
+													str3 = "Search stopped. Enable Hop Find Lair to continue."
 												end
 
 												say = lair4.Say
@@ -130320,7 +130320,7 @@ setreadonly(gg, true)
 												if str3 then
 													say(str3)
 												else
-													say("Đang đổi server để tìm hang")
+													say("Switching servers to find a lair")
 													v30 = pcall
 
 													fn19 = function()
@@ -130340,7 +130340,7 @@ setreadonly(gg, true)
 											end
 										else
 											now = os.clock()
-											lair4.Say("Server này chưa có hang mở được")
+											lair4.Say("There is no accessible lair in this server")
 
 											if not _G.AutoLairHop then
 												task.wait(0.5)
@@ -130356,7 +130356,7 @@ setreadonly(gg, true)
 												if getgenv().KasumiLairStop ~= jobId then
 													str3 = t1113.HopHold()
 												else
-													str3 = "Đã dừng dò, bật lại Hop Find Lair để dò tiếp"
+													str3 = "Search stopped. Enable Hop Find Lair to continue."
 												end
 
 												say = lair4.Say
@@ -130364,7 +130364,7 @@ setreadonly(gg, true)
 												if str3 then
 													say(str3)
 												else
-													say("Đang đổi server để tìm hang")
+													say("Switching servers to find a lair")
 													v30 = pcall
 
 													fn19 = function()
@@ -130401,7 +130401,7 @@ setreadonly(gg, true)
 									return
 								end
 
-								lair4.Say("Chờ việc ưu tiên hơn xong")
+								lair4.Say("Waiting for a higher-priority task to finish")
 							end
 
 							local v28, v29 = v27(fn18)
@@ -130418,13 +130418,13 @@ setreadonly(gg, true)
 							end
 						else
 							index.Priority.Claim("Lair", nil)
-							text = "Hang boss chỉ có ở Sea 3"
+							text = "Boss lairs are only available in Sea 3"
 							if text == v26 then
 								continue
 							end
 						end
 					else
-						text = "Đang tắt"
+						text = "Disabled"
 
 						if index.Priority.Demand.Lair then
 							index.Priority.Claim("Lair", nil)
@@ -130445,7 +130445,7 @@ setreadonly(gg, true)
 
 			v20:Button({
 				Name = "Teleport To Dungeons",
-				Desc = "Vào Dungeons Map",
+				Desc = "Enter the Dungeons map",
 				Callback = function()
 					pcall(function()
 						game:GetService("ReplicatedStorage")
@@ -130553,7 +130553,7 @@ setreadonly(gg, true)
 
 			local toggle, v29 = fn10(324398997, "Toggle", {
 				Text = "Account Start Dungeon",
-				Description = "Tự vào pad trống, chọn độ khó và mở Dungeon",
+				Description = "Automatically enter an empty pad, select the difficulty, and open the Dungeon",
 				Default = false,
 				Flag = "DungeonAccountStart",
 				Callback = function(dungeonAccountStart)
@@ -130568,7 +130568,7 @@ setreadonly(gg, true)
 			local toggle2, v30 = fn10(324398997, "Toggle", {
 				FarmFlags = { "DungeonAutoJoin" },
 				Text = "Auto Join Dungeon",
-				Description = "Tự vào pad của tài khoản đã chọn",
+				Description = "Automatically enter the selected account's pad",
 				Default = false,
 				Flag = "DungeonAutoJoin",
 				Callback = function(dungeonAutoJoin)
@@ -130881,8 +130881,8 @@ setreadonly(gg, true)
 
 		do
 			local dropdown, v25 = fn10(324398997, "Dropdown", {
-				Text = "Chọn thẻ",
-				Description = "Chọn các thẻ muốn nhặt tự động",
+				Text = "Select Card",
+				Description = "Select the cards to collect automatically",
 				Options = t1113.v396,
 				MultiSelect = true,
 				Default = {},
@@ -131098,8 +131098,8 @@ setreadonly(gg, true)
 			local n19 = v24 // n16
 
 			local toggle, v26 = fn10(324398997, "Toggle", {
-				Text = "Tự động nhặt thẻ",
-				Description = "Ưu tiên thẻ đã chọn, không có thì chọn ngẫu nhiên một thẻ hợp lệ",
+				Text = "Automatically collect cards",
+				Description = "Prioritize selected cards; if none are available, choose a random valid card",
 				Default = false,
 				Flag = "AutoPickDungeonCards",
 				Callback = function(arg2)
@@ -131143,7 +131143,7 @@ setreadonly(gg, true)
 			local toggle2, v27 = fn10(324398997, "Toggle", {
 				FarmFlags = { "AutoFarmraidnew" },
 				Text = "Auto Raid Dungeon",
-				Description = "Tự Động Farm + Qua Cửa",
+				Description = "Auto Farm + Clear Rooms",
 				Default = false,
 				Flag = "raidnew",
 				Callback = function(autoFarmraidnew)
@@ -131484,7 +131484,7 @@ setreadonly(gg, true)
 
 			v29:Button({
 				Name = "Teleport to Sea 1",
-				Desc = "Về Sea 1",
+				Desc = "Return to Sea 1",
 				Callback = function()
 					replicated.Remotes.CommF_:InvokeServer("TravelMain")
 				end,
@@ -131492,7 +131492,7 @@ setreadonly(gg, true)
 
 			v29:Button({
 				Name = "Teleport to Sea 2",
-				Desc = "Về Sea 2",
+				Desc = "Return to Sea 2",
 				Callback = function()
 					replicated.Remotes.CommF_:InvokeServer("TravelDressrosa")
 				end,
@@ -131500,7 +131500,7 @@ setreadonly(gg, true)
 
 			v29:Button({
 				Name = "Teleport to Sea 3",
-				Desc = "Về Sea 3",
+				Desc = "Return to Sea 3",
 				Callback = function()
 					replicated.Remotes.CommF_:InvokeServer("TravelZou")
 				end,
@@ -131597,7 +131597,7 @@ setreadonly(gg, true)
 			local toggle, v26 = fn10(324398997, "Toggle", {
 				FarmFlags = { "Teleport" },
 				Text = "Auto Travel",
-				Description = "Tự động di chuyển đến đảo đã chọn",
+				Description = "Automatically travel to the selected island",
 				Default = false,
 				Flag = "AutoTravel",
 				Callback = function(teleport)
@@ -131630,7 +131630,7 @@ setreadonly(gg, true)
 		do
 			local slider, v26 = fn10(324398997, "Slider", {
 				Text = "Stats Value",
-				Description = "Chọn số điểm cần cộng cho kỹ năng",
+				Description = "Choose how many stat points to assign",
 				Default = 1,
 				Min = 0,
 				Max = 1000,
@@ -131650,7 +131650,7 @@ setreadonly(gg, true)
 		do
 			local tbl5 = {
 				Text = "Auto Melee",
-				Description = "Tự động cộng điểm cận chiến theo số điểm đã chọn.",
+				Description = "Automatically assign the selected number of points to Melee.",
 			}
 			v26 = bit32.bxor(n18, 4294967295)
 			tbl5.Default = false
@@ -131682,7 +131682,7 @@ setreadonly(gg, true)
 		do
 			local tbl5 = {
 				Text = "Auto Swords",
-				Description = "Tự động cộng điểm kiếm theo số điểm đã chọn.",
+				Description = "Automatically assign the selected number of points to Sword.",
 				Default = false,
 				Flag = "AutoSwords",
 			}
@@ -131715,7 +131715,7 @@ setreadonly(gg, true)
 		do
 			local toggle, v27 = fn10(324398997, "Toggle", {
 				Text = "Auto Gun",
-				Description = "Tự động cộng điểm súng theo số điểm đã chọn.",
+				Description = "Automatically assign the selected number of points to Gun.",
 				Default = false,
 				Flag = "AutoGun",
 				Callback = function(autoGun)
@@ -131759,7 +131759,7 @@ setreadonly(gg, true)
 					v13 * v17 + bit32.lshift(bit32.band(v13 * bit32.rshift(v12, 16) + v14 * v17, 65535), 16),
 					4294967295
 				)
-				tbl3.Description = "Tự động cộng điểm Trái Ác Quỷ theo số điểm đã chọn."
+				tbl3.Description = "Automatically assign the selected number of points to Blox Fruit."
 				tbl3.Default = false
 				tbl3.Flag = "AutoBloxFruit"
 
@@ -131786,7 +131786,7 @@ setreadonly(gg, true)
 
 				local toggle2, v19 = fn10(324398997, "Toggle", {
 					Text = "Auto Defense",
-					Description = "Tự động cộng điểm phòng thủ theo số điểm đã chọn.",
+					Description = "Automatically assign the selected number of points to Defense.",
 					Default = false,
 					Flag = "AutoDefense",
 					Callback = function(autoDefense)
@@ -131828,7 +131828,7 @@ setreadonly(gg, true)
 					toggle, v18 = fn10(324398997, "Toggle", {
 						FarmFlags = { "AutoCyborg" },
 						Text = "Auto Cyborg V1",
-						Description = "Tự động Lấy Tộc Người Máy V1",
+						Description = "Automatically obtain Cyborg V1",
 						Default = false,
 						Flag = "auto_cyborg",
 						Callback = function(autoCyborg)
@@ -131852,7 +131852,7 @@ setreadonly(gg, true)
 					tbl8 = {
 						FarmFlags = { "AutoGhoul", "AutoEctoplasm" },
 						Text = "Auto Ghoul V1",
-						Description = "Tự động lấy tộc Ghoul",
+						Description = "Automatically obtain the Ghoul race",
 						Default = false,
 						Flag = "auto_ghoul_v1",
 					}
@@ -131958,7 +131958,7 @@ setreadonly(gg, true)
 					toggle3, v20 = fn10(324398997, "Toggle", {
 						FarmFlags = { "Auto_RaceV3", "AutoFarmChest", "SeaBeast1", "SailBoats" },
 						Text = "Auto Upgrade Race V3",
-						Description = "Tự động nâng cấp tộc lên V2 & V3",
+						Description = "Automatically upgrade the race to V2 and V3",
 						Default = false,
 						Flag = "AutoUpgradeRaceV3",
 						Callback = function(autoRaceV3)
@@ -132006,9 +132006,9 @@ setreadonly(gg, true)
 							tbl16["http://www.roblox.com/asset/?id=9709143733"] = "50%"
 							tbl16["http://www.roblox.com/asset/?id=9709149052"] = "75%"
 							tbl16["http://www.roblox.com/asset/?id=9709149431"] = "100%"
-							tbl16["http://www.roblox.com/asset/?id=9709149680"] = "75% (Trăng Tàn)"
-							tbl16["http://www.roblox.com/asset/?id=9709150086"] = "50% (Trăng Tàn)"
-							tbl16["http://www.roblox.com/asset/?id=9709150401"] = "25% (Trăng Tàn)"
+							tbl16["http://www.roblox.com/asset/?id=9709149680"] = "75% (Waning Moon)"
+							tbl16["http://www.roblox.com/asset/?id=9709150086"] = "50% (Waning Moon)"
+							tbl16["http://www.roblox.com/asset/?id=9709150401"] = "25% (Waning Moon)"
 
 							while task.wait(0.5) do
 								local v57 = Getmoon()
@@ -132181,7 +132181,7 @@ setreadonly(gg, true)
 						toggle4, v21 = fn10(324398997, "Toggle", {
 							FarmFlags = { "FindMirage" },
 							Text = "Auto Find Mirage Island",
-							Description = "Tự động tìm đảo bí ẩn",
+							Description = "Automatically find the mysterious island",
 							Default = false,
 							Flag = "AutoFindMirageIsland",
 							Callback = function(findMirage)
@@ -132288,7 +132288,7 @@ setreadonly(gg, true)
 						toggle5, v22 = fn10(324398997, "Toggle", {
 							FarmFlags = { "HighestMirage" },
 							Text = "Auto Tween To Highest Point",
-							Description = "Teleport đến chỗ cao nhất trên đảo",
+							Description = "Teleport to the highest point on the island",
 							Default = false,
 							Flag = "AutoTweenHighestPoint",
 							Callback = function(highestMirage)
@@ -132321,7 +132321,7 @@ setreadonly(gg, true)
 						toggle6, v23 = fn10(324398997, "Toggle", {
 							FarmFlags = { "TPGEAR" },
 							Text = "Auto Collect Gear",
-							Description = "Nhặt gear xanh trên đảo",
+							Description = "Collect the blue gear on the island",
 							Default = false,
 							Flag = "AutoCollectGear",
 							Callback = function(tpgear)
@@ -132379,7 +132379,7 @@ setreadonly(gg, true)
 
 						toggle7, v24 = fn10(324398997, "Toggle", {
 							Text = "Change Transparency Can See",
-							Description = "Thay đổi độ trong suốt của đảo để có thể nhìn thấy mọi thứ dễ dàng hơn",
+							Description = "Change island transparency to make everything easier to see",
 							Default = false,
 							Flag = "ChangeTransparencyCanSee",
 							Callback = function(can)
@@ -132446,7 +132446,7 @@ setreadonly(gg, true)
 						tbl10 = {
 							FarmFlags = { "Addealer" },
 							Text = "Auto Tween Advanced Fruit Dealer",
-							Description = "Tự động dịch chuyển đến NPC Advanced Fruit Dealer",
+							Description = "Automatically teleport to the Advanced Fruit Dealer NPC",
 							Default = false,
 							Flag = "AutoTweenAdvancedFruitDealer",
 							Callback = function(addealer)
@@ -132488,7 +132488,7 @@ setreadonly(gg, true)
 						toggle9, v26 = fn10(324398997, "Toggle", {
 							FarmFlags = { "FarmChestM" },
 							Text = "Auto Collect Mirage Chest",
-							Description = "Tự động nhặt kho báu trên đảo Mirage",
+							Description = "Automatically collect treasure on Mirage Island",
 							Default = false,
 							Flag = "AutoCollectMirageChest",
 							Callback = function(farmChestM)
@@ -132634,7 +132634,7 @@ setreadonly(gg, true)
 
 						toggle10, v27 = fn10(324398997, "Toggle", {
 							Text = "Auto Look At Moon",
-							Description = "Nhìn vào Trăng và bật tộc V3",
+							Description = "Look at the moon and activate Race V3",
 							Default = false,
 							Flag = "AutoLookAtMoon",
 							Callback = function(arg2)
@@ -132820,7 +132820,7 @@ setreadonly(gg, true)
 							end
 						end)
 
-						tbl9.v439 = v17:AddParagraph({ Title = "Pull Lever Status", Text = "Đang kiểm tra..." })
+						tbl9.v439 = v17:AddParagraph({ Title = "Pull Lever Status", Text = "Checking..." })
 
 						task.spawn(function()
 							local ok, result = pcall(function()
@@ -132833,14 +132833,14 @@ setreadonly(gg, true)
 
 							if ok then
 								if result ~= true then
-									fn11(tbl9.v439, "🔴 Chưa gạt cần")
+									fn11(tbl9.v439, "🔴 Lever not pulled")
 									return
 								end
-								fn11(tbl9.v439, "🟢 Đã gạt cần")
+								fn11(tbl9.v439, "🟢 Lever pulled")
 								return
 							end
 
-							fn11(tbl9.v439, "🔴 Chưa gạt cần")
+							fn11(tbl9.v439, "🔴 Lever not pulled")
 						end)
 
 						tbl9.Toggle146 = v17.Toggle
@@ -132848,7 +132848,7 @@ setreadonly(gg, true)
 						toggle11, v28 = fn10(324398997, "Toggle", {
 							FarmFlags = { "Lver" },
 							Text = "Auto Pull Lever (Fully)",
-							Description = "Tự động gạt cần",
+							Description = "Automatically pull the lever",
 							Default = false,
 							Flag = "AutoPullLever",
 							Callback = function(lver)
@@ -133219,7 +133219,7 @@ setreadonly(gg, true)
 													v60 = fn9
 													str4 = ""
 													str5 = ""
-													tbl16.Text = v60("Thiếu: " .. str3 .. str4 .. str5)
+													tbl16.Text = v60("Missing: " .. str3 .. str4 .. str5)
 													tbl16.Duration = 5
 													notify(v59, tbl16)
 													_G.Lver = false
@@ -133230,7 +133230,7 @@ setreadonly(gg, true)
 													v60 = fn9
 													str4 = ", "
 													str5 = "Valkyrie Helm"
-													tbl16.Text = v60("Thiếu: " .. str3 .. str4 .. str5)
+													tbl16.Text = v60("Missing: " .. str3 .. str4 .. str5)
 													tbl16.Duration = 5
 													notify(v59, tbl16)
 													_G.Lver = false
@@ -133239,7 +133239,7 @@ setreadonly(gg, true)
 												end
 											end
 
-											tbl16.Text = v60("Thiếu: " .. str3 .. str4 .. str5)
+											tbl16.Text = v60("Missing: " .. str3 .. str4 .. str5)
 											tbl16.Duration = 5
 											notify(v59, tbl16)
 											_G.Lver = false
@@ -133263,7 +133263,7 @@ setreadonly(gg, true)
 
 						dropdown, v29 = fn10(324398997, "Dropdown", {
 							Text = "Train V4 Method",
-							Description = "Chọn Bone để farm quái, Help để đứng yên luyện với acc hỗ trợ.",
+							Description = "Choose Bone to farm enemies, or Help to stay still and train with the support account.",
 							Options = { "Bone", "Help" },
 							Default = "Bone",
 							Flag = "TrainV4Method",
@@ -133298,7 +133298,7 @@ setreadonly(gg, true)
 
 						tbl11 = {
 							Text = "Choose Main Account V4",
-							Description = "Chọn tài khoản main cần hỗ trợ luyện V4.",
+							Description = "Select the main account to assist with V4 training.",
 							Options = fn15(),
 							Default = "",
 							Flag = "TrainV4MainPlayer",
@@ -133328,7 +133328,7 @@ setreadonly(gg, true)
 						toggle12, v31 = fn10(324398997, "Toggle", {
 							FarmFlags = { "HelpTrainV4" },
 							Text = "Help Train V4",
-							Description = "Tự bật PvP và bay theo sau main.",
+							Description = "Automatically enable PvP and follow the main account.",
 							Default = false,
 							Flag = "HelpTrainV4",
 							Callback = function(helpTrainV4)
@@ -133394,7 +133394,7 @@ setreadonly(gg, true)
 						toggle13, v32 = fn10(324398997, "Toggle", {
 							FarmFlags = { "AcientOne" },
 							Text = "Auto Train V4",
-							Description = "Cày Train Up Tộc V4",
+							Description = "Train and upgrade Race V4",
 							Default = false,
 							Flag = "AutoTrainV4",
 							Callback = function(acientOne)
@@ -133503,7 +133503,7 @@ setreadonly(gg, true)
 
 						toggle14, v35 = fn10(324398997, "Toggle", {
 							Text = "Auto Choose V4 Gears",
-							Description = "Tự chọn gear V4",
+							Description = "Automatically select V4 gear",
 							Default = false,
 							Flag = "AutoChooseV4Gear",
 							Callback = function(autoChooseV4Gear)
@@ -133761,7 +133761,7 @@ setreadonly(gg, true)
 
 						toggle15, v36 = fn10(324398997, "Toggle", {
 							Text = "Auto Buy Gear",
-							Description = "Tự mua gear V4 khi đủ điều kiện",
+							Description = "Automatically buy V4 gear when eligible",
 							Default = false,
 							Flag = "AutoBuyV4Gear",
 							Callback = function(autoBuyV4Gear)
@@ -133800,7 +133800,7 @@ setreadonly(gg, true)
 						toggle16, v37 = fn10(324398997, "Toggle", {
 							FarmFlags = { "TpAncientOne" },
 							Text = "Teleport to Ancient One",
-							Description = "Bay đến chỗ mua gear",
+							Description = "Fly to the gear purchase location",
 							Default = false,
 							Flag = "AutoTpAncientOne",
 							Callback = function(tpAncientOne)
@@ -133815,7 +133815,7 @@ setreadonly(gg, true)
 						tbl12 = {
 							FarmFlags = { "TpAncientClock" },
 							Text = "Teleport to Ancient Clock",
-							Description = "Bay lên đồng hồ",
+							Description = "Fly up to the clock",
 							Default = false,
 							Flag = "AutoTpAncientClock",
 							Callback = function(tpAncientClock)
@@ -133992,7 +133992,7 @@ setreadonly(gg, true)
 
 							toggle18, v47 = fn10(324398997, "Toggle", {
 								Text = "Enable Auto V3",
-								Description = "Tự động bật V3 khi người khác bật",
+								Description = "Automatically activate V3 when another player activates it",
 								Default = false,
 								Flag = "AutoV3Target_Toggle",
 								Callback = fn18,
@@ -134094,7 +134094,7 @@ setreadonly(gg, true)
 							toggle19, v48 = fn10(324398997, "Toggle", {
 								FarmFlags = { "AutoTrialRace" },
 								Text = "Auto Complete Trial Race",
-								Description = "Tự động đến cửa tộc và hoàn thành thử thách up tộc",
+								Description = "Automatically go to the race door and complete the race upgrade trial",
 								Default = false,
 								Flag = "AutoCompleteTrialRace",
 								Callback = function(autoTrialRace)
@@ -134118,7 +134118,7 @@ setreadonly(gg, true)
 
 							tbl14 = {
 								Text = "Reset After Trial",
-								Description = "Tự reset sau khi hoàn thành trial",
+								Description = "Automatically reset after completing the trial",
 								Default = false,
 							}
 
@@ -135374,7 +135374,7 @@ setreadonly(gg, true)
 							tbl15 = {
 								FarmFlags = { "Defeating" },
 								Text = "Auto Kill Player After Trial",
-								Description = "Bật chế độ tiêu diệt người chơi sau khi hoàn thành Race Trials",
+								Description = "Enable player elimination mode after completing Race Trials",
 								Default = false,
 							}
 
@@ -135402,7 +135402,7 @@ setreadonly(gg, true)
 
 							toggle22, v55 = fn10(324398997, "Toggle", {
 								Text = "Auto Dodge Skill",
-								Description = "Tự động né khi đối thủ dùng chiêu trong trận đấu sau trial",
+								Description = "Automatically dodge enemy abilities during the post-trial fight",
 								Default = true,
 								Flag = "AutoDodgeSkillAfterTrial",
 								Callback = function(autoDodgeSkillAfterTrial)
@@ -135416,7 +135416,7 @@ setreadonly(gg, true)
 
 							toggle23, v56 = fn10(324398997, "Toggle", {
 								Text = "Use Skill When Kill Player",
-								Description = "Bật Chiêu Khi Farm Người Chơi",
+								Description = "Use abilities while farming players",
 								Default = false,
 								Callback = function(skillTrialZ)
 									getgenv().SkillTrialZ = skillTrialZ
@@ -135529,7 +135529,7 @@ setreadonly(gg, true)
 
 							toggle18, v47 = fn10(324398997, "Toggle", {
 								Text = "Enable Auto V3",
-								Description = "Tự động bật V3 khi người khác bật",
+								Description = "Automatically activate V3 when another player activates it",
 								Default = false,
 								Flag = "AutoV3Target_Toggle",
 								Callback = fn18,
@@ -135631,7 +135631,7 @@ setreadonly(gg, true)
 							toggle19, v48 = fn10(324398997, "Toggle", {
 								FarmFlags = { "AutoTrialRace" },
 								Text = "Auto Complete Trial Race",
-								Description = "Tự động đến cửa tộc và hoàn thành thử thách up tộc",
+								Description = "Automatically go to the race door and complete the race upgrade trial",
 								Default = false,
 								Flag = "AutoCompleteTrialRace",
 								Callback = function(autoTrialRace)
@@ -135655,7 +135655,7 @@ setreadonly(gg, true)
 
 							tbl14 = {
 								Text = "Reset After Trial",
-								Description = "Tự reset sau khi hoàn thành trial",
+								Description = "Automatically reset after completing the trial",
 								Default = false,
 							}
 
@@ -136911,7 +136911,7 @@ setreadonly(gg, true)
 							tbl15 = {
 								FarmFlags = { "Defeating" },
 								Text = "Auto Kill Player After Trial",
-								Description = "Bật chế độ tiêu diệt người chơi sau khi hoàn thành Race Trials",
+								Description = "Enable player elimination mode after completing Race Trials",
 								Default = false,
 							}
 
@@ -136939,7 +136939,7 @@ setreadonly(gg, true)
 
 							toggle22, v55 = fn10(324398997, "Toggle", {
 								Text = "Auto Dodge Skill",
-								Description = "Tự động né khi đối thủ dùng chiêu trong trận đấu sau trial",
+								Description = "Automatically dodge enemy abilities during the post-trial fight",
 								Default = true,
 								Flag = "AutoDodgeSkillAfterTrial",
 								Callback = function(autoDodgeSkillAfterTrial)
@@ -136953,7 +136953,7 @@ setreadonly(gg, true)
 
 							toggle23, v56 = fn10(324398997, "Toggle", {
 								Text = "Use Skill When Kill Player",
-								Description = "Bật Chiêu Khi Farm Người Chơi",
+								Description = "Use abilities while farming players",
 								Default = false,
 								Callback = function(skillTrialZ)
 									getgenv().SkillTrialZ = skillTrialZ
@@ -137005,9 +137005,9 @@ setreadonly(gg, true)
 						tbl16["http://www.roblox.com/asset/?id=9709143733"] = "50%"
 						tbl16["http://www.roblox.com/asset/?id=9709149052"] = "75%"
 						tbl16["http://www.roblox.com/asset/?id=9709149431"] = "100%"
-						tbl16["http://www.roblox.com/asset/?id=9709149680"] = "75% (Trăng Tàn)"
-						tbl16["http://www.roblox.com/asset/?id=9709150086"] = "50% (Trăng Tàn)"
-						tbl16["http://www.roblox.com/asset/?id=9709150401"] = "25% (Trăng Tàn)"
+						tbl16["http://www.roblox.com/asset/?id=9709149680"] = "75% (Waning Moon)"
+						tbl16["http://www.roblox.com/asset/?id=9709150086"] = "50% (Waning Moon)"
+						tbl16["http://www.roblox.com/asset/?id=9709150401"] = "25% (Waning Moon)"
 
 						while task.wait(0.5) do
 							local v57 = Getmoon()
@@ -137176,7 +137176,7 @@ setreadonly(gg, true)
 					toggle4, v21 = fn10(324398997, "Toggle", {
 						FarmFlags = { "FindMirage" },
 						Text = "Auto Find Mirage Island",
-						Description = "Tự động tìm đảo bí ẩn",
+						Description = "Automatically find the mysterious island",
 						Default = false,
 						Flag = "AutoFindMirageIsland",
 						Callback = function(findMirage)
@@ -137283,7 +137283,7 @@ setreadonly(gg, true)
 					toggle5, v22 = fn10(324398997, "Toggle", {
 						FarmFlags = { "HighestMirage" },
 						Text = "Auto Tween To Highest Point",
-						Description = "Teleport đến chỗ cao nhất trên đảo",
+						Description = "Teleport to the highest point on the island",
 						Default = false,
 						Flag = "AutoTweenHighestPoint",
 						Callback = function(highestMirage)
@@ -137316,7 +137316,7 @@ setreadonly(gg, true)
 					toggle6, v23 = fn10(324398997, "Toggle", {
 						FarmFlags = { "TPGEAR" },
 						Text = "Auto Collect Gear",
-						Description = "Nhặt gear xanh trên đảo",
+						Description = "Collect the blue gear on the island",
 						Default = false,
 						Flag = "AutoCollectGear",
 						Callback = function(tpgear)
@@ -137374,7 +137374,7 @@ setreadonly(gg, true)
 
 					toggle7, v24 = fn10(324398997, "Toggle", {
 						Text = "Change Transparency Can See",
-						Description = "Thay đổi độ trong suốt của đảo để có thể nhìn thấy mọi thứ dễ dàng hơn",
+						Description = "Change island transparency to make everything easier to see",
 						Default = false,
 						Flag = "ChangeTransparencyCanSee",
 						Callback = function(can)
@@ -137441,7 +137441,7 @@ setreadonly(gg, true)
 					tbl10 = {
 						FarmFlags = { "Addealer" },
 						Text = "Auto Tween Advanced Fruit Dealer",
-						Description = "Tự động dịch chuyển đến NPC Advanced Fruit Dealer",
+						Description = "Automatically teleport to the Advanced Fruit Dealer NPC",
 						Default = false,
 						Flag = "AutoTweenAdvancedFruitDealer",
 						Callback = function(addealer)
@@ -137483,7 +137483,7 @@ setreadonly(gg, true)
 					toggle9, v26 = fn10(324398997, "Toggle", {
 						FarmFlags = { "FarmChestM" },
 						Text = "Auto Collect Mirage Chest",
-						Description = "Tự động nhặt kho báu trên đảo Mirage",
+						Description = "Automatically collect treasure on Mirage Island",
 						Default = false,
 						Flag = "AutoCollectMirageChest",
 						Callback = function(farmChestM)
@@ -137627,7 +137627,7 @@ setreadonly(gg, true)
 
 					toggle10, v27 = fn10(324398997, "Toggle", {
 						Text = "Auto Look At Moon",
-						Description = "Nhìn vào Trăng và bật tộc V3",
+						Description = "Look at the moon and activate Race V3",
 						Default = false,
 						Flag = "AutoLookAtMoon",
 						Callback = function(arg2)
@@ -137809,7 +137809,7 @@ setreadonly(gg, true)
 						end
 					end)
 
-					tbl9.v439 = v17:AddParagraph({ Title = "Pull Lever Status", Text = "Đang kiểm tra..." })
+					tbl9.v439 = v17:AddParagraph({ Title = "Pull Lever Status", Text = "Checking..." })
 
 					task.spawn(function()
 						local ok, result = pcall(function()
@@ -137822,14 +137822,14 @@ setreadonly(gg, true)
 
 						if ok then
 							if result ~= true then
-								fn11(tbl9.v439, "🔴 Chưa gạt cần")
+								fn11(tbl9.v439, "🔴 Lever not pulled")
 								return
 							end
-							fn11(tbl9.v439, "🟢 Đã gạt cần")
+							fn11(tbl9.v439, "🟢 Lever pulled")
 							return
 						end
 
-						fn11(tbl9.v439, "🔴 Chưa gạt cần")
+						fn11(tbl9.v439, "🔴 Lever not pulled")
 					end)
 
 					tbl9.Toggle146 = v17.Toggle
@@ -137837,7 +137837,7 @@ setreadonly(gg, true)
 					toggle11, v28 = fn10(324398997, "Toggle", {
 						FarmFlags = { "Lver" },
 						Text = "Auto Pull Lever (Fully)",
-						Description = "Tự động gạt cần",
+						Description = "Automatically pull the lever",
 						Default = false,
 						Flag = "AutoPullLever",
 						Callback = function(lver)
@@ -138204,7 +138204,7 @@ setreadonly(gg, true)
 												v60 = fn9
 												str4 = ""
 												str5 = ""
-												tbl16.Text = v60("Thiếu: " .. str3 .. str4 .. str5)
+												tbl16.Text = v60("Missing: " .. str3 .. str4 .. str5)
 												tbl16.Duration = 5
 												notify(v59, tbl16)
 												_G.Lver = false
@@ -138215,7 +138215,7 @@ setreadonly(gg, true)
 												v60 = fn9
 												str4 = ", "
 												str5 = "Valkyrie Helm"
-												tbl16.Text = v60("Thiếu: " .. str3 .. str4 .. str5)
+												tbl16.Text = v60("Missing: " .. str3 .. str4 .. str5)
 												tbl16.Duration = 5
 												notify(v59, tbl16)
 												_G.Lver = false
@@ -138224,7 +138224,7 @@ setreadonly(gg, true)
 											end
 										end
 
-										tbl16.Text = v60("Thiếu: " .. str3 .. str4 .. str5)
+										tbl16.Text = v60("Missing: " .. str3 .. str4 .. str5)
 										tbl16.Duration = 5
 										notify(v59, tbl16)
 										_G.Lver = false
@@ -138248,7 +138248,7 @@ setreadonly(gg, true)
 
 					dropdown, v29 = fn10(324398997, "Dropdown", {
 						Text = "Train V4 Method",
-						Description = "Chọn Bone để farm quái, Help để đứng yên luyện với acc hỗ trợ.",
+						Description = "Choose Bone to farm enemies, or Help to stay still and train with the support account.",
 						Options = { "Bone", "Help" },
 						Default = "Bone",
 						Flag = "TrainV4Method",
@@ -138283,7 +138283,7 @@ setreadonly(gg, true)
 
 					tbl11 = {
 						Text = "Choose Main Account V4",
-						Description = "Chọn tài khoản main cần hỗ trợ luyện V4.",
+						Description = "Select the main account to assist with V4 training.",
 						Options = fn15(),
 						Default = "",
 						Flag = "TrainV4MainPlayer",
@@ -138313,7 +138313,7 @@ setreadonly(gg, true)
 					toggle12, v31 = fn10(324398997, "Toggle", {
 						FarmFlags = { "HelpTrainV4" },
 						Text = "Help Train V4",
-						Description = "Tự bật PvP và bay theo sau main.",
+						Description = "Automatically enable PvP and follow the main account.",
 						Default = false,
 						Flag = "HelpTrainV4",
 						Callback = function(helpTrainV4)
@@ -138379,7 +138379,7 @@ setreadonly(gg, true)
 					toggle13, v32 = fn10(324398997, "Toggle", {
 						FarmFlags = { "AcientOne" },
 						Text = "Auto Train V4",
-						Description = "Cày Train Up Tộc V4",
+						Description = "Train and upgrade Race V4",
 						Default = false,
 						Flag = "AutoTrainV4",
 						Callback = function(acientOne)
@@ -138488,7 +138488,7 @@ setreadonly(gg, true)
 
 					toggle14, v35 = fn10(324398997, "Toggle", {
 						Text = "Auto Choose V4 Gears",
-						Description = "Tự chọn gear V4",
+						Description = "Automatically select V4 gear",
 						Default = false,
 						Flag = "AutoChooseV4Gear",
 						Callback = function(autoChooseV4Gear)
@@ -138741,7 +138741,7 @@ setreadonly(gg, true)
 
 					toggle15, v36 = fn10(324398997, "Toggle", {
 						Text = "Auto Buy Gear",
-						Description = "Tự mua gear V4 khi đủ điều kiện",
+						Description = "Automatically buy V4 gear when eligible",
 						Default = false,
 						Flag = "AutoBuyV4Gear",
 						Callback = function(autoBuyV4Gear)
@@ -138780,7 +138780,7 @@ setreadonly(gg, true)
 					toggle16, v37 = fn10(324398997, "Toggle", {
 						FarmFlags = { "TpAncientOne" },
 						Text = "Teleport to Ancient One",
-						Description = "Bay đến chỗ mua gear",
+						Description = "Fly to the gear purchase location",
 						Default = false,
 						Flag = "AutoTpAncientOne",
 						Callback = function(tpAncientOne)
@@ -138795,7 +138795,7 @@ setreadonly(gg, true)
 					tbl12 = {
 						FarmFlags = { "TpAncientClock" },
 						Text = "Teleport to Ancient Clock",
-						Description = "Bay lên đồng hồ",
+						Description = "Fly up to the clock",
 						Default = false,
 						Flag = "AutoTpAncientClock",
 						Callback = function(tpAncientClock)
@@ -138972,7 +138972,7 @@ setreadonly(gg, true)
 
 						toggle18, v47 = fn10(324398997, "Toggle", {
 							Text = "Enable Auto V3",
-							Description = "Tự động bật V3 khi người khác bật",
+							Description = "Automatically activate V3 when another player activates it",
 							Default = false,
 							Flag = "AutoV3Target_Toggle",
 							Callback = fn18,
@@ -139074,7 +139074,7 @@ setreadonly(gg, true)
 						toggle19, v48 = fn10(324398997, "Toggle", {
 							FarmFlags = { "AutoTrialRace" },
 							Text = "Auto Complete Trial Race",
-							Description = "Tự động đến cửa tộc và hoàn thành thử thách up tộc",
+							Description = "Automatically go to the race door and complete the race upgrade trial",
 							Default = false,
 							Flag = "AutoCompleteTrialRace",
 							Callback = function(autoTrialRace)
@@ -139098,7 +139098,7 @@ setreadonly(gg, true)
 
 						tbl14 = {
 							Text = "Reset After Trial",
-							Description = "Tự reset sau khi hoàn thành trial",
+							Description = "Automatically reset after completing the trial",
 							Default = false,
 						}
 
@@ -140343,7 +140343,7 @@ setreadonly(gg, true)
 						tbl15 = {
 							FarmFlags = { "Defeating" },
 							Text = "Auto Kill Player After Trial",
-							Description = "Bật chế độ tiêu diệt người chơi sau khi hoàn thành Race Trials",
+							Description = "Enable player elimination mode after completing Race Trials",
 							Default = false,
 						}
 
@@ -140370,7 +140370,7 @@ setreadonly(gg, true)
 
 						toggle22, v55 = fn10(324398997, "Toggle", {
 							Text = "Auto Dodge Skill",
-							Description = "Tự động né khi đối thủ dùng chiêu trong trận đấu sau trial",
+							Description = "Automatically dodge enemy abilities during the post-trial fight",
 							Default = true,
 							Flag = "AutoDodgeSkillAfterTrial",
 							Callback = function(autoDodgeSkillAfterTrial)
@@ -140384,7 +140384,7 @@ setreadonly(gg, true)
 
 						toggle23, v56 = fn10(324398997, "Toggle", {
 							Text = "Use Skill When Kill Player",
-							Description = "Bật Chiêu Khi Farm Người Chơi",
+							Description = "Use abilities while farming players",
 							Default = false,
 							Callback = function(skillTrialZ)
 								getgenv().SkillTrialZ = skillTrialZ
@@ -140497,7 +140497,7 @@ setreadonly(gg, true)
 
 						toggle18, v47 = fn10(324398997, "Toggle", {
 							Text = "Enable Auto V3",
-							Description = "Tự động bật V3 khi người khác bật",
+							Description = "Automatically activate V3 when another player activates it",
 							Default = false,
 							Flag = "AutoV3Target_Toggle",
 							Callback = fn18,
@@ -140599,7 +140599,7 @@ setreadonly(gg, true)
 						toggle19, v48 = fn10(324398997, "Toggle", {
 							FarmFlags = { "AutoTrialRace" },
 							Text = "Auto Complete Trial Race",
-							Description = "Tự động đến cửa tộc và hoàn thành thử thách up tộc",
+							Description = "Automatically go to the race door and complete the race upgrade trial",
 							Default = false,
 							Flag = "AutoCompleteTrialRace",
 							Callback = function(autoTrialRace)
@@ -140623,7 +140623,7 @@ setreadonly(gg, true)
 
 						tbl14 = {
 							Text = "Reset After Trial",
-							Description = "Tự reset sau khi hoàn thành trial",
+							Description = "Automatically reset after completing the trial",
 							Default = false,
 						}
 
@@ -141868,7 +141868,7 @@ setreadonly(gg, true)
 						tbl15 = {
 							FarmFlags = { "Defeating" },
 							Text = "Auto Kill Player After Trial",
-							Description = "Bật chế độ tiêu diệt người chơi sau khi hoàn thành Race Trials",
+							Description = "Enable player elimination mode after completing Race Trials",
 							Default = false,
 						}
 
@@ -141895,7 +141895,7 @@ setreadonly(gg, true)
 
 						toggle22, v55 = fn10(324398997, "Toggle", {
 							Text = "Auto Dodge Skill",
-							Description = "Tự động né khi đối thủ dùng chiêu trong trận đấu sau trial",
+							Description = "Automatically dodge enemy abilities during the post-trial fight",
 							Default = true,
 							Flag = "AutoDodgeSkillAfterTrial",
 							Callback = function(autoDodgeSkillAfterTrial)
@@ -141909,7 +141909,7 @@ setreadonly(gg, true)
 
 						toggle23, v56 = fn10(324398997, "Toggle", {
 							Text = "Use Skill When Kill Player",
-							Description = "Bật Chiêu Khi Farm Người Chơi",
+							Description = "Use abilities while farming players",
 							Default = false,
 							Callback = function(skillTrialZ)
 								getgenv().SkillTrialZ = skillTrialZ
@@ -141943,7 +141943,7 @@ setreadonly(gg, true)
 					toggle, v18 = fn10(324398997, "Toggle", {
 						FarmFlags = { "AutoCyborg" },
 						Text = "Auto Cyborg V1",
-						Description = "Tự động Lấy Tộc Người Máy V1",
+						Description = "Automatically obtain Cyborg V1",
 						Default = false,
 						Flag = "auto_cyborg",
 						Callback = function(autoCyborg)
@@ -141967,7 +141967,7 @@ setreadonly(gg, true)
 					tbl8 = {
 						FarmFlags = { "AutoGhoul", "AutoEctoplasm" },
 						Text = "Auto Ghoul V1",
-						Description = "Tự động lấy tộc Ghoul",
+						Description = "Automatically obtain the Ghoul race",
 						Default = false,
 						Flag = "auto_ghoul_v1",
 					}
@@ -142073,7 +142073,7 @@ setreadonly(gg, true)
 					toggle3, v20 = fn10(324398997, "Toggle", {
 						FarmFlags = { "Auto_RaceV3", "AutoFarmChest", "SeaBeast1", "SailBoats" },
 						Text = "Auto Upgrade Race V3",
-						Description = "Tự động nâng cấp tộc lên V2 & V3",
+						Description = "Automatically upgrade the race to V2 and V3",
 						Default = false,
 						Flag = "AutoUpgradeRaceV3",
 						Callback = function(autoRaceV3)
@@ -142121,9 +142121,9 @@ setreadonly(gg, true)
 							tbl16["http://www.roblox.com/asset/?id=9709143733"] = "50%"
 							tbl16["http://www.roblox.com/asset/?id=9709149052"] = "75%"
 							tbl16["http://www.roblox.com/asset/?id=9709149431"] = "100%"
-							tbl16["http://www.roblox.com/asset/?id=9709149680"] = "75% (Trăng Tàn)"
-							tbl16["http://www.roblox.com/asset/?id=9709150086"] = "50% (Trăng Tàn)"
-							tbl16["http://www.roblox.com/asset/?id=9709150401"] = "25% (Trăng Tàn)"
+							tbl16["http://www.roblox.com/asset/?id=9709149680"] = "75% (Waning Moon)"
+							tbl16["http://www.roblox.com/asset/?id=9709150086"] = "50% (Waning Moon)"
+							tbl16["http://www.roblox.com/asset/?id=9709150401"] = "25% (Waning Moon)"
 
 							while task.wait(0.5) do
 								local v57 = Getmoon()
@@ -142296,7 +142296,7 @@ setreadonly(gg, true)
 						toggle4, v21 = fn10(324398997, "Toggle", {
 							FarmFlags = { "FindMirage" },
 							Text = "Auto Find Mirage Island",
-							Description = "Tự động tìm đảo bí ẩn",
+							Description = "Automatically find the mysterious island",
 							Default = false,
 							Flag = "AutoFindMirageIsland",
 							Callback = function(findMirage)
@@ -142403,7 +142403,7 @@ setreadonly(gg, true)
 						toggle5, v22 = fn10(324398997, "Toggle", {
 							FarmFlags = { "HighestMirage" },
 							Text = "Auto Tween To Highest Point",
-							Description = "Teleport đến chỗ cao nhất trên đảo",
+							Description = "Teleport to the highest point on the island",
 							Default = false,
 							Flag = "AutoTweenHighestPoint",
 							Callback = function(highestMirage)
@@ -142436,7 +142436,7 @@ setreadonly(gg, true)
 						toggle6, v23 = fn10(324398997, "Toggle", {
 							FarmFlags = { "TPGEAR" },
 							Text = "Auto Collect Gear",
-							Description = "Nhặt gear xanh trên đảo",
+							Description = "Collect the blue gear on the island",
 							Default = false,
 							Flag = "AutoCollectGear",
 							Callback = function(tpgear)
@@ -142494,7 +142494,7 @@ setreadonly(gg, true)
 
 						toggle7, v24 = fn10(324398997, "Toggle", {
 							Text = "Change Transparency Can See",
-							Description = "Thay đổi độ trong suốt của đảo để có thể nhìn thấy mọi thứ dễ dàng hơn",
+							Description = "Change island transparency to make everything easier to see",
 							Default = false,
 							Flag = "ChangeTransparencyCanSee",
 							Callback = function(can)
@@ -142561,7 +142561,7 @@ setreadonly(gg, true)
 						tbl10 = {
 							FarmFlags = { "Addealer" },
 							Text = "Auto Tween Advanced Fruit Dealer",
-							Description = "Tự động dịch chuyển đến NPC Advanced Fruit Dealer",
+							Description = "Automatically teleport to the Advanced Fruit Dealer NPC",
 							Default = false,
 							Flag = "AutoTweenAdvancedFruitDealer",
 							Callback = function(addealer)
@@ -142603,7 +142603,7 @@ setreadonly(gg, true)
 						toggle9, v26 = fn10(324398997, "Toggle", {
 							FarmFlags = { "FarmChestM" },
 							Text = "Auto Collect Mirage Chest",
-							Description = "Tự động nhặt kho báu trên đảo Mirage",
+							Description = "Automatically collect treasure on Mirage Island",
 							Default = false,
 							Flag = "AutoCollectMirageChest",
 							Callback = function(farmChestM)
@@ -142749,7 +142749,7 @@ setreadonly(gg, true)
 
 						toggle10, v27 = fn10(324398997, "Toggle", {
 							Text = "Auto Look At Moon",
-							Description = "Nhìn vào Trăng và bật tộc V3",
+							Description = "Look at the moon and activate Race V3",
 							Default = false,
 							Flag = "AutoLookAtMoon",
 							Callback = function(arg2)
@@ -142935,7 +142935,7 @@ setreadonly(gg, true)
 							end
 						end)
 
-						tbl9.v439 = v17:AddParagraph({ Title = "Pull Lever Status", Text = "Đang kiểm tra..." })
+						tbl9.v439 = v17:AddParagraph({ Title = "Pull Lever Status", Text = "Checking..." })
 
 						task.spawn(function()
 							local ok, result = pcall(function()
@@ -142948,14 +142948,14 @@ setreadonly(gg, true)
 
 							if ok then
 								if result ~= true then
-									fn11(tbl9.v439, "🔴 Chưa gạt cần")
+									fn11(tbl9.v439, "🔴 Lever not pulled")
 									return
 								end
-								fn11(tbl9.v439, "🟢 Đã gạt cần")
+								fn11(tbl9.v439, "🟢 Lever pulled")
 								return
 							end
 
-							fn11(tbl9.v439, "🔴 Chưa gạt cần")
+							fn11(tbl9.v439, "🔴 Lever not pulled")
 						end)
 
 						tbl9.Toggle146 = v17.Toggle
@@ -142963,7 +142963,7 @@ setreadonly(gg, true)
 						toggle11, v28 = fn10(324398997, "Toggle", {
 							FarmFlags = { "Lver" },
 							Text = "Auto Pull Lever (Fully)",
-							Description = "Tự động gạt cần",
+							Description = "Automatically pull the lever",
 							Default = false,
 							Flag = "AutoPullLever",
 							Callback = function(lver)
@@ -143334,7 +143334,7 @@ setreadonly(gg, true)
 													v60 = fn9
 													str4 = ""
 													str5 = ""
-													tbl16.Text = v60("Thiếu: " .. str3 .. str4 .. str5)
+													tbl16.Text = v60("Missing: " .. str3 .. str4 .. str5)
 													tbl16.Duration = 5
 													notify(v59, tbl16)
 													_G.Lver = false
@@ -143345,7 +143345,7 @@ setreadonly(gg, true)
 													v60 = fn9
 													str4 = ", "
 													str5 = "Valkyrie Helm"
-													tbl16.Text = v60("Thiếu: " .. str3 .. str4 .. str5)
+													tbl16.Text = v60("Missing: " .. str3 .. str4 .. str5)
 													tbl16.Duration = 5
 													notify(v59, tbl16)
 													_G.Lver = false
@@ -143354,7 +143354,7 @@ setreadonly(gg, true)
 												end
 											end
 
-											tbl16.Text = v60("Thiếu: " .. str3 .. str4 .. str5)
+											tbl16.Text = v60("Missing: " .. str3 .. str4 .. str5)
 											tbl16.Duration = 5
 											notify(v59, tbl16)
 											_G.Lver = false
@@ -143378,7 +143378,7 @@ setreadonly(gg, true)
 
 						dropdown, v29 = fn10(324398997, "Dropdown", {
 							Text = "Train V4 Method",
-							Description = "Chọn Bone để farm quái, Help để đứng yên luyện với acc hỗ trợ.",
+							Description = "Choose Bone to farm enemies, or Help to stay still and train with the support account.",
 							Options = { "Bone", "Help" },
 							Default = "Bone",
 							Flag = "TrainV4Method",
@@ -143413,7 +143413,7 @@ setreadonly(gg, true)
 
 						tbl11 = {
 							Text = "Choose Main Account V4",
-							Description = "Chọn tài khoản main cần hỗ trợ luyện V4.",
+							Description = "Select the main account to assist with V4 training.",
 							Options = fn15(),
 							Default = "",
 							Flag = "TrainV4MainPlayer",
@@ -143443,7 +143443,7 @@ setreadonly(gg, true)
 						toggle12, v31 = fn10(324398997, "Toggle", {
 							FarmFlags = { "HelpTrainV4" },
 							Text = "Help Train V4",
-							Description = "Tự bật PvP và bay theo sau main.",
+							Description = "Automatically enable PvP and follow the main account.",
 							Default = false,
 							Flag = "HelpTrainV4",
 							Callback = function(helpTrainV4)
@@ -143509,7 +143509,7 @@ setreadonly(gg, true)
 						toggle13, v32 = fn10(324398997, "Toggle", {
 							FarmFlags = { "AcientOne" },
 							Text = "Auto Train V4",
-							Description = "Cày Train Up Tộc V4",
+							Description = "Train and upgrade Race V4",
 							Default = false,
 							Flag = "AutoTrainV4",
 							Callback = function(acientOne)
@@ -143618,7 +143618,7 @@ setreadonly(gg, true)
 
 						toggle14, v35 = fn10(324398997, "Toggle", {
 							Text = "Auto Choose V4 Gears",
-							Description = "Tự chọn gear V4",
+							Description = "Automatically select V4 gear",
 							Default = false,
 							Flag = "AutoChooseV4Gear",
 							Callback = function(autoChooseV4Gear)
@@ -143876,7 +143876,7 @@ setreadonly(gg, true)
 
 						toggle15, v36 = fn10(324398997, "Toggle", {
 							Text = "Auto Buy Gear",
-							Description = "Tự mua gear V4 khi đủ điều kiện",
+							Description = "Automatically buy V4 gear when eligible",
 							Default = false,
 							Flag = "AutoBuyV4Gear",
 							Callback = function(autoBuyV4Gear)
@@ -143915,7 +143915,7 @@ setreadonly(gg, true)
 						toggle16, v37 = fn10(324398997, "Toggle", {
 							FarmFlags = { "TpAncientOne" },
 							Text = "Teleport to Ancient One",
-							Description = "Bay đến chỗ mua gear",
+							Description = "Fly to the gear purchase location",
 							Default = false,
 							Flag = "AutoTpAncientOne",
 							Callback = function(tpAncientOne)
@@ -143930,7 +143930,7 @@ setreadonly(gg, true)
 						tbl12 = {
 							FarmFlags = { "TpAncientClock" },
 							Text = "Teleport to Ancient Clock",
-							Description = "Bay lên đồng hồ",
+							Description = "Fly up to the clock",
 							Default = false,
 							Flag = "AutoTpAncientClock",
 							Callback = function(tpAncientClock)
@@ -144107,7 +144107,7 @@ setreadonly(gg, true)
 
 							toggle18, v47 = fn10(324398997, "Toggle", {
 								Text = "Enable Auto V3",
-								Description = "Tự động bật V3 khi người khác bật",
+								Description = "Automatically activate V3 when another player activates it",
 								Default = false,
 								Flag = "AutoV3Target_Toggle",
 								Callback = fn18,
@@ -144209,7 +144209,7 @@ setreadonly(gg, true)
 							toggle19, v48 = fn10(324398997, "Toggle", {
 								FarmFlags = { "AutoTrialRace" },
 								Text = "Auto Complete Trial Race",
-								Description = "Tự động đến cửa tộc và hoàn thành thử thách up tộc",
+								Description = "Automatically go to the race door and complete the race upgrade trial",
 								Default = false,
 								Flag = "AutoCompleteTrialRace",
 								Callback = function(autoTrialRace)
@@ -144233,7 +144233,7 @@ setreadonly(gg, true)
 
 							tbl14 = {
 								Text = "Reset After Trial",
-								Description = "Tự reset sau khi hoàn thành trial",
+								Description = "Automatically reset after completing the trial",
 								Default = false,
 							}
 
@@ -145489,7 +145489,7 @@ setreadonly(gg, true)
 							tbl15 = {
 								FarmFlags = { "Defeating" },
 								Text = "Auto Kill Player After Trial",
-								Description = "Bật chế độ tiêu diệt người chơi sau khi hoàn thành Race Trials",
+								Description = "Enable player elimination mode after completing Race Trials",
 								Default = false,
 							}
 
@@ -145517,7 +145517,7 @@ setreadonly(gg, true)
 
 							toggle22, v55 = fn10(324398997, "Toggle", {
 								Text = "Auto Dodge Skill",
-								Description = "Tự động né khi đối thủ dùng chiêu trong trận đấu sau trial",
+								Description = "Automatically dodge enemy abilities during the post-trial fight",
 								Default = true,
 								Flag = "AutoDodgeSkillAfterTrial",
 								Callback = function(autoDodgeSkillAfterTrial)
@@ -145531,7 +145531,7 @@ setreadonly(gg, true)
 
 							toggle23, v56 = fn10(324398997, "Toggle", {
 								Text = "Use Skill When Kill Player",
-								Description = "Bật Chiêu Khi Farm Người Chơi",
+								Description = "Use abilities while farming players",
 								Default = false,
 								Callback = function(skillTrialZ)
 									getgenv().SkillTrialZ = skillTrialZ
@@ -145644,7 +145644,7 @@ setreadonly(gg, true)
 
 							toggle18, v47 = fn10(324398997, "Toggle", {
 								Text = "Enable Auto V3",
-								Description = "Tự động bật V3 khi người khác bật",
+								Description = "Automatically activate V3 when another player activates it",
 								Default = false,
 								Flag = "AutoV3Target_Toggle",
 								Callback = fn18,
@@ -145746,7 +145746,7 @@ setreadonly(gg, true)
 							toggle19, v48 = fn10(324398997, "Toggle", {
 								FarmFlags = { "AutoTrialRace" },
 								Text = "Auto Complete Trial Race",
-								Description = "Tự động đến cửa tộc và hoàn thành thử thách up tộc",
+								Description = "Automatically go to the race door and complete the race upgrade trial",
 								Default = false,
 								Flag = "AutoCompleteTrialRace",
 								Callback = function(autoTrialRace)
@@ -145770,7 +145770,7 @@ setreadonly(gg, true)
 
 							tbl14 = {
 								Text = "Reset After Trial",
-								Description = "Tự reset sau khi hoàn thành trial",
+								Description = "Automatically reset after completing the trial",
 								Default = false,
 							}
 
@@ -147026,7 +147026,7 @@ setreadonly(gg, true)
 							tbl15 = {
 								FarmFlags = { "Defeating" },
 								Text = "Auto Kill Player After Trial",
-								Description = "Bật chế độ tiêu diệt người chơi sau khi hoàn thành Race Trials",
+								Description = "Enable player elimination mode after completing Race Trials",
 								Default = false,
 							}
 
@@ -147054,7 +147054,7 @@ setreadonly(gg, true)
 
 							toggle22, v55 = fn10(324398997, "Toggle", {
 								Text = "Auto Dodge Skill",
-								Description = "Tự động né khi đối thủ dùng chiêu trong trận đấu sau trial",
+								Description = "Automatically dodge enemy abilities during the post-trial fight",
 								Default = true,
 								Flag = "AutoDodgeSkillAfterTrial",
 								Callback = function(autoDodgeSkillAfterTrial)
@@ -147068,7 +147068,7 @@ setreadonly(gg, true)
 
 							toggle23, v56 = fn10(324398997, "Toggle", {
 								Text = "Use Skill When Kill Player",
-								Description = "Bật Chiêu Khi Farm Người Chơi",
+								Description = "Use abilities while farming players",
 								Default = false,
 								Callback = function(skillTrialZ)
 									getgenv().SkillTrialZ = skillTrialZ
@@ -147120,9 +147120,9 @@ setreadonly(gg, true)
 						tbl16["http://www.roblox.com/asset/?id=9709143733"] = "50%"
 						tbl16["http://www.roblox.com/asset/?id=9709149052"] = "75%"
 						tbl16["http://www.roblox.com/asset/?id=9709149431"] = "100%"
-						tbl16["http://www.roblox.com/asset/?id=9709149680"] = "75% (Trăng Tàn)"
-						tbl16["http://www.roblox.com/asset/?id=9709150086"] = "50% (Trăng Tàn)"
-						tbl16["http://www.roblox.com/asset/?id=9709150401"] = "25% (Trăng Tàn)"
+						tbl16["http://www.roblox.com/asset/?id=9709149680"] = "75% (Waning Moon)"
+						tbl16["http://www.roblox.com/asset/?id=9709150086"] = "50% (Waning Moon)"
+						tbl16["http://www.roblox.com/asset/?id=9709150401"] = "25% (Waning Moon)"
 
 						while task.wait(0.5) do
 							local v57 = Getmoon()
@@ -147291,7 +147291,7 @@ setreadonly(gg, true)
 					toggle4, v21 = fn10(324398997, "Toggle", {
 						FarmFlags = { "FindMirage" },
 						Text = "Auto Find Mirage Island",
-						Description = "Tự động tìm đảo bí ẩn",
+						Description = "Automatically find the mysterious island",
 						Default = false,
 						Flag = "AutoFindMirageIsland",
 						Callback = function(findMirage)
@@ -147398,7 +147398,7 @@ setreadonly(gg, true)
 					toggle5, v22 = fn10(324398997, "Toggle", {
 						FarmFlags = { "HighestMirage" },
 						Text = "Auto Tween To Highest Point",
-						Description = "Teleport đến chỗ cao nhất trên đảo",
+						Description = "Teleport to the highest point on the island",
 						Default = false,
 						Flag = "AutoTweenHighestPoint",
 						Callback = function(highestMirage)
@@ -147431,7 +147431,7 @@ setreadonly(gg, true)
 					toggle6, v23 = fn10(324398997, "Toggle", {
 						FarmFlags = { "TPGEAR" },
 						Text = "Auto Collect Gear",
-						Description = "Nhặt gear xanh trên đảo",
+						Description = "Collect the blue gear on the island",
 						Default = false,
 						Flag = "AutoCollectGear",
 						Callback = function(tpgear)
@@ -147489,7 +147489,7 @@ setreadonly(gg, true)
 
 					toggle7, v24 = fn10(324398997, "Toggle", {
 						Text = "Change Transparency Can See",
-						Description = "Thay đổi độ trong suốt của đảo để có thể nhìn thấy mọi thứ dễ dàng hơn",
+						Description = "Change island transparency to make everything easier to see",
 						Default = false,
 						Flag = "ChangeTransparencyCanSee",
 						Callback = function(can)
@@ -147556,7 +147556,7 @@ setreadonly(gg, true)
 					toggle8, v25 = fn10(324398997, "Toggle", {
 						FarmFlags = { "Addealer" },
 						Text = "Auto Tween Advanced Fruit Dealer",
-						Description = "Tự động dịch chuyển đến NPC Advanced Fruit Dealer",
+						Description = "Automatically teleport to the Advanced Fruit Dealer NPC",
 						Default = false,
 						Flag = "AutoTweenAdvancedFruitDealer",
 						Callback = function(addealer)
@@ -147597,7 +147597,7 @@ setreadonly(gg, true)
 					toggle9, v26 = fn10(324398997, "Toggle", {
 						FarmFlags = { "FarmChestM" },
 						Text = "Auto Collect Mirage Chest",
-						Description = "Tự động nhặt kho báu trên đảo Mirage",
+						Description = "Automatically collect treasure on Mirage Island",
 						Default = false,
 						Flag = "AutoCollectMirageChest",
 						Callback = function(farmChestM)
@@ -147741,7 +147741,7 @@ setreadonly(gg, true)
 
 					toggle10, v27 = fn10(324398997, "Toggle", {
 						Text = "Auto Look At Moon",
-						Description = "Nhìn vào Trăng và bật tộc V3",
+						Description = "Look at the moon and activate Race V3",
 						Default = false,
 						Flag = "AutoLookAtMoon",
 						Callback = function(arg2)
@@ -147923,7 +147923,7 @@ setreadonly(gg, true)
 						end
 					end)
 
-					tbl9.v439 = v17:AddParagraph({ Title = "Pull Lever Status", Text = "Đang kiểm tra..." })
+					tbl9.v439 = v17:AddParagraph({ Title = "Pull Lever Status", Text = "Checking..." })
 
 					task.spawn(function()
 						local ok, result = pcall(function()
@@ -147936,14 +147936,14 @@ setreadonly(gg, true)
 
 						if ok then
 							if result ~= true then
-								fn11(tbl9.v439, "🔴 Chưa gạt cần")
+								fn11(tbl9.v439, "🔴 Lever not pulled")
 								return
 							end
-							fn11(tbl9.v439, "🟢 Đã gạt cần")
+							fn11(tbl9.v439, "🟢 Lever pulled")
 							return
 						end
 
-						fn11(tbl9.v439, "🔴 Chưa gạt cần")
+						fn11(tbl9.v439, "🔴 Lever not pulled")
 					end)
 
 					tbl9.Toggle146 = v17.Toggle
@@ -147951,7 +147951,7 @@ setreadonly(gg, true)
 					toggle11, v28 = fn10(324398997, "Toggle", {
 						FarmFlags = { "Lver" },
 						Text = "Auto Pull Lever (Fully)",
-						Description = "Tự động gạt cần",
+						Description = "Automatically pull the lever",
 						Default = false,
 						Flag = "AutoPullLever",
 						Callback = function(lver)
@@ -148318,7 +148318,7 @@ setreadonly(gg, true)
 												v60 = fn9
 												str4 = ""
 												str5 = ""
-												tbl16.Text = v60("Thiếu: " .. str3 .. str4 .. str5)
+												tbl16.Text = v60("Missing: " .. str3 .. str4 .. str5)
 												tbl16.Duration = 5
 												notify(v59, tbl16)
 												_G.Lver = false
@@ -148329,7 +148329,7 @@ setreadonly(gg, true)
 												v60 = fn9
 												str4 = ", "
 												str5 = "Valkyrie Helm"
-												tbl16.Text = v60("Thiếu: " .. str3 .. str4 .. str5)
+												tbl16.Text = v60("Missing: " .. str3 .. str4 .. str5)
 												tbl16.Duration = 5
 												notify(v59, tbl16)
 												_G.Lver = false
@@ -148338,7 +148338,7 @@ setreadonly(gg, true)
 											end
 										end
 
-										tbl16.Text = v60("Thiếu: " .. str3 .. str4 .. str5)
+										tbl16.Text = v60("Missing: " .. str3 .. str4 .. str5)
 										tbl16.Duration = 5
 										notify(v59, tbl16)
 										_G.Lver = false
@@ -148362,7 +148362,7 @@ setreadonly(gg, true)
 
 					dropdown, v29 = fn10(324398997, "Dropdown", {
 						Text = "Train V4 Method",
-						Description = "Chọn Bone để farm quái, Help để đứng yên luyện với acc hỗ trợ.",
+						Description = "Choose Bone to farm enemies, or Help to stay still and train with the support account.",
 						Options = { "Bone", "Help" },
 						Default = "Bone",
 						Flag = "TrainV4Method",
@@ -148397,7 +148397,7 @@ setreadonly(gg, true)
 
 					tbl11 = {
 						Text = "Choose Main Account V4",
-						Description = "Chọn tài khoản main cần hỗ trợ luyện V4.",
+						Description = "Select the main account to assist with V4 training.",
 						Options = fn15(),
 						Default = "",
 						Flag = "TrainV4MainPlayer",
@@ -148427,7 +148427,7 @@ setreadonly(gg, true)
 					toggle12, v31 = fn10(324398997, "Toggle", {
 						FarmFlags = { "HelpTrainV4" },
 						Text = "Help Train V4",
-						Description = "Tự bật PvP và bay theo sau main.",
+						Description = "Automatically enable PvP and follow the main account.",
 						Default = false,
 						Flag = "HelpTrainV4",
 						Callback = function(helpTrainV4)
@@ -148493,7 +148493,7 @@ setreadonly(gg, true)
 					toggle13, v32 = fn10(324398997, "Toggle", {
 						FarmFlags = { "AcientOne" },
 						Text = "Auto Train V4",
-						Description = "Cày Train Up Tộc V4",
+						Description = "Train and upgrade Race V4",
 						Default = false,
 						Flag = "AutoTrainV4",
 						Callback = function(acientOne)
@@ -148602,7 +148602,7 @@ setreadonly(gg, true)
 
 					toggle14, v35 = fn10(324398997, "Toggle", {
 						Text = "Auto Choose V4 Gears",
-						Description = "Tự chọn gear V4",
+						Description = "Automatically select V4 gear",
 						Default = false,
 						Flag = "AutoChooseV4Gear",
 						Callback = function(autoChooseV4Gear)
@@ -148855,7 +148855,7 @@ setreadonly(gg, true)
 
 					toggle15, v36 = fn10(324398997, "Toggle", {
 						Text = "Auto Buy Gear",
-						Description = "Tự mua gear V4 khi đủ điều kiện",
+						Description = "Automatically buy V4 gear when eligible",
 						Default = false,
 						Flag = "AutoBuyV4Gear",
 						Callback = function(autoBuyV4Gear)
@@ -148894,7 +148894,7 @@ setreadonly(gg, true)
 					toggle16, v37 = fn10(324398997, "Toggle", {
 						FarmFlags = { "TpAncientOne" },
 						Text = "Teleport to Ancient One",
-						Description = "Bay đến chỗ mua gear",
+						Description = "Fly to the gear purchase location",
 						Default = false,
 						Flag = "AutoTpAncientOne",
 						Callback = function(tpAncientOne)
@@ -148909,7 +148909,7 @@ setreadonly(gg, true)
 					toggle17, v38 = fn10(324398997, "Toggle", {
 						FarmFlags = { "TpAncientClock" },
 						Text = "Teleport to Ancient Clock",
-						Description = "Bay lên đồng hồ",
+						Description = "Fly up to the clock",
 						Default = false,
 						Flag = "AutoTpAncientClock",
 						Callback = function(tpAncientClock)
@@ -149085,7 +149085,7 @@ setreadonly(gg, true)
 
 						toggle18, v47 = fn10(324398997, "Toggle", {
 							Text = "Enable Auto V3",
-							Description = "Tự động bật V3 khi người khác bật",
+							Description = "Automatically activate V3 when another player activates it",
 							Default = false,
 							Flag = "AutoV3Target_Toggle",
 							Callback = fn18,
@@ -149187,7 +149187,7 @@ setreadonly(gg, true)
 						toggle19, v48 = fn10(324398997, "Toggle", {
 							FarmFlags = { "AutoTrialRace" },
 							Text = "Auto Complete Trial Race",
-							Description = "Tự động đến cửa tộc và hoàn thành thử thách up tộc",
+							Description = "Automatically go to the race door and complete the race upgrade trial",
 							Default = false,
 							Flag = "AutoCompleteTrialRace",
 							Callback = function(autoTrialRace)
@@ -149211,7 +149211,7 @@ setreadonly(gg, true)
 
 						tbl14 = {
 							Text = "Reset After Trial",
-							Description = "Tự reset sau khi hoàn thành trial",
+							Description = "Automatically reset after completing the trial",
 							Default = false,
 						}
 
@@ -150456,7 +150456,7 @@ setreadonly(gg, true)
 						tbl15 = {
 							FarmFlags = { "Defeating" },
 							Text = "Auto Kill Player After Trial",
-							Description = "Bật chế độ tiêu diệt người chơi sau khi hoàn thành Race Trials",
+							Description = "Enable player elimination mode after completing Race Trials",
 							Default = false,
 						}
 
@@ -150483,7 +150483,7 @@ setreadonly(gg, true)
 
 						toggle22, v55 = fn10(324398997, "Toggle", {
 							Text = "Auto Dodge Skill",
-							Description = "Tự động né khi đối thủ dùng chiêu trong trận đấu sau trial",
+							Description = "Automatically dodge enemy abilities during the post-trial fight",
 							Default = true,
 							Flag = "AutoDodgeSkillAfterTrial",
 							Callback = function(autoDodgeSkillAfterTrial)
@@ -150497,7 +150497,7 @@ setreadonly(gg, true)
 
 						toggle23, v56 = fn10(324398997, "Toggle", {
 							Text = "Use Skill When Kill Player",
-							Description = "Bật Chiêu Khi Farm Người Chơi",
+							Description = "Use abilities while farming players",
 							Default = false,
 							Callback = function(skillTrialZ)
 								getgenv().SkillTrialZ = skillTrialZ
@@ -150610,7 +150610,7 @@ setreadonly(gg, true)
 
 						toggle18, v47 = fn10(324398997, "Toggle", {
 							Text = "Enable Auto V3",
-							Description = "Tự động bật V3 khi người khác bật",
+							Description = "Automatically activate V3 when another player activates it",
 							Default = false,
 							Flag = "AutoV3Target_Toggle",
 							Callback = fn18,
@@ -150712,7 +150712,7 @@ setreadonly(gg, true)
 						toggle19, v48 = fn10(324398997, "Toggle", {
 							FarmFlags = { "AutoTrialRace" },
 							Text = "Auto Complete Trial Race",
-							Description = "Tự động đến cửa tộc và hoàn thành thử thách up tộc",
+							Description = "Automatically go to the race door and complete the race upgrade trial",
 							Default = false,
 							Flag = "AutoCompleteTrialRace",
 							Callback = function(autoTrialRace)
@@ -150736,7 +150736,7 @@ setreadonly(gg, true)
 
 						tbl14 = {
 							Text = "Reset After Trial",
-							Description = "Tự reset sau khi hoàn thành trial",
+							Description = "Automatically reset after completing the trial",
 							Default = false,
 						}
 
@@ -151981,7 +151981,7 @@ setreadonly(gg, true)
 						tbl15 = {
 							FarmFlags = { "Defeating" },
 							Text = "Auto Kill Player After Trial",
-							Description = "Bật chế độ tiêu diệt người chơi sau khi hoàn thành Race Trials",
+							Description = "Enable player elimination mode after completing Race Trials",
 							Default = false,
 						}
 
@@ -152008,7 +152008,7 @@ setreadonly(gg, true)
 
 						toggle22, v55 = fn10(324398997, "Toggle", {
 							Text = "Auto Dodge Skill",
-							Description = "Tự động né khi đối thủ dùng chiêu trong trận đấu sau trial",
+							Description = "Automatically dodge enemy abilities during the post-trial fight",
 							Default = true,
 							Flag = "AutoDodgeSkillAfterTrial",
 							Callback = function(autoDodgeSkillAfterTrial)
@@ -152022,7 +152022,7 @@ setreadonly(gg, true)
 
 						toggle23, v56 = fn10(324398997, "Toggle", {
 							Text = "Use Skill When Kill Player",
-							Description = "Bật Chiêu Khi Farm Người Chơi",
+							Description = "Use abilities while farming players",
 							Default = false,
 							Callback = function(skillTrialZ)
 								getgenv().SkillTrialZ = skillTrialZ
@@ -152107,7 +152107,7 @@ setreadonly(gg, true)
 								_L.s19_30 = {
 									FarmFlags = { "Dojoo" },
 									Text = "Auto Dojo Trainer",
-									Description = "Bật chế độ làm nhiệm vụ Dojo Belt",
+									Description = "Enable Dojo Belt quest mode",
 									Default = false,
 									Flag = "AutoDojoTrainer",
 								}
@@ -152315,11 +152315,11 @@ setreadonly(gg, true)
 
 																		if not tbl16.t56[beltName] then
 																			Window:Notify({
-																				Title = "Thông Báo Quan Trọng",
+																				Title = "Important Notice",
 																				Text = fn9(
-																					"Đai "
+																					"Belt "
 																						.. beltName
-																						.. " không hỗ trợ tự động. Anh em tự làm tay nhé!"
+																						.. " is not supported automatically. Please complete it manually!"
 																				),
 																				Image = "rbxassetid://109312391453397",
 																				Duration = 10,
@@ -152347,9 +152347,9 @@ setreadonly(gg, true)
 																					Window:Notify({
 																						Title = "Auto Dojo",
 																						Text = fn9(
-																							"Đã hoàn thành đai "
+																							"Completed belt "
 																								.. beltName
-																								.. "! Đang lấy đai mới..."
+																								.. "! Getting the next belt..."
 																						),
 																						Image = "rbxassetid://109312391453397",
 																						Duration = 5,
@@ -152384,7 +152384,7 @@ setreadonly(gg, true)
 																					Window:Notify({
 																						Title = "Auto Dojo",
 																						Text = fn9(
-																							"Bắt đầu farm nhiệm vụ đai: "
+																							"Starting belt quest farming: "
 																								.. beltName
 																						),
 																						Image = "rbxassetid://109312391453397",
@@ -152398,9 +152398,9 @@ setreadonly(gg, true)
 																					Window:Notify({
 																						Title = "Auto Dojo",
 																						Text = fn9(
-																							"Đã hoàn thành đai "
+																							"Completed belt "
 																								.. beltName
-																								.. "! Đang lấy đai mới..."
+																								.. "! Getting the next belt..."
 																						),
 																						Image = "rbxassetid://109312391453397",
 																						Duration = 5,
@@ -152435,7 +152435,7 @@ setreadonly(gg, true)
 																					Window:Notify({
 																						Title = "Auto Dojo",
 																						Text = fn9(
-																							"Bắt đầu farm nhiệm vụ đai: "
+																							"Starting belt quest farming: "
 																								.. beltName
 																						),
 																						Image = "rbxassetid://109312391453397",
@@ -152453,9 +152453,9 @@ setreadonly(gg, true)
 																					Window:Notify({
 																						Title = "Auto Dojo",
 																						Text = fn9(
-																							"Đã hoàn thành đai "
+																							"Completed belt "
 																								.. beltName
-																								.. "! Đang lấy đai mới..."
+																								.. "! Getting the next belt..."
 																						),
 																						Image = "rbxassetid://109312391453397",
 																						Duration = 5,
@@ -152490,7 +152490,7 @@ setreadonly(gg, true)
 																					Window:Notify({
 																						Title = "Auto Dojo",
 																						Text = fn9(
-																							"Bắt đầu farm nhiệm vụ đai: "
+																							"Starting belt quest farming: "
 																								.. beltName
 																						),
 																						Image = "rbxassetid://109312391453397",
@@ -152506,7 +152506,7 @@ setreadonly(gg, true)
 																				Window:Notify({
 																					Title = "Auto Dojo",
 																					Text = fn9(
-																						"Bắt đầu farm nhiệm vụ đai: "
+																						"Starting belt quest farming: "
 																							.. beltName
 																					),
 																					Image = "rbxassetid://109312391453397",
@@ -152589,7 +152589,7 @@ setreadonly(gg, true)
 								_L.s16_171, _L.s17_168 = fn10(324398997, "Toggle", {
 									FarmFlags = { "FarmBlazeEM" },
 									Text = "Auto Dragon Hunter",
-									Description = "Bật chế độ farm Blaze Ember và tự động thu thập Blaze Ember",
+									Description = "Enable Blaze Ember farming and automatically collect Blaze Ember",
 									Default = false,
 									Flag = "auto_dragon_hunter",
 									Callback = function(farmBlazeEM)
@@ -153225,7 +153225,7 @@ setreadonly(gg, true)
 							_L.s16_172, _L.s17_169 = fn10(324398997, "Toggle", {
 								FarmFlags = { "DragoV1" },
 								Text = "Auto Drago (V1)",
-								Description = "Bật để tự động làm Nhiệm Vụ 1, tự động sự kiện Tiền Sử và thu thập Trứng Rồng",
+								Description = "Enable to automatically complete Quest 1, run the Prehistoric event, and collect Dragon Eggs",
 								Default = false,
 								Flag = "AutoDragoV1",
 								Callback = function(dragoV1)
@@ -153656,7 +153656,7 @@ setreadonly(gg, true)
 							_L.s16_173, _L.s17_170 = fn10(324398997, "Toggle", {
 								FarmFlags = { "AutoFireFlowers" },
 								Text = "Auto Drago (V2)",
-								Description = "Bật để tự động tiêu diệt Hải Tặc Rừng và thu thập Hoa Lửa",
+								Description = "Enable to automatically defeat Forest Pirates and collect Fire Flowers",
 								Default = false,
 								Flag = "AutoDragoV2",
 								Callback = function(autoFireFlowers)
@@ -153772,7 +153772,7 @@ setreadonly(gg, true)
 							_L.s19_31 = { FarmFlags = { "DragoV3" }, Text = "Auto Drago (V3)" }
 							v59 = bit32.bor(_L.s800002_73, v5)
 							_L.s19_31.Description =
-								"Bật để tham gia sự kiện biển và tiêu diệt Terro Shark"
+								"Enable to join the Sea Event and defeat the Terror Shark"
 							_L.s19_31.Default = false
 							_L.s19_31.Flag = "AutoDragoV3"
 
@@ -153800,7 +153800,7 @@ setreadonly(gg, true)
 											v61.Notify(Window, {
 												Title = "Draco V3",
 												Text = fn9(
-													"Đang làm nhiệm vụ Haki Rainbow trước để mở khóa quest Draco V3."
+													"Complete the Rainbow Aura quest first to unlock the Draco V3 quest."
 												),
 												Duration = 8,
 											})
@@ -154159,7 +154159,7 @@ setreadonly(gg, true)
 						_L.s16_175, _L.s17_172 = fn10(324398997, "Toggle", {
 							FarmFlags = { "AutoDracoFully" },
 							Text = "Auto Draco V4 Fully",
-							Description = "Tự craft Magnet, hoàn thành Prehistoric và Trial Draco V4",
+							Description = "Automatically craft the Magnet, complete Prehistoric, and complete the Draco V4 Trial",
 							Default = false,
 							Flag = "AutoDracoFully",
 							Callback = function(autoDracoFully)
@@ -154637,19 +154637,19 @@ setreadonly(gg, true)
 						_L.s8_65 = {}
 
 						_L.s10_51 = {
-							Name = "Đèn Đỏ",
+							Name = "Red Light",
 							PickUpPos = CFrame.new(-40043.3, 9376.68, 22795.6),
 							InstallPos = CFrame.new(-39916.11, 10685.67, 23000.12),
 						}
 
 						_L.s13_25 = {
-							Name = "Đèn Vàng",
+							Name = "Yellow Light",
 							PickUpPos = CFrame.new(-39610.42, 9376.68, 23469.86),
 							InstallPos = CFrame.new(-39909.01, 10685.69, 22989.02),
 						}
 
 						_L.s14_11 = {
-							Name = "Đèn Xanh",
+							Name = "Green Light",
 							PickUpPos = CFrame.new(-40509.67, 9376.68, 23460.14),
 							InstallPos = CFrame.new(-39928.73, 10685.65, 22999.33),
 						}
@@ -154666,7 +154666,7 @@ setreadonly(gg, true)
 						_L.s16_176, _L.s17_173 = fn10(324398997, "Toggle", {
 							FarmFlags = { "AutoDracoTrial", "AutoDracoFully" },
 							Text = "Auto Complete Trial Draco V4",
-							Description = "Tự động hoàn thành Trial tộc Rồng",
+							Description = "Automatically complete the Dragon race trial",
 							Default = false,
 							Flag = "AutoRelicDragoTrial",
 							Callback = function(autoDracoTrial, arg2)
@@ -154677,9 +154677,9 @@ setreadonly(gg, true)
 									tbl16.v494 = false
 
 									Window:Notify({
-										Title = "Hệ Thống Draco",
+										Title = "Draco System",
 										Text = fn9(
-											"Đang up Draco, lưu ý KHÔNG tắt chức năng up tộc Rồng!"
+											"Upgrading Draco. Do NOT turn off the Dragon race upgrade feature!"
 										),
 										Image = "rbxassetid://109312391453397",
 										Duration = 5,
@@ -155244,7 +155244,7 @@ setreadonly(gg, true)
 						_L.s16_177, _L.s17_174 = fn10(324398997, "Toggle", {
 							FarmFlags = { "TrainDrago" },
 							Text = "Auto Train Draco v4",
-							Description = "Tự động luyện Draco V4",
+							Description = "Automatically train Draco V4",
 							Default = false,
 							Flag = "AutoTrainDragoV4",
 							Callback = function(trainDrago)
@@ -156184,7 +156184,7 @@ setreadonly(gg, true)
 							_L.s16_178, _L.s17_175 = fn10(324398997, "Toggle", {
 								FarmFlags = { "TpDrago_Prehis" },
 								Text = "Tween to Drago Trials",
-								Description = "Di chuyển đến cửa Draco",
+								Description = "Move to the Draco door",
 								Default = false,
 								Flag = "TweenToDragoTrials",
 								Callback = function(tpDragoPrehis)
@@ -156216,7 +156216,7 @@ setreadonly(gg, true)
 							_L.s16_179, _L.s17_176 = fn10(324398997, "Toggle", {
 								FarmFlags = { "BuyDrago" },
 								Text = "Swap Drago Race",
-								Description = "Đổi tộc Tày (Rồng)",
+								Description = "Switch to the Draco race",
 								Default = false,
 								Flag = "SwapDragoRace",
 								Callback = function(buyDrago)
@@ -156267,7 +156267,7 @@ setreadonly(gg, true)
 							_L.s16_180, _L.s17_177 = fn10(324398997, "Toggle", {
 								FarmFlags = { "DT_Uzoth" },
 								Text = "Upgrade Dragon Talon With Uzoth",
-								Description = "Nâng Cấp Võ Rồng V3",
+								Description = "Upgrade Dragon Talon to V3",
 								Default = false,
 								Flag = "UpgradeDragonTalon",
 								Callback = function(dtUzoth)
@@ -156313,7 +156313,7 @@ setreadonly(gg, true)
 
 						v57:Button({
 							Name = "Craft Dragonheart",
-							Desc = "Chế Dragonheart",
+							Desc = "Craft Dragonheart",
 							Callback = function()
 								pcall(function()
 									replicated
@@ -156327,7 +156327,7 @@ setreadonly(gg, true)
 
 						v57:Button({
 							Name = "Craft Dragonstorm",
-							Desc = "Chế Dragonstorm",
+							Desc = "Craft Dragonstorm",
 							Callback = function()
 								pcall(function()
 									replicated
@@ -156341,7 +156341,7 @@ setreadonly(gg, true)
 
 						v57:Button({
 							Name = "Craft Volcanic Magnet",
-							Desc = "Chế Nam Châm Núi Lửa",
+							Desc = "Craft the Volcanic Magnet",
 							Callback = function()
 								pcall(function()
 									replicated
@@ -156359,7 +156359,7 @@ setreadonly(gg, true)
 							_L.s19_32 = {
 								FarmFlags = { "CraftVM" },
 								Text = "Auto Craft Volcanic Magnet",
-								Description = "Tự động farm nguyên liệu và chế tạo Nam Châm Núi Lửa",
+								Description = "Automatically farm materials and craft the Volcanic Magnet",
 								Default = false,
 							}
 
@@ -156732,7 +156732,7 @@ setreadonly(gg, true)
 							_L.s16_182, _L.s17_179 = fn10(324398997, "Toggle", {
 								FarmFlags = { "AutoPrehistoricFully", "ResetPHAfterLoot" },
 								Text = "Auto Prehistoric Fully",
-								Description = "Tự craft Magnet, hoàn thành đảo, nhặt trứng xương rồi tìm đảo mới",
+								Description = "Automatically craft the Magnet, complete the island, collect the bone egg, then find a new island",
 								Default = false,
 								Flag = "AutoPrehistoricFully",
 								Callback = function(autoPrehistoricFully)
@@ -156795,7 +156795,7 @@ setreadonly(gg, true)
 						_L.s16_183, _L.s17_180 = fn10(324398997, "Toggle", {
 							FarmFlags = { "Prehis_Find" },
 							Text = "Auto Find Prehistoric Island",
-							Description = "Tự tìm và đến Đảo Tiền Sử",
+							Description = "Automatically find and travel to Prehistoric Island",
 							Default = false,
 							Flag = "AutoFindPrehistoricIsland",
 							Callback = function(prehisFind)
@@ -156812,7 +156812,7 @@ setreadonly(gg, true)
 					do
 						_L.s16_184, _L.s17_181 = fn10(324398997, "Toggle", {
 							Text = "Auto Spawn Prehistoric Island",
-							Description = "Tự kích hoạt Đảo Tiền Sử",
+							Description = "Automatically activate Prehistoric Island",
 							Default = true,
 							Flag = "AutoSpawnPrehistoricIsland",
 							Callback = function(prehisSpawn)
@@ -157088,7 +157088,7 @@ setreadonly(gg, true)
 						_L.s800001_68 = bit32.bxor(v58, v)
 						_L.s19_33.Text = "Auto Patch Prehistoric Event"
 						_L.s19_33.Description =
-							"Bật để tự động vá khu núi lửa + tự động đánh Golem dung nham + tự động loại bỏ dung nham"
+							"Enable to automatically repair the volcano area, defeat the Lava Golem, and remove lava"
 						_L.s19_33.Default = false
 						_L.s19_33.Flag = "auto_patch_prehistoric"
 
@@ -157110,7 +157110,7 @@ setreadonly(gg, true)
 					do
 						_L.s16_188, _L.s17_185 = fn10(324398997, "Toggle", {
 							Text = "Use Skull Guitar for Patching",
-							Description = "Dùng đàn bắn vá lỗ núi lửa",
+							Description = "Use the guitar to shoot and repair volcano holes",
 							Default = false,
 							Flag = "prehistoric_skull_guitar",
 							Callback = function(useSkullGuitarPatching)
@@ -159659,7 +159659,7 @@ setreadonly(gg, true)
 						_L.s19_34 = {
 							FarmFlags = { "Prehis_DB" },
 							Text = "Auto Collect Dino Bones",
-							Description = "Tự động thu thập Xương Khủng Long",
+							Description = "Automatically collect Dinosaur Bones",
 							Default = false,
 						}
 
@@ -159716,7 +159716,7 @@ setreadonly(gg, true)
 						_L.s16_190, _L.s17_187 = fn10(324398997, "Toggle", {
 							FarmFlags = { "Prehis_DE" },
 							Text = "Auto Collect Dragon Eggs",
-							Description = "Tự động thu thập Trứng Rồng",
+							Description = "Automatically collect Dragon Eggs",
 							Default = false,
 							Flag = "AutoCollectDragonEggs",
 							Callback = function(prehisDe)
@@ -159824,7 +159824,7 @@ setreadonly(gg, true)
 						_L.s16_191, _L.s17_188 = fn10(324398997, "Toggle", {
 							FarmFlags = { "ResetPHAfterLoot" },
 							Text = "Reset Volcano After Collecting Loot",
-							Description = "Reset sau khi Volcano hoàn thành và đã nhặt thêm 5 xương, 1 trứng",
+							Description = "Reset after Volcano is complete and 5 more bones and 1 egg have been collected",
 							Default = false,
 							Flag = "ResetVolcanoAfterCollectingLoot",
 							Callback = function(resetPHAfterLoot)
@@ -160362,7 +160362,7 @@ setreadonly(gg, true)
 
 				_L.s16_192, _L.s17_189 = fn10(324398997, "Toggle", {
 					Text = "Auto Reset When Complete Volcano",
-					Description = "Reset khi hoàn thành Volcano, không thu thập xương khủng long và những thứ khác.",
+					Description = "Reset when Volcano is complete without collecting Dinosaur Bones or other items.",
 					Default = false,
 					Flag = "AutoResetWhenCompleteVolcano",
 					Callback = function(resetPH)
@@ -160426,7 +160426,7 @@ setreadonly(gg, true)
 
 		v15:Button({
 			Name = "Remove Sky Fog",
-			Desc = "Xóa sương mù, hiệu ứng trời để tăng FPS",
+			Desc = "Remove fog and sky effects to improve FPS",
 			Callback = function()
 				if Lighting:FindFirstChild("LightingLayers") then
 					Lighting.LightingLayers:Destroy()
@@ -160535,14 +160535,14 @@ setreadonly(gg, true)
 
 		t1113.v529:Button({
 			Name = "Buy Boats",
-			Desc = "Mua thuyền đã chọn",
+			Desc = "Buy the selected boat",
 			Callback = function()
 				replicated.Remotes.CommF_:InvokeServer("BuyBoat", _G.SelectedBoat)
 			end,
 		})
 
 		t1113.Dropdown30 = v15.Dropdown
-		local tbl7 = { Text = "Choose Sea Level", Description = "Chọn Sea Level", Options = tbl5 }
+		local tbl7 = { Text = "Choose Sea Level", Description = "Select Sea Level", Options = tbl5 }
 		local v21 = bit32.band(n6 + n5, 4294967295)
 		local v22 = bit32.band(n5, 4294967295)
 		local v23 = bit32.band(v21, 65535)
@@ -160568,7 +160568,7 @@ setreadonly(gg, true)
 		local toggle, v27 = fn10(324398997, "Toggle", {
 			FarmFlags = { "SailBoats" },
 			Text = "Auto Sail Boat",
-			Description = "Tự đi ra biển bằng thuyền",
+			Description = "Automatically sail out to sea",
 			Default = false,
 			Flag = "AutoSailBoat",
 			Callback = function(sailBoats)
@@ -160585,7 +160585,7 @@ setreadonly(gg, true)
 	do
 		local tbl5 = {
 			Text = "Auto Reset When Boat Is Lost",
-			Description = "Reset về Tiki mua thuyền khi mất thuyền",
+			Description = "Return to Tiki and buy a boat if the current boat is lost",
 			Default = true,
 			Flag = "AutoResetLostBoat",
 		}
@@ -162424,7 +162424,7 @@ setreadonly(gg, true)
 	do
 		local toggle, v17 = fn10(324398997, "Toggle", {
 			Text = "Auto Craft Item Shark Anchor",
-			Description = "Tự động tạo item Shark Anchor",
+			Description = "Automatically craft the Shark Anchor item",
 			Default = false,
 			Flag = "AutoCraftItemSharkAnchor",
 			Callback = function(autoCraftAnchor)
@@ -162593,7 +162593,7 @@ setreadonly(gg, true)
 
 					Window:Notify({
 						Title = "GOBLIN HUB Craft",
-						Text = fn9("Đã có Shark Anchor hoặc Monster Magnet. Đã dừng tự chế."),
+						Text = fn9("Shark Anchor or Monster Magnet already obtained. Auto crafting stopped."),
 						Duration = 5,
 					})
 				end)
@@ -162684,7 +162684,7 @@ setreadonly(gg, true)
 		t1113.Dropdown31 = v15.Dropdown
 		local tbl5 = {
 			Text = "Choose Sea Event",
-			Description = "Chọn các mục tiêu muốn farm (có thể chọn nhiều)",
+			Description = "Select the targets to farm (multiple selections allowed)",
 		}
 		local v19 = bit32.bxor(n5, 1313750827)
 		v18 = bit32.bxor(v18, v19)
@@ -163473,7 +163473,7 @@ setreadonly(gg, true)
 		local tbl5 = {
 			FarmFlags = { "AutoEscapeRoughSea" },
 			Text = "Auto Escape Rough Sea",
-			Description = "Tự động thoát khỏi Rough Sea",
+			Description = "Automatically escape the Rough Sea",
 			Default = false,
 			Flag = "AutoEscapeRoughSea",
 		}
@@ -163600,9 +163600,9 @@ setreadonly(gg, true)
 														_G.DangerSc = dangerSc
 
 														Window:Notify({
-															Title = "Đang thoát khỏi Rough Sea",
+															Title = "Escaping the Rough Sea",
 															Text = fn9(
-																"Vị trí: " .. v24 .. " Đang đến " .. dangerSc
+																"Location: " .. v24 .. " Heading to " .. dangerSc
 															),
 															Duration = 5,
 														})
@@ -163658,8 +163658,8 @@ setreadonly(gg, true)
 										_G.DangerSc = dangerSc
 
 										Window:Notify({
-											Title = "Đang thoát khỏi Rough Sea",
-											Text = fn9("Vị trí: " .. v24 .. " Đang đến " .. dangerSc),
+											Title = "Escaping the Rough Sea",
+											Text = fn9("Location: " .. v24 .. " Heading to " .. dangerSc),
 											Duration = 5,
 										})
 
@@ -163679,7 +163679,7 @@ setreadonly(gg, true)
 
 		local toggle2, v23 = fn10(324398997, "Toggle", {
 			Text = "Farm M1 Fruit Only",
-			Description = "Chuyển Sang Trái Và Dùng M1 (chỉ áp dụng cho: Sea Beast, Leviathan, Fish Boat)",
+			Description = "Switch to Fruit and use M1 (only applies to Sea Beast, Leviathan, and Fish Boat)",
 			Default = false,
 			Flag = "farm_m1_fruit_sea",
 			Callback = function(farmM1FruitSea)
@@ -163694,7 +163694,7 @@ setreadonly(gg, true)
 
 		local toggle3, v25 = fn10(324398997, "Toggle", {
 			Text = "Farm Use Gun Only",
-			Description = "Chuyển Sang Súng Dùng M1 Và Chiêu",
+			Description = "Switch to Gun and use M1 and abilities",
 			Default = false,
 			Flag = "farm_m1_gun_sea",
 			Callback = function(farmM1Gun)
@@ -163739,7 +163739,7 @@ setreadonly(gg, true)
 		local tbl6 = {
 			FarmFlags = { "AutoSeaEventWithFriend" },
 			Text = "Sea Event With Friend",
-			Description = "Săn Sea Event Multi",
+			Description = "Hunt multiple Sea Events",
 		}
 
 		tbl6.Default = false
@@ -163760,7 +163760,7 @@ setreadonly(gg, true)
 		local toggle, v19 = fn10(324398997, "Toggle", {
 			FarmFlags = { "IsAutoFarmingSeaEvent" },
 			Text = "Auto Farm Sea Event",
-			Description = "Tự động farm các mục tiêu đã chọn",
+			Description = "Automatically farm the selected targets",
 			Default = false,
 			Flag = "auto_farm_sea_event",
 			Callback = function(isAutoFarmingSeaEvent)
@@ -165752,7 +165752,7 @@ setreadonly(gg, true)
 
 			local dropdown, v19 = fn10(324398997, "Dropdown", {
 				Text = "Select Enchant Scroll",
-				Description = "Chọn cuộn muốn chế",
+				Description = "Select the scroll to craft",
 				Options = { "CommonScroll", "RareScroll", "LegendaryScroll", "MythicalScroll" },
 				Default = "CommonScroll",
 				Flag = "EnchantScrollType",
@@ -165768,7 +165768,7 @@ setreadonly(gg, true)
 
 			local toggle, v20 = fn10(324398997, "Toggle", {
 				Text = "Auto Craft Enchant Scroll",
-				Description = "Tự chế cuộn đã chọn; chế cuộn cấp trước nếu cần mở khóa",
+				Description = "Automatically craft the selected scroll; craft lower-tier scrolls first if needed",
 				Default = false,
 				Flag = "AutoCraftEnchantScroll",
 				Callback = function(autoCraftEnchantScroll)
@@ -165877,7 +165877,7 @@ setreadonly(gg, true)
 								if _G.WebhookSpyReady then
 									task.spawn(
 										fn13,
-										"🧭 Spy đã hết cooldown. Có thể tiếp tục hối lộ và săn Leviathan."
+										"🧭 Spy cooldown has ended. You can resume bribing and hunting Leviathan."
 									)
 									v17 = v21
 
@@ -165997,7 +165997,7 @@ setreadonly(gg, true)
 
 			tbl5.v568:Button({
 				Name = "Buy Fragments with Spy",
-				Desc = "Hố lộ Npc",
+				Desc = "Bribe the NPC",
 				Callback = function()
 					local response = replicated.Remotes.CommF_:InvokeServer("InfoLeviathan", "1")
 					if string.match(tostring(response), "%d+") ~= "5" then
@@ -166028,7 +166028,7 @@ setreadonly(gg, true)
 			local toggle2, v21 = fn10(324398997, "Toggle", {
 				FarmFlags = { "SailBoat_Leviathan" },
 				Text = "Auto Find Leviathan",
-				Description = "Tự động tìm Leviathan",
+				Description = "Automatically find Leviathan",
 				Default = false,
 				Flag = "AutoFindLeviathan",
 				Callback = function(sailBoatLeviathan)
@@ -166044,7 +166044,7 @@ setreadonly(gg, true)
 			local toggle3, v22 = fn10(324398997, "Toggle", {
 				FarmFlags = { "AutoDestroyIDK" },
 				Text = "Auto Destroy IDK",
-				Description = "Đánh sự kiện biển đã chọn khi tìm Leviathan và Spy báo I don't know.",
+				Description = "Fight the selected Sea Event while searching for Leviathan when Spy reports \"I don't know.\"",
 				Default = false,
 				Flag = "AutoDestroyIDK",
 				Callback = function(autoDestroyIDK)
@@ -166066,7 +166066,7 @@ setreadonly(gg, true)
 
 			local dropdown2, v23 = fn10(324398997, "Dropdown", {
 				Text = "Select Leviathan Boat Owner",
-				Description = "Chọn người sở hữu thuyền có Cannon",
+				Description = "Select the player who owns a boat with a cannon",
 				Options = fn16(),
 				Flag = "LeviathanCannonOwner",
 				Callback = function(leviathanCannonOwner)
@@ -166094,7 +166094,7 @@ setreadonly(gg, true)
 			local tbl6 = {
 				FarmFlags = { "LeviathanMultiCannon" },
 				Text = "Auto Sit In Boat",
-				Description = "Tự động ngồi vào thuyền của người đã chọn",
+				Description = "Automatically board the selected player's boat",
 			}
 
 			local v24 = bit32.band(n9 // n10, n10)
@@ -166922,7 +166922,7 @@ setreadonly(gg, true)
 			local toggle5, v26 = fn10(324398997, "Toggle", {
 				FarmFlags = { "FrozenTP" },
 				Text = "Auto Teleport Frozen Dimension",
-				Description = "Bay đến Frozen Và tự động triệu hồi",
+				Description = "Fly to Frozen and summon automatically",
 				Default = false,
 				Flag = "AutoTeleportFrozenDimension",
 				Callback = function(frozenTP)
@@ -166979,7 +166979,7 @@ setreadonly(gg, true)
 			local toggle6, v27 = fn10(324398997, "Toggle", {
 				FarmFlags = { "Leviathan1" },
 				Text = "Auto Farm Leviathan",
-				Description = "Tự động farm Leviathan",
+				Description = "Automatically farm Leviathan",
 				Default = false,
 				Flag = "auto_farm_leviathan",
 				Callback = function(leviathan1)
@@ -167010,7 +167010,7 @@ setreadonly(gg, true)
 
 			local toggle7, v29 = fn10(324398997, "Toggle", {
 				Text = "Rotate Leviathan Segments",
-				Description = "Đổi segment khi damage đã đạt ngưỡng đã chọn",
+				Description = "Switch segments when damage reaches the selected threshold",
 				Default = false,
 				Flag = "AttackMultiSegmentsLeviathan",
 				Callback = function(attackMultiSegmentsLeviathan)
@@ -168752,7 +168752,7 @@ setreadonly(gg, true)
 			tbl5.Toggle195 = tbl5.v591.Toggle
 			local tbl7 = { FarmFlags = { "AutoFireShootHeartLeviathan" }, Text = "Auto Shoot Leviathan Heart" }
 			local v30 = bit32.band(n11, v10)
-			tbl7.Description = "Tự đưa Beast Hunter vào vị trí và bắn Frozen Heart"
+			tbl7.Description = "Automatically position the Beast Hunter and shoot the Frozen Heart"
 			tbl7.Default = false
 			tbl7.Flag = "AutoFireShootHeartLeviathan"
 
@@ -168768,7 +168768,7 @@ setreadonly(gg, true)
 
 			local toggle9, v32 = fn10(324398997, "Toggle", {
 				Text = "Wait for Ice Before Shooting Heart",
-				Description = "Chờ băng tan rồi bắn tim levithan",
+				Description = "Wait for the ice to melt, then shoot Leviathan's heart",
 				Default = false,
 				Flag = "WaitForHeartIce",
 				Callback = function(waitForHeartIce)
@@ -168878,7 +168878,7 @@ setreadonly(gg, true)
 			local toggle10, v33 = fn10(324398997, "Toggle", {
 				FarmFlags = { "SailBoat_Hydra" },
 				Text = "Auto Drive To Hydra Island",
-				Description = "Lái Thuyền Về Hydra Island( Không nên đi xuyên địa hình vì có thể bị kẹt)",
+				Description = "Sail back to Hydra Island (do not pass through terrain, as you may get stuck)",
 				Default = false,
 				Flag = "AutoDriveToHydraIsland",
 				Callback = function(sailBoatHydra)
@@ -168934,7 +168934,7 @@ setreadonly(gg, true)
 			local toggle11, v35 = fn10(324398997, "Toggle", {
 				FarmFlags = { "SailBoat_Tiki" },
 				Text = "Auto Drive To Tiki Outport",
-				Description = "Lái Thuyền Về Tiki Outport ( Không nên đi xuyên địa hình vì có thể bị kẹt)",
+				Description = "Sail back to Tiki Outpost (do not pass through terrain, as you may get stuck)",
 				Default = false,
 				Flag = "AutoDriveToTikiOutport",
 				Callback = function(sailBoatTiki)
@@ -170772,7 +170772,7 @@ setreadonly(gg, true)
 			local toggle12, v36 = fn10(324398997, "Toggle", {
 				FarmFlags = { "AutoHydraLantern" },
 				Text = "Auto Ignite Hydra Lanterns (Draco V4)",
-				Description = "Tự thắp đèn Hydra để mở khóa Draco V4",
+				Description = "Automatically light the Hydra lamps to unlock Draco V4",
 				Default = false,
 				Flag = "AutoHydraLantern",
 				Callback = function(autoHydraLantern)
@@ -171054,7 +171054,7 @@ setreadonly(gg, true)
 			local toggle13, v38 = fn10(324398997, "Toggle", {
 				FarmFlags = { "AutofindKitIs" },
 				Text = "Auto Find Kitsune Island",
-				Description = "Tự động tìm đảo và vào đảo",
+				Description = "Automatically find and enter the island",
 				Default = false,
 				Flag = "AutoFindKitsuneIsland",
 				Callback = function(autofindKitIs)
@@ -171153,7 +171153,7 @@ setreadonly(gg, true)
 			local toggle14, v39 = fn10(324398997, "Toggle", {
 				FarmFlags = { "tweenShrine" },
 				Text = "Auto Activate Kitsune Shrine",
-				Description = "Tự động kích hoạt đền Kitsune",
+				Description = "Automatically activate the Kitsune Shrine",
 				Default = false,
 				Flag = "AutoTeleportToShrineActived",
 				Callback = function(tweenShrine)
@@ -171259,7 +171259,7 @@ setreadonly(gg, true)
 			local toggle15, v41 = fn10(324398997, "Toggle", {
 				FarmFlags = { "Collect_Ember" },
 				Text = "Auto Collect Azure Ember",
-				Description = "Auto Nhặt",
+				Description = "Auto Collect",
 				Default = false,
 				Flag = "AutoCollectAzureEmber",
 				Callback = function(collectEmber)
@@ -171298,7 +171298,7 @@ setreadonly(gg, true)
 
 			local slider2, v42 = fn10(324398997, "Slider", {
 				Text = "Azure Ember To Trade",
-				Description = "Số Azure Ember tối thiểu để đổi",
+				Description = "Minimum Azure Ember required to exchange",
 				Default = 1,
 				Min = 1,
 				Max = 25,
@@ -171315,7 +171315,7 @@ setreadonly(gg, true)
 
 			local toggle16, v43 = fn10(324398997, "Toggle", {
 				Text = "Auto Trade Azure Ember",
-				Description = "Tự Động Đổi",
+				Description = "Auto Exchange",
 				Default = false,
 				Flag = "AutoTradeAzureEmber",
 				Callback = function(tradeEmber)
@@ -171359,7 +171359,7 @@ setreadonly(gg, true)
 
 			tbl5.v613:Button({
 				Name = "Trade Items Azure",
-				Desc = "Đổi vật phẩm",
+				Desc = "Exchange items",
 				Callback = function()
 					replicated.Modules.Net:FindFirstChild("RF/KitsuneStatuePray"):InvokeServer()
 				end,
@@ -171371,7 +171371,7 @@ setreadonly(gg, true)
 
 			v614:Button({
 				Name = "Talk with kitsune statue",
-				Desc = "Nói chuyện",
+				Desc = "Talk",
 				Callback = function()
 					replicated.Modules.Net:FindFirstChild("RE/TouchKitsuneStatue"):FireServer()
 				end,
@@ -171470,7 +171470,7 @@ setreadonly(gg, true)
 
 		local toggle, v31 = fn10(324398997, "Toggle", {
 			Text = "Custom Task Order",
-			Description = "Bật nhiều việc cùng lúc thì làm lần lượt theo số bên dưới, số nhỏ làm trước. Tắt là dùng thứ tự mặc định.",
+			Description = "When multiple tasks are enabled, they run in the order below. Lower numbers run first. Turn this off to use the default order.",
 			Default = false,
 			Flag = "custom_task_order",
 			Callback = function(custom)
@@ -171492,11 +171492,11 @@ setreadonly(gg, true)
 			t1113.fn16()
 		end
 
-		priorityTab:Button({ Name = "Reset Order", Desc = fn9("Trả mọi số về mặc định"), Callback = fn19 })
+		priorityTab:Button({ Name = "Reset Order", Desc = fn9("Reset all numbers to default"), Callback = fn19 })
 
 		priorityTab:AddParagraph({
 			Title = "Note",
-			Text = "Auto Farm, Bones, Chest... lúc nào cũng có việc để làm, nên cho số lớn. Đặt số nhỏ thì các việc xếp sau không tới lượt.",
+			Text = "Auto Farm, Bones, Chest, and similar tasks are always available, so give them higher numbers. Lower numbers may prevent later tasks from running.",
 		})
 
 		local v32 = ipairs
@@ -171553,7 +171553,7 @@ setreadonly(gg, true)
 			local v44 = nil
 
 			while task.wait(0.5) do
-				local str3 = "Đang dùng thứ tự mặc định. Bật Custom Task Order để tự xếp."
+				local str3 = "Using the default order. Enable Custom Task Order to customize it."
 
 				if priority.Custom then
 					local tbl9 = {}
@@ -171606,7 +171606,7 @@ setreadonly(gg, true)
 					end
 
 					if not (#tbl9 > 0) then
-						str3 = "Chưa bật việc nào."
+						str3 = "No tasks are enabled."
 						if str3 == v44 then
 							continue
 						end
@@ -171650,7 +171650,7 @@ setreadonly(gg, true)
 		t1113.v616 = v20
 		t1113.Dropdown35(v19, t1113.v616)
 		local button = v19.Button
-		local tbl5 = { Name = "Copy Config", Desc = "Copy config. Dán vào executor trước khi chạy GOBLIN HUB." }
+		local tbl5 = { Name = "Copy Config", Desc = "Copy the config and paste it into your executor before running GOBLIN HUB." }
 
 		local function callback()
 			local str3 = ("local h=game:GetService(%q);local p=game:GetService(%q).LocalPlayer;local j=%q;if makefolder and isfolder then if not isfolder(%q) then makefolder(%q) end;if not isfolder(%q) then makefolder(%q) end end;if writefile then writefile(%q..p.Name..%q,j) end;getgenv().KasumiConfig=h:JSONDecode(j)"):format(
@@ -171666,9 +171666,9 @@ setreadonly(gg, true)
 			)
 			setclipboard(str3)
 			local notify = Window.Notify
-			local tbl6 = { Title = "Thành Công" }
+			local tbl6 = { Title = "Success" }
 
-			tbl6.Text = fn9("Đã copy config. Dán vào executor trước khi chạy GOBLIN HUB.")
+			tbl6.Text = fn9("Config copied. Paste it into your executor before running GOBLIN HUB.")
 			tbl6.Duration = 5
 			notify(Window, tbl6)
 		end
@@ -171679,7 +171679,7 @@ setreadonly(gg, true)
 
 	do
 		local button = v19.Button
-		local tbl5 = { Name = "Reset Config", Desc = "Xóa toàn bộ cài đặt đã lưu trước đó" }
+		local tbl5 = { Name = "Reset Config", Desc = "Delete all previously saved settings" }
 
 		local function callback()
 			local str3 = "KasumiHub/save2" .. "/" .. game:GetService("Players").LocalPlayer.Name .. ".json"
@@ -171690,9 +171690,9 @@ setreadonly(gg, true)
 
 			getgenv().Flags = {}
 			local notify = Window.Notify
-			local tbl6 = { Title = "Thành Công" }
+			local tbl6 = { Title = "Success" }
 
-			tbl6.Text = fn9("Đã xóa config! Hãy chạy lại script để áp dụng.")
+			tbl6.Text = fn9("Config cleared! Run the script again to apply.")
 			tbl6.Duration = 5
 			notify(Window, tbl6)
 		end
@@ -171707,7 +171707,7 @@ setreadonly(gg, true)
 	do
 		local toggle, v20 = fn10(324398997, "Toggle", {
 			Text = "Instant TP",
-			Description = "Hoạt động với Trái Gravity 100 mastery",
+			Description = "Works with Gravity Fruit at 100 mastery",
 			Default = false,
 			Flag = "InstantTP",
 			Callback = function(instantTP)
@@ -171894,7 +171894,7 @@ setreadonly(gg, true)
 						if not v27 then
 							Window:Notify({
 								Title = "Tween Speed",
-								Text = fn9("Bạn không có Hunter Cape. Tốc độ tối đa là 200 stud/giây."),
+								Text = fn9("You do not have Hunter Cape. Maximum speed is 200 studs/second."),
 							})
 
 							return 200
@@ -171999,7 +171999,7 @@ setreadonly(gg, true)
 								Window:Notify({
 									Title = "Tween Speed",
 									Text = fn9(
-										"Chưa trang bị được Hunter Cape. Tốc độ tối đa là 200 stud/giây."
+										"Could not equip Hunter Cape. Maximum speed is 200 studs/second."
 									),
 								})
 							end
@@ -172007,7 +172007,7 @@ setreadonly(gg, true)
 							Window:Notify({
 								Title = "Tween Speed",
 								Text = fn9(
-									"Chưa trang bị được Hunter Cape. Tốc độ tối đa là 200 stud/giây."
+									"Could not equip Hunter Cape. Maximum speed is 200 studs/second."
 								),
 							})
 						end
@@ -172040,7 +172040,7 @@ setreadonly(gg, true)
 	do
 		local toggle, v20 = fn10(324398997, "Toggle", {
 			Text = "Auto Destroy Lava",
-			Description = "Tự động xóa lava",
+			Description = "Automatically remove lava",
 			Default = true,
 			Flag = "auto_destroy_lava",
 			Callback = function(autoDestroyLava)
@@ -172058,7 +172058,7 @@ setreadonly(gg, true)
 	do
 		local toggle, v20 = fn10(324398997, "Toggle", {
 			Text = "Use Portal Fruit Teleport",
-			Description = "Dịch chuyển bằng chiêu C của trái Portal",
+			Description = "Teleport using Portal Fruit move C",
 			Default = false,
 			Flag = "UsePortalFruit",
 			Callback = function(usePortalFruit)
@@ -172075,7 +172075,7 @@ setreadonly(gg, true)
 	do
 		local toggle, v20 = fn10(324398997, "Toggle", {
 			Text = "Auto Load Script",
-			Description = "Tự chạy lại sau khi teleport",
+			Description = "Automatically resume after teleport",
 			Default = true,
 			Flag = "auto_load_script",
 			Callback = function(arg2)
@@ -172151,8 +172151,8 @@ setreadonly(gg, true)
 		local function fn18(arg2)
 			pcall(function()
 				Window:Notify({
-					Title = "Bắt Đầu Nhập Code",
-					Text = fn9("Vui lòng không tắt Hub. Đang cày code..."),
+					Title = "Starting Code Redemption",
+					Text = fn9("Please do not close the Hub. Redeeming codes..."),
 					Image = "rbxassetid://109312391453397",
 					Duration = 3,
 				})
@@ -172188,8 +172188,8 @@ setreadonly(gg, true)
 
 				pcall(function()
 					Window:Notify({
-						Title = "Redeem Hoàn Tất!",
-						Text = fn9("Đã thử nhập toàn bộ code trong danh sách."),
+						Title = "Code Redemption Complete!",
+						Text = fn9("Attempted to redeem every code in the list."),
 						Image = "rbxassetid://109312391453397",
 						Duration = 5,
 					})
@@ -172199,7 +172199,7 @@ setreadonly(gg, true)
 
 		v19:Button({
 			Name = "Redeem All Codes",
-			Desc = "Tự động nhập toàn bộ Code",
+			Desc = "Automatically redeem all codes",
 			Callback = function()
 				fn18()
 			end,
@@ -172209,7 +172209,7 @@ setreadonly(gg, true)
 
 		local toggle, v20 = fn10(324398997, "Toggle", {
 			Text = "Auto Redeem All Codes",
-			Description = "Tự động nhập toàn bộ Code",
+			Description = "Automatically redeem all codes",
 			Default = false,
 			Flag = "AutoRedeemCodes",
 			Callback = function(arg2)
@@ -172230,7 +172230,7 @@ setreadonly(gg, true)
 
 		local dropdown2, v20 = fn10(324398997, "Dropdown", {
 			Text = "Choose Team",
-			Description = "Chọn team khi vào game",
+			Description = "Select a team when joining the game",
 			Options = { "Marines", "Pirates" },
 			Default = getgenv().Team or "Marines",
 			Flag = "selected_team",
@@ -172245,7 +172245,7 @@ setreadonly(gg, true)
 
 	v19:Button({
 		Name = "Join Selected Team",
-		Desc = "Đổi sang team đang chọn",
+		Desc = "Switch to the selected team",
 		Callback = function()
 			pcall(function()
 				t1113.CommF_:InvokeServer("SetTeam", getgenv().Team)
@@ -172255,7 +172255,7 @@ setreadonly(gg, true)
 
 	v19:Button({
 		Name = "Turn on Low CPU",
-		Desc = "Giảm tải CPU, tăng FPS",
+		Desc = "Reduce CPU usage and improve FPS",
 		Callback = function()
 			LowCpu()
 		end,
@@ -172266,7 +172266,7 @@ setreadonly(gg, true)
 	do
 		local toggle, v20 = fn10(324398997, "Toggle", {
 			Text = "Character Noclip",
-			Description = "Cho nhân vật đi xuyên vật cản",
+			Description = "Allow the character to pass through obstacles",
 			Default = false,
 			Flag = "CharacterNoclip",
 			Callback = function(characterNoclip)
@@ -172283,7 +172283,7 @@ setreadonly(gg, true)
 	do
 		local toggle, v20 = fn10(324398997, "Toggle", {
 			Text = "Auto Turn on Low CPU",
-			Description = "Tự bật Low CPU khi tải script",
+			Description = "Automatically enable Low CPU when loading the script",
 			Default = false,
 			Flag = "auto_low_cpu_once",
 			Callback = function(arg2)
@@ -172307,7 +172307,7 @@ setreadonly(gg, true)
 
 		local toggle, v20 = fn10(324398997, "Toggle", {
 			Text = "Stop when got God's Chalice/Fist of Darknest",
-			Description = "Dừng mọi thứ khi có chén thánh/key râu đen",
+			Description = "Stop everything when a God's Chalice or Fist of Darkness is found",
 			Flag = "StopWhenChalice",
 			Default = true,
 			Callback = fn18,
@@ -172553,7 +172553,7 @@ setreadonly(gg, true)
 	do
 		local toggle, v20 = fn10(324398997, "Toggle", {
 			Text = "Panic Mode",
-			Description = "Chế độ an toàn",
+			Description = "Safe Mode",
 			Default = false,
 			Flag = "SafeMode",
 			Callback = function(safemode)
@@ -172587,7 +172587,7 @@ setreadonly(gg, true)
 	do
 		local toggle, v20 = fn10(324398997, "Toggle", {
 			Text = "Anti AFK",
-			Description = "Chống AFK",
+			Description = "Anti-AFK",
 			Default = true,
 			Flag = "AntiAFK",
 			Callback = function(antiAFK)
@@ -172614,7 +172614,7 @@ setreadonly(gg, true)
 	do
 		local toggle, v20 = fn10(324398997, "Toggle", {
 			Text = "Remove Hit VFX",
-			Description = "Xóa hiệu ứng đánh",
+			Description = "Remove hit effects",
 			Default = false,
 			Flag = "RemoveHitVFX",
 			Callback = function(distroyHit)
@@ -172665,7 +172665,7 @@ setreadonly(gg, true)
 	do
 		local toggle, v20 = fn10(324398997, "Toggle", {
 			Text = "Remove Death & Respawn VFX",
-			Description = "Xóa hiệu ứng ngỏm và hồi sinh",
+			Description = "Remove death and respawn effects",
 			Default = false,
 			Flag = "RemoveDeathRespawnVFX",
 			Callback = function(arg2)
@@ -172700,7 +172700,7 @@ setreadonly(gg, true)
 	do
 		local toggle, v20 = fn10(324398997, "Toggle", {
 			Text = "Disable Notify",
-			Description = "Tắt thông báo hạ quái",
+			Description = "Disable enemy defeat notifications",
 			Default = false,
 			Flag = "DisableNotify",
 			Callback = function(arg2)
@@ -172741,7 +172741,7 @@ setreadonly(gg, true)
 	do
 		local textbox, v21 = fn10(324398997, "Textbox", {
 			Text = "Webhook URL",
-			Description = "Dán URL webhook Discord",
+			Description = "Paste Discord webhook URL",
 			Default = "",
 			Placeholder = "https://discord.com/api/webhooks/...",
 			Flag = "discord_webhook_url",
@@ -172758,9 +172758,9 @@ setreadonly(gg, true)
 
 	do
 		local dropdown, v21 = fn10(324398997, "Dropdown", {
-			Text = "Chế độ ping Discord",
-			Options = { "Không ping", "Discord ID", "Everyone" },
-			Default = "Không ping",
+			Text = "Discord Ping Mode",
+			Options = { "No ping", "Discord ID", "Everyone" },
+			Default = "No ping",
 			Flag = "discord_ping_mode",
 			Callback = function(discordPingMode)
 				_G.DiscordPingMode = discordPingMode
@@ -172776,9 +172776,9 @@ setreadonly(gg, true)
 	do
 		local textbox, v21 = fn10(324398997, "Textbox", {
 			Text = "Discord User ID",
-			Description = "Chỉ nhập ID dạng số khi chọn Discord ID",
+			Description = "Enter numbers only when Discord ID is selected",
 			Default = "",
-			Placeholder = "ID người nhận",
+			Placeholder = "Recipient ID",
 			Flag = "discord_ping_id",
 			Callback = function(discordPingID)
 				_G.DiscordPingID = discordPingID
@@ -172839,7 +172839,7 @@ setreadonly(gg, true)
 
 				if not fields then
 					fields = {}
-					local tbl7 = { name = "Thông báo", value = "```" .. v21 .. "```", inline = false }
+					local tbl7 = { name = "Notification", value = "```" .. v21 .. "```", inline = false }
 					local tbl8 = { name = "Sea / Place" }
 					local str3
 
@@ -172874,7 +172874,7 @@ setreadonly(gg, true)
 				else
 					local str3 = tostring(_G.DiscordPingID or "")
 					if not str3:match("^%d+$") then
-						return false, "Discord User ID phải chỉ gồm chữ số"
+						return false, "Discord User ID must contain digits only"
 					end
 
 					tbl5.content = "<@" .. str3 .. ">"
@@ -172917,7 +172917,7 @@ setreadonly(gg, true)
 
 				if type(v26) ~= "table" then
 					v27 = tostring
-					str3 = "không rõ"
+					str3 = "Unknown"
 				else
 					str3 = v26.StatusCode
 
@@ -172925,7 +172925,7 @@ setreadonly(gg, true)
 						v27 = tostring
 					else
 						v27 = tostring
-						str3 = "không rõ"
+						str3 = "Unknown"
 						return flag6, "HTTP " .. v27(str3)
 					end
 				end
@@ -172933,10 +172933,10 @@ setreadonly(gg, true)
 				return flag6, "HTTP " .. v27(str3)
 			end
 
-			return false, "Chưa nhập URL webhook hoặc executor không hỗ trợ request"
+			return false, "No webhook URL entered, or the executor does not support requests"
 		end
 
-		return false, "Chưa nhập URL webhook hoặc executor không hỗ trợ request"
+		return false, "No webhook URL entered, or the executor does not support requests"
 	end
 
 	fn14 = function(arg2)
@@ -172958,9 +172958,9 @@ setreadonly(gg, true)
 
 				if rarity and table.find(_G.WebhookFruitRarities or {}, rarity) then
 					return fn13(
-						"🍎 Đã cất trái: " .. arg2 .. "\nĐộ hiếm: " .. rarity,
+						"🍎 Stored fruit: " .. arg2 .. "\nĐộ hiếm: " .. rarity,
 						nil,
-						"GOBLIN HUB • Trái đã cất"
+						"GOBLIN HUB • Fruit Stored"
 					)
 				end
 			end
@@ -173011,16 +173011,16 @@ setreadonly(gg, true)
 				if n11 == 0 then
 					n9 = #tbl5 + 1
 					local n12 = #arg2 - v25 + 1
-					tbl5[n9] = "… còn " .. n12 .. " mục khác"
+					tbl5[n9] = "… plus " .. n12 .. " more items"
 				end
 			else
 				n9 = #tbl5 + 1
-				tbl5[n9] = "… còn " .. #arg2 - v25 + 1 .. " mục khác"
+				tbl5[n9] = "… plus " .. #arg2 - v25 + 1 .. " more items"
 			end
 		end
 
 		if #tbl5 == 0 then
-			tbl5[1] = "Không có"
+			tbl5[1] = "None"
 		end
 
 		return "```\n" .. table.concat(tbl5, "\n") .. "\n```"
@@ -173031,7 +173031,7 @@ setreadonly(gg, true)
 			local data = plr:FindFirstChild("Data")
 
 			if not data then
-				return false, "Dữ liệu nhân vật chưa tải"
+				return false, "Character data has not loaded"
 			end
 
 			local commF = replicated.Remotes.CommF_
@@ -173065,9 +173065,9 @@ setreadonly(gg, true)
 			local str4
 
 			if value ~= "" then
-				str4 = value or "Không có"
+				str4 = value or "None"
 			else
-				str4 = "Không có"
+				str4 = "None"
 			end
 
 			local response, tbl5, n13, v21, v22, v23, v24, v25, v26, exitTo, v27, v28, v29, v30, v31, v32
@@ -173421,15 +173421,15 @@ setreadonly(gg, true)
 			local tbl10 = {}
 
 			local tbl11 = {
-				name = "Nhân vật",
+				name = "Character",
 				value = "```Level: " .. data.Level.Value .. "\nTộc: " .. data.Race.Value .. " " .. str3 .. "```",
 				inline = true,
 			}
 
-			local tbl12 = { name = "Trái đang dùng", value = "```" .. str4 .. "```", inline = true }
-			local tbl13 = { name = "Võ nâng cao đã mở", value = t1113.fn123(tbl6), inline = false }
-			local tbl14 = { name = "Trái trong kho từ 1.000.000 Beli", value = t1113.fn123(tbl7), inline = false }
-			local tbl15 = { name = "Vật phẩm Legendary / Mythical", value = t1113.fn123(tbl8), inline = false }
+			local tbl12 = { name = "Equipped Fruit", value = "```" .. str4 .. "```", inline = true }
+			local tbl13 = { name = "Unlocked Advanced Fighting Styles", value = t1113.fn123(tbl6), inline = false }
+			local tbl14 = { name = "Stored fruits worth 1,000,000 Beli or more", value = t1113.fn123(tbl7), inline = false }
+			local tbl15 = { name = "Legendary / Mythical Items", value = t1113.fn123(tbl8), inline = false }
 			local tbl16 = { name = "Sea / Place" }
 			local str5
 
@@ -173451,7 +173451,7 @@ setreadonly(gg, true)
 			tbl10[5] = tbl15
 			tbl10[6] = tbl16
 			tbl10[7] = tbl17
-			return fn13(nil, tbl10, "GOBLIN HUB • Báo cáo tài khoản")
+			return fn13(nil, tbl10, "GOBLIN HUB • Account Report")
 		end
 
 		local n9 = 0
@@ -173460,7 +173460,7 @@ setreadonly(gg, true)
 
 		local toggle, v21 = fn10(324398997, "Toggle", {
 			Text = "Account Profile Alert",
-			Description = "Gửi báo cáo tài khoản mỗi 5 phút",
+			Description = "Send an account report every 5 minutes",
 			Default = false,
 			Flag = "discord_notice_profile",
 			Callback = function(webhookProfile)
@@ -173476,19 +173476,19 @@ setreadonly(gg, true)
 		t1113.Toggle217(v20, t1113.v641)
 
 		v20:Button({
-			Name = "Gửi báo cáo tài khoản ngay",
-			Desc = "Kiểm tra thông tin và giao diện báo cáo",
+			Name = "Send Account Report Now",
+			Desc = "Check report information and preview",
 			Callback = function()
 				local ok, result, result2 = pcall(fn18)
 				local notify = Window.Notify
-				local tbl5 = { Title = "Báo cáo tài khoản" }
+				local tbl5 = { Title = "Account Report" }
 				local v22, v23, str3, v24
 
 				if ok then
 					if result then
 						v22 = Window
 						v23 = fn9
-						str3 = "Đã gửi báo cáo tới Discord"
+						str3 = "Account report sent to Discord"
 					else
 						if result2 then
 							v24 = tostring
@@ -173501,13 +173501,13 @@ setreadonly(gg, true)
 							v23 = fn9
 						end
 
-						str3 = "Gửi thất bại: " .. v24(result)
+						str3 = "Failed to send: " .. v24(result)
 					end
 				else
 					v24 = tostring
 					v22 = Window
 					v23 = fn9
-					str3 = "Gửi thất bại: " .. v24(result)
+					str3 = "Failed to send: " .. v24(result)
 					tbl5.Text = v23(str3)
 					tbl5.Duration = 5
 					notify(v22, tbl5)
@@ -173524,7 +173524,7 @@ setreadonly(gg, true)
 
 		local toggle2, v22 = fn10(324398997, "Toggle", {
 			Text = "Stored Fruit Alert",
-			Description = "Báo khi Auto Store Fruits cất trái thành công",
+			Description = "Notify when Auto Store Fruits successfully stores a fruit",
 			Default = false,
 			Flag = "discord_notice_stored_fruit",
 			Callback = function(webhookStoreFruit)
@@ -173537,7 +173537,7 @@ setreadonly(gg, true)
 		t1113.Dropdown38 = v20.Dropdown
 
 		local dropdown, v23 = fn10(324398997, "Dropdown", {
-			Text = "Rarity trái cần thông báo",
+			Text = "Fruit rarity to notify about",
 			Options = { "Common", "Uncommon", "Rare", "Legendary", "Mythical" },
 			MultiSelect = true,
 			Default = { "Common", "Uncommon", "Rare", "Legendary", "Mythical" },
@@ -173568,11 +173568,11 @@ setreadonly(gg, true)
 					else
 						v24 = print
 						result2 = result
-						v24("[Webhook] Báo cáo tài khoản:", result2)
+						v24("[Webhook] Account Report:", result2)
 						continue
 					end
 
-					v24("[Webhook] Báo cáo tài khoản:", result2)
+					v24("[Webhook] Account Report:", result2)
 				end
 			end
 		end)
@@ -173584,7 +173584,7 @@ setreadonly(gg, true)
 	do
 		local toggle, v21 = fn10(324398997, "Toggle", {
 			Text = "Prehistoric Island Alert",
-			Description = "Gửi Discord khi Prehistoric Island xuất hiện",
+			Description = "Send a Discord alert when Prehistoric Island appears",
 			Default = false,
 			Flag = "discord_notice_prehistoric",
 			Callback = function(webhookPrehistoric)
@@ -173601,7 +173601,7 @@ setreadonly(gg, true)
 	do
 		local toggle, v21 = fn10(324398997, "Toggle", {
 			Text = "Frozen Dimension Alert",
-			Description = "Gửi Discord khi Frozen Dimension xuất hiện",
+			Description = "Send a Discord alert when Frozen Dimension appears",
 			Default = false,
 			Flag = "discord_notice_frozen",
 			Callback = function(webhookFrozen)
@@ -173618,7 +173618,7 @@ setreadonly(gg, true)
 	do
 		local toggle, v21 = fn10(324398997, "Toggle", {
 			Text = "Mirage Island Alert",
-			Description = "Gửi Discord khi Mirage Island xuất hiện",
+			Description = "Send a Discord alert when Mirage Island appears",
 			Default = false,
 			Flag = "discord_notice_mirage",
 			Callback = function(webhookMirage)
@@ -173635,7 +173635,7 @@ setreadonly(gg, true)
 	do
 		local toggle, v21 = fn10(324398997, "Toggle", {
 			Text = "Spy Ready Alert",
-			Description = "Báo khi Spy hết cooldown để tiếp tục săn Leviathan",
+			Description = "Notify when Spy cooldown ends so Leviathan hunting can continue",
 			Default = false,
 			Flag = "discord_notice_spy",
 			Callback = function(webhookSpyReady)
@@ -173665,7 +173665,7 @@ setreadonly(gg, true)
 					tbl6[1] = "prehistoric"
 					tbl6[2] = webhookPrehistoric
 					tbl6[3] = prehistoricIsland
-					tbl6[4] = "🏝️ Prehistoric Island đã xuất hiện."
+					tbl6[4] = "🏝️ Prehistoric Island has appeared."
 					tbl7 = {}
 					webhookFrozen = _G.WebhookFrozen
 
@@ -173674,7 +173674,7 @@ setreadonly(gg, true)
 						tbl7[1] = "frozen"
 						tbl7[2] = webhookFrozen
 						tbl7[3] = frozenDimension
-						tbl7[4] = "❄️ Frozen Dimension đã xuất hiện."
+						tbl7[4] = "❄️ Frozen Dimension has appeared."
 						tbl8 = {}
 						webhookMirage = _G.WebhookMirage
 						map = map and map:FindFirstChild("MysticIsland")
@@ -173682,7 +173682,7 @@ setreadonly(gg, true)
 						tbl7[1] = "frozen"
 						tbl7[2] = webhookFrozen
 						tbl7[3] = worldOrigin
-						tbl7[4] = "❄️ Frozen Dimension đã xuất hiện."
+						tbl7[4] = "❄️ Frozen Dimension has appeared."
 						tbl8 = {}
 						webhookMirage = _G.WebhookMirage
 						map = map:FindFirstChild("MysticIsland")
@@ -173691,7 +173691,7 @@ setreadonly(gg, true)
 					tbl6[1] = "prehistoric"
 					tbl6[2] = webhookPrehistoric
 					tbl6[3] = map
-					tbl6[4] = "🏝️ Prehistoric Island đã xuất hiện."
+					tbl6[4] = "🏝️ Prehistoric Island has appeared."
 					tbl7 = {}
 					webhookFrozen = _G.WebhookFrozen
 
@@ -173700,7 +173700,7 @@ setreadonly(gg, true)
 						tbl7[1] = "frozen"
 						tbl7[2] = webhookFrozen
 						tbl7[3] = frozenDimension
-						tbl7[4] = "❄️ Frozen Dimension đã xuất hiện."
+						tbl7[4] = "❄️ Frozen Dimension has appeared."
 						tbl8 = {}
 						webhookMirage = _G.WebhookMirage
 						map = map and map:FindFirstChild("MysticIsland")
@@ -173708,7 +173708,7 @@ setreadonly(gg, true)
 						tbl7[1] = "frozen"
 						tbl7[2] = webhookFrozen
 						tbl7[3] = worldOrigin
-						tbl7[4] = "❄️ Frozen Dimension đã xuất hiện."
+						tbl7[4] = "❄️ Frozen Dimension has appeared."
 						tbl8 = {}
 						webhookMirage = _G.WebhookMirage
 					end
@@ -173717,7 +173717,7 @@ setreadonly(gg, true)
 				tbl8[1] = "mirage"
 				tbl8[2] = webhookMirage
 				tbl8[3] = map
-				tbl8[4] = "🌙 Mirage Island đã xuất hiện."
+				tbl8[4] = "🌙 Mirage Island has appeared."
 				tbl5[1] = tbl6
 				tbl5[2] = tbl7
 				tbl5[3] = tbl8
@@ -178257,7 +178257,7 @@ setreadonly(gg, true)
 	t1113.fn18()
 
 	Window:Notify({
-		Title = "Script Đã Tải Xong",
+		Title = "Script Loaded Successfully",
 		Text = fn9("Thank For Used GOBLIN HUB"),
 		Image = "rbxassetid://109312391453397",
 		Duration = 5,
